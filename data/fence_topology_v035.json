@@ -1,6 +1,6 @@
 {
   "schema": "ingen-map-topology/v1",
-  "version": "0.3.6",
+  "version": "0.3.8",
   "sourceTrace": "data/user_traced_paths_20261126.json",
   "assumptions": [
     "Geometry-based associations only. No gate is assumed operable until manually verified.",
@@ -404,6 +404,25 @@
       "transportType": "road_dirt_brown",
       "transportDistancePx": 1.9,
       "status": "aligned"
+    },
+    {
+      "gateId": "tr-0072",
+      "x": 458.9,
+      "y": 392.6,
+      "fencePathId": "tr-0016",
+      "fenceType": "fence_inner_gray",
+      "fenceDistancePx": 2.47,
+      "fenceDistanceAlongPx": 49.93,
+      "fenceEdgeIndex": 1,
+      "projectedFencePosition": {
+        "x": 457.6,
+        "y": 394.7
+      },
+      "secondFenceCandidate": null,
+      "transportPathId": "tr-0023",
+      "transportType": "tour_route",
+      "transportDistancePx": 0.65,
+      "status": "aligned"
     }
   ],
   "fenceSections": [
@@ -732,7 +751,7 @@
       "pathId": "tr-0016",
       "type": "fence_inner_gray",
       "from": "start",
-      "to": "end",
+      "to": "tr-0072",
       "fromAlongPx": 0,
       "toAlongPx": 49.93,
       "lengthPx": 49.93
@@ -992,7 +1011,7 @@
       "x": 462.74,
       "y": 415.64,
       "gateId": null,
-      "nearestGateDistancePx": 26.53,
+      "nearestGateDistancePx": 23.36,
       "status": "review-unmarked"
     },
     {
@@ -1042,12 +1061,12 @@
     }
   ],
   "stats": {
-    "gateCount": 20,
-    "alignedGates": 20,
+    "gateCount": 21,
+    "alignedGates": 21,
     "ambiguousFenceCandidates": 4,
     "fenceSections": 37,
     "crossingCount": 29,
     "unmarkedCrossings": 9
   },
-  "notes": "Gate tr-0071 imported from user's revised JSON. Road visual width does not change path geometry or these centerline crossings."
+  "notes": "Topology audit of original user trace 72 items and 21 gates. Visual display-only offsets v0.3.8 are audited separately; do not conflate original geometry with corrected geometry."
 }
