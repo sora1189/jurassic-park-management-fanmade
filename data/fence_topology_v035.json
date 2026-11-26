@@ -1,6 +1,6 @@
 {
   "schema": "ingen-map-topology/v1",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "sourceTrace": "data/user_traced_paths_20261126.json",
   "assumptions": [
     "Geometry-based associations only. No gate is assumed operable until manually verified.",
@@ -20,7 +20,7 @@
       "fencePathId": "tr-0007",
       "fenceType": "fence_outer_blue",
       "fenceDistancePx": 0.28,
-      "fenceDistanceAlongPx": 148.27,
+      "fenceDistanceAlongPx": 132.87,
       "fenceEdgeIndex": 3,
       "projectedFencePosition": {
         "x": 719.55,
@@ -39,7 +39,7 @@
       "fencePathId": "tr-0007",
       "fenceType": "fence_outer_blue",
       "fenceDistancePx": 0.5,
-      "fenceDistanceAlongPx": 66.23,
+      "fenceDistanceAlongPx": 62.49,
       "fenceEdgeIndex": 2,
       "projectedFencePosition": {
         "x": 650.74,
@@ -58,7 +58,7 @@
       "fencePathId": "tr-0009",
       "fenceType": "fence_outer_blue",
       "fenceDistancePx": 0.79,
-      "fenceDistanceAlongPx": 64.3,
+      "fenceDistanceAlongPx": 24.09,
       "fenceEdgeIndex": 0,
       "projectedFencePosition": {
         "x": 498.74,
@@ -77,7 +77,7 @@
       "fencePathId": "tr-0009",
       "fenceType": "fence_outer_blue",
       "fenceDistancePx": 0.02,
-      "fenceDistanceAlongPx": 64.3,
+      "fenceDistanceAlongPx": 5.5,
       "fenceEdgeIndex": 0,
       "projectedFencePosition": {
         "x": 481.19,
@@ -99,7 +99,7 @@
       "fencePathId": "tr-0005",
       "fenceType": "fence_outer_blue",
       "fenceDistancePx": 0.81,
-      "fenceDistanceAlongPx": 65,
+      "fenceDistanceAlongPx": 44.72,
       "fenceEdgeIndex": 0,
       "projectedFencePosition": {
         "x": 694.97,
@@ -121,7 +121,7 @@
       "fencePathId": "tr-0005",
       "fenceType": "fence_outer_blue",
       "fenceDistancePx": 1.79,
-      "fenceDistanceAlongPx": 113.78,
+      "fenceDistanceAlongPx": 104.32,
       "fenceEdgeIndex": 1,
       "projectedFencePosition": {
         "x": 691.06,
@@ -140,7 +140,7 @@
       "fencePathId": "tr-0006",
       "fenceType": "fence_outer_blue",
       "fenceDistancePx": 0.28,
-      "fenceDistanceAlongPx": 393.11,
+      "fenceDistanceAlongPx": 374.61,
       "fenceEdgeIndex": 5,
       "projectedFencePosition": {
         "x": 587.97,
@@ -162,7 +162,7 @@
       "fencePathId": "tr-0005",
       "fenceType": "fence_outer_blue",
       "fenceDistancePx": 0.08,
-      "fenceDistanceAlongPx": 286.29,
+      "fenceDistanceAlongPx": 231.53,
       "fenceEdgeIndex": 3,
       "projectedFencePosition": {
         "x": 756.28,
@@ -181,7 +181,7 @@
       "fencePathId": "tr-0014",
       "fenceType": "fence_inner_gray",
       "fenceDistancePx": 0.86,
-      "fenceDistanceAlongPx": 130.85,
+      "fenceDistanceAlongPx": 127.71,
       "fenceEdgeIndex": 11,
       "projectedFencePosition": {
         "x": 483.77,
@@ -203,7 +203,7 @@
       "fencePathId": "tr-0004",
       "fenceType": "fence_outer_blue",
       "fenceDistancePx": 1.3,
-      "fenceDistanceAlongPx": 883.25,
+      "fenceDistanceAlongPx": 874.34,
       "fenceEdgeIndex": 59,
       "projectedFencePosition": {
         "x": 426.2,
@@ -222,7 +222,7 @@
       "fencePathId": "tr-0004",
       "fenceType": "fence_outer_blue",
       "fenceDistancePx": 1.07,
-      "fenceDistanceAlongPx": 67.31,
+      "fenceDistanceAlongPx": 53.57,
       "fenceEdgeIndex": 3,
       "projectedFencePosition": {
         "x": 729.96,
@@ -241,7 +241,7 @@
       "fencePathId": "tr-0004",
       "fenceType": "fence_outer_blue",
       "fenceDistancePx": 1.02,
-      "fenceDistanceAlongPx": 89.43,
+      "fenceDistanceAlongPx": 71.71,
       "fenceEdgeIndex": 4,
       "projectedFencePosition": {
         "x": 734.31,
@@ -260,7 +260,7 @@
       "fencePathId": "tr-0004",
       "fenceType": "fence_outer_blue",
       "fenceDistancePx": 0.4,
-      "fenceDistanceAlongPx": 18.55,
+      "fenceDistanceAlongPx": 5.19,
       "fenceEdgeIndex": 0,
       "projectedFencePosition": {
         "x": 707,
@@ -279,7 +279,7 @@
       "fencePathId": "tr-0004",
       "fenceType": "fence_outer_blue",
       "fenceDistancePx": 0.69,
-      "fenceDistanceAlongPx": 180.6,
+      "fenceDistanceAlongPx": 175.41,
       "fenceEdgeIndex": 10,
       "projectedFencePosition": {
         "x": 793.31,
@@ -298,7 +298,7 @@
       "fencePathId": "tr-0004",
       "fenceType": "fence_outer_blue",
       "fenceDistancePx": 2.68,
-      "fenceDistanceAlongPx": 283.45,
+      "fenceDistanceAlongPx": 280.95,
       "fenceEdgeIndex": 19,
       "projectedFencePosition": {
         "x": 800.08,
@@ -317,7 +317,7 @@
       "fencePathId": "tr-0004",
       "fenceType": "fence_outer_blue",
       "fenceDistancePx": 1.16,
-      "fenceDistanceAlongPx": 375.95,
+      "fenceDistanceAlongPx": 367.89,
       "fenceEdgeIndex": 27,
       "projectedFencePosition": {
         "x": 732.5,
@@ -336,7 +336,7 @@
       "fencePathId": "tr-0004",
       "fenceType": "fence_outer_blue",
       "fenceDistancePx": 0.86,
-      "fenceDistanceAlongPx": 1268.6,
+      "fenceDistanceAlongPx": 1261.34,
       "fenceEdgeIndex": 83,
       "projectedFencePosition": {
         "x": 596.22,
@@ -355,7 +355,7 @@
       "fencePathId": "tr-0004",
       "fenceType": "fence_outer_blue",
       "fenceDistancePx": 0.71,
-      "fenceDistanceAlongPx": 1228.5,
+      "fenceDistanceAlongPx": 1217.8,
       "fenceEdgeIndex": 79,
       "projectedFencePosition": {
         "x": 565.75,
@@ -374,7 +374,7 @@
       "fencePathId": "tr-0004",
       "fenceType": "fence_outer_blue",
       "fenceDistancePx": 0,
-      "fenceDistanceAlongPx": 1135.74,
+      "fenceDistanceAlongPx": 1101.79,
       "fenceEdgeIndex": 74,
       "projectedFencePosition": {
         "x": 561.1,
@@ -384,6 +384,25 @@
       "transportPathId": "tr-0047",
       "transportType": "road_dirt_brown",
       "transportDistancePx": 0.38,
+      "status": "aligned"
+    },
+    {
+      "gateId": "tr-0071",
+      "x": 796.1,
+      "y": 380.3,
+      "fencePathId": "tr-0005",
+      "fenceType": "fence_outer_blue",
+      "fenceDistancePx": 0.66,
+      "fenceDistanceAlongPx": 272.42,
+      "fenceEdgeIndex": 3,
+      "projectedFencePosition": {
+        "x": 796.24,
+        "y": 379.65
+      },
+      "secondFenceCandidate": null,
+      "transportPathId": "tr-0038",
+      "transportType": "road_dirt_brown",
+      "transportDistancePx": 1.9,
       "status": "aligned"
     }
   ],
@@ -395,8 +414,8 @@
       "from": "start",
       "to": "tr-0043",
       "fromAlongPx": 0,
-      "toAlongPx": 18.55,
-      "lengthPx": 18.55
+      "toAlongPx": 5.19,
+      "lengthPx": 5.19
     },
     {
       "sectionId": "tr-0004-s02",
@@ -404,9 +423,9 @@
       "type": "fence_outer_blue",
       "from": "tr-0043",
       "to": "tr-0041",
-      "fromAlongPx": 18.55,
-      "toAlongPx": 67.31,
-      "lengthPx": 48.76
+      "fromAlongPx": 5.19,
+      "toAlongPx": 53.57,
+      "lengthPx": 48.38
     },
     {
       "sectionId": "tr-0004-s03",
@@ -414,9 +433,9 @@
       "type": "fence_outer_blue",
       "from": "tr-0041",
       "to": "tr-0042",
-      "fromAlongPx": 67.31,
-      "toAlongPx": 89.43,
-      "lengthPx": 22.12
+      "fromAlongPx": 53.57,
+      "toAlongPx": 71.71,
+      "lengthPx": 18.14
     },
     {
       "sectionId": "tr-0004-s04",
@@ -424,9 +443,9 @@
       "type": "fence_outer_blue",
       "from": "tr-0042",
       "to": "tr-0044",
-      "fromAlongPx": 89.43,
-      "toAlongPx": 180.6,
-      "lengthPx": 91.17
+      "fromAlongPx": 71.71,
+      "toAlongPx": 175.41,
+      "lengthPx": 103.7
     },
     {
       "sectionId": "tr-0004-s05",
@@ -434,9 +453,9 @@
       "type": "fence_outer_blue",
       "from": "tr-0044",
       "to": "tr-0045",
-      "fromAlongPx": 180.6,
-      "toAlongPx": 283.45,
-      "lengthPx": 102.85
+      "fromAlongPx": 175.41,
+      "toAlongPx": 280.95,
+      "lengthPx": 105.54
     },
     {
       "sectionId": "tr-0004-s06",
@@ -444,9 +463,9 @@
       "type": "fence_outer_blue",
       "from": "tr-0045",
       "to": "tr-0046",
-      "fromAlongPx": 283.45,
-      "toAlongPx": 375.95,
-      "lengthPx": 92.5
+      "fromAlongPx": 280.95,
+      "toAlongPx": 367.89,
+      "lengthPx": 86.94
     },
     {
       "sectionId": "tr-0004-s07",
@@ -454,9 +473,9 @@
       "type": "fence_outer_blue",
       "from": "tr-0046",
       "to": "tr-0033",
-      "fromAlongPx": 375.95,
-      "toAlongPx": 883.25,
-      "lengthPx": 507.3
+      "fromAlongPx": 367.89,
+      "toAlongPx": 874.34,
+      "lengthPx": 506.45
     },
     {
       "sectionId": "tr-0004-s08",
@@ -464,9 +483,9 @@
       "type": "fence_outer_blue",
       "from": "tr-0033",
       "to": "tr-0051",
-      "fromAlongPx": 883.25,
-      "toAlongPx": 1135.74,
-      "lengthPx": 252.49
+      "fromAlongPx": 874.34,
+      "toAlongPx": 1101.79,
+      "lengthPx": 227.45
     },
     {
       "sectionId": "tr-0004-s09",
@@ -474,9 +493,9 @@
       "type": "fence_outer_blue",
       "from": "tr-0051",
       "to": "tr-0050",
-      "fromAlongPx": 1135.74,
-      "toAlongPx": 1228.5,
-      "lengthPx": 92.76
+      "fromAlongPx": 1101.79,
+      "toAlongPx": 1217.8,
+      "lengthPx": 116.01
     },
     {
       "sectionId": "tr-0004-s10",
@@ -484,9 +503,9 @@
       "type": "fence_outer_blue",
       "from": "tr-0050",
       "to": "tr-0049",
-      "fromAlongPx": 1228.5,
-      "toAlongPx": 1268.6,
-      "lengthPx": 40.1
+      "fromAlongPx": 1217.8,
+      "toAlongPx": 1261.34,
+      "lengthPx": 43.54
     },
     {
       "sectionId": "tr-0004-s11",
@@ -494,9 +513,9 @@
       "type": "fence_outer_blue",
       "from": "tr-0049",
       "to": "end",
-      "fromAlongPx": 1268.6,
+      "fromAlongPx": 1261.34,
       "toAlongPx": 1409.89,
-      "lengthPx": 141.29
+      "lengthPx": 148.55
     },
     {
       "sectionId": "tr-0005-s01",
@@ -505,8 +524,8 @@
       "from": "start",
       "to": "tr-0028",
       "fromAlongPx": 0,
-      "toAlongPx": 65,
-      "lengthPx": 65
+      "toAlongPx": 44.72,
+      "lengthPx": 44.72
     },
     {
       "sectionId": "tr-0005-s02",
@@ -514,9 +533,9 @@
       "type": "fence_outer_blue",
       "from": "tr-0028",
       "to": "tr-0029",
-      "fromAlongPx": 65,
-      "toAlongPx": 113.78,
-      "lengthPx": 48.78
+      "fromAlongPx": 44.72,
+      "toAlongPx": 104.32,
+      "lengthPx": 59.6
     },
     {
       "sectionId": "tr-0005-s03",
@@ -524,9 +543,29 @@
       "type": "fence_outer_blue",
       "from": "tr-0029",
       "to": "tr-0031",
-      "fromAlongPx": 113.78,
+      "fromAlongPx": 104.32,
+      "toAlongPx": 231.53,
+      "lengthPx": 127.21
+    },
+    {
+      "sectionId": "tr-0005-s04",
+      "pathId": "tr-0005",
+      "type": "fence_outer_blue",
+      "from": "tr-0031",
+      "to": "tr-0071",
+      "fromAlongPx": 231.53,
+      "toAlongPx": 272.42,
+      "lengthPx": 40.89
+    },
+    {
+      "sectionId": "tr-0005-s05",
+      "pathId": "tr-0005",
+      "type": "fence_outer_blue",
+      "from": "tr-0071",
+      "to": "end",
+      "fromAlongPx": 272.42,
       "toAlongPx": 286.29,
-      "lengthPx": 172.51
+      "lengthPx": 13.87
     },
     {
       "sectionId": "tr-0006-s01",
@@ -535,8 +574,18 @@
       "from": "start",
       "to": "tr-0030",
       "fromAlongPx": 0,
+      "toAlongPx": 374.61,
+      "lengthPx": 374.61
+    },
+    {
+      "sectionId": "tr-0006-s02",
+      "pathId": "tr-0006",
+      "type": "fence_outer_blue",
+      "from": "tr-0030",
+      "to": "end",
+      "fromAlongPx": 374.61,
       "toAlongPx": 393.11,
-      "lengthPx": 393.11
+      "lengthPx": 18.5
     },
     {
       "sectionId": "tr-0007-s01",
@@ -545,8 +594,8 @@
       "from": "start",
       "to": "tr-0025",
       "fromAlongPx": 0,
-      "toAlongPx": 66.23,
-      "lengthPx": 66.23
+      "toAlongPx": 62.49,
+      "lengthPx": 62.49
     },
     {
       "sectionId": "tr-0007-s02",
@@ -554,9 +603,19 @@
       "type": "fence_outer_blue",
       "from": "tr-0025",
       "to": "tr-0024",
-      "fromAlongPx": 66.23,
+      "fromAlongPx": 62.49,
+      "toAlongPx": 132.87,
+      "lengthPx": 70.38
+    },
+    {
+      "sectionId": "tr-0007-s03",
+      "pathId": "tr-0007",
+      "type": "fence_outer_blue",
+      "from": "tr-0024",
+      "to": "end",
+      "fromAlongPx": 132.87,
       "toAlongPx": 148.27,
-      "lengthPx": 82.04
+      "lengthPx": 15.4
     },
     {
       "sectionId": "tr-0008-s01",
@@ -573,10 +632,30 @@
       "pathId": "tr-0009",
       "type": "fence_outer_blue",
       "from": "start",
-      "to": "tr-0026",
+      "to": "tr-0027",
       "fromAlongPx": 0,
+      "toAlongPx": 5.5,
+      "lengthPx": 5.5
+    },
+    {
+      "sectionId": "tr-0009-s02",
+      "pathId": "tr-0009",
+      "type": "fence_outer_blue",
+      "from": "tr-0027",
+      "to": "tr-0026",
+      "fromAlongPx": 5.5,
+      "toAlongPx": 24.09,
+      "lengthPx": 18.59
+    },
+    {
+      "sectionId": "tr-0009-s03",
+      "pathId": "tr-0009",
+      "type": "fence_outer_blue",
+      "from": "tr-0026",
+      "to": "end",
+      "fromAlongPx": 24.09,
       "toAlongPx": 64.3,
-      "lengthPx": 64.3
+      "lengthPx": 40.21
     },
     {
       "sectionId": "tr-0010-s01",
@@ -625,8 +704,8 @@
       "from": "start",
       "to": "tr-0032",
       "fromAlongPx": 0,
-      "toAlongPx": 130.85,
-      "lengthPx": 130.85
+      "toAlongPx": 127.71,
+      "lengthPx": 127.71
     },
     {
       "sectionId": "tr-0014-s02",
@@ -634,9 +713,9 @@
       "type": "fence_inner_gray",
       "from": "tr-0032",
       "to": "end",
-      "fromAlongPx": 130.85,
+      "fromAlongPx": 127.71,
       "toAlongPx": 206.8,
-      "lengthPx": 75.95
+      "lengthPx": 79.09
     },
     {
       "sectionId": "tr-0015-s01",
@@ -703,8 +782,8 @@
     {
       "fencePathId": "tr-0004",
       "transportPathId": "tr-0001",
-      "x": 666.9,
-      "y": 189.3,
+      "x": 666.87,
+      "y": 189.28,
       "gateId": null,
       "nearestGateDistancePx": 76.39,
       "status": "review-unmarked"
@@ -712,8 +791,8 @@
     {
       "fencePathId": "tr-0004",
       "transportPathId": "tr-0001",
-      "x": 659,
-      "y": 183,
+      "x": 658.96,
+      "y": 183.03,
       "gateId": null,
       "nearestGateDistancePx": 81.31,
       "status": "review-unmarked"
@@ -721,8 +800,8 @@
     {
       "fencePathId": "tr-0004",
       "transportPathId": "tr-0021",
-      "x": 425.9,
-      "y": 368.9,
+      "x": 425.88,
+      "y": 368.91,
       "gateId": "tr-0033",
       "nearestGateDistancePx": 1.82,
       "status": "gate-nearby"
@@ -730,8 +809,8 @@
     {
       "fencePathId": "tr-0004",
       "transportPathId": "tr-0036",
-      "x": 706.6,
-      "y": 591.7,
+      "x": 706.57,
+      "y": 591.74,
       "gateId": "tr-0043",
       "nearestGateDistancePx": 0.75,
       "status": "gate-nearby"
@@ -739,8 +818,8 @@
     {
       "fencePathId": "tr-0004",
       "transportPathId": "tr-0038",
-      "x": 734.2,
-      "y": 534,
+      "x": 734.18,
+      "y": 533.95,
       "gateId": "tr-0042",
       "nearestGateDistancePx": 1.15,
       "status": "gate-nearby"
@@ -757,8 +836,8 @@
     {
       "fencePathId": "tr-0004",
       "transportPathId": "tr-0038",
-      "x": 800.2,
-      "y": 366.4,
+      "x": 800.16,
+      "y": 366.38,
       "gateId": "tr-0045",
       "nearestGateDistancePx": 2.68,
       "status": "gate-nearby"
@@ -766,8 +845,8 @@
     {
       "fencePathId": "tr-0004",
       "transportPathId": "tr-0038",
-      "x": 731.8,
-      "y": 317.4,
+      "x": 731.82,
+      "y": 317.43,
       "gateId": "tr-0046",
       "nearestGateDistancePx": 2.41,
       "status": "gate-nearby"
@@ -775,8 +854,8 @@
     {
       "fencePathId": "tr-0004",
       "transportPathId": "tr-0040",
-      "x": 729.9,
-      "y": 551.1,
+      "x": 729.95,
+      "y": 551.12,
       "gateId": "tr-0041",
       "nearestGateDistancePx": 1.07,
       "status": "gate-nearby"
@@ -784,8 +863,8 @@
     {
       "fencePathId": "tr-0004",
       "transportPathId": "tr-0047",
-      "x": 564.9,
-      "y": 653.5,
+      "x": 564.95,
+      "y": 653.55,
       "gateId": "tr-0050",
       "nearestGateDistancePx": 2.13,
       "status": "gate-nearby"
@@ -794,7 +873,7 @@
       "fencePathId": "tr-0004",
       "transportPathId": "tr-0048",
       "x": 595,
-      "y": 680.2,
+      "y": 680.16,
       "gateId": "tr-0049",
       "nearestGateDistancePx": 1.18,
       "status": "gate-nearby"
@@ -802,8 +881,8 @@
     {
       "fencePathId": "tr-0005",
       "transportPathId": "tr-0022",
-      "x": 693.5,
-      "y": 504.9,
+      "x": 693.47,
+      "y": 504.94,
       "gateId": "tr-0028",
       "nearestGateDistancePx": 1.76,
       "status": "gate-nearby"
@@ -811,8 +890,8 @@
     {
       "fencePathId": "tr-0005",
       "transportPathId": "tr-0022",
-      "x": 756.6,
-      "y": 371.1,
+      "x": 756.63,
+      "y": 371.05,
       "gateId": "tr-0031",
       "nearestGateDistancePx": 0.37,
       "status": "gate-nearby"
@@ -820,8 +899,8 @@
     {
       "fencePathId": "tr-0005",
       "transportPathId": "tr-0023",
-      "x": 689.9,
-      "y": 466.4,
+      "x": 689.85,
+      "y": 466.39,
       "gateId": "tr-0029",
       "nearestGateDistancePx": 3.53,
       "status": "gate-nearby"
@@ -829,17 +908,17 @@
     {
       "fencePathId": "tr-0005",
       "transportPathId": "tr-0038",
-      "x": 798.1,
-      "y": 380.1,
-      "gateId": null,
-      "nearestGateDistancePx": 16.39,
-      "status": "review-unmarked"
+      "x": 798.06,
+      "y": 380.05,
+      "gateId": "tr-0071",
+      "nearestGateDistancePx": 1.98,
+      "status": "gate-nearby"
     },
     {
       "fencePathId": "tr-0006",
       "transportPathId": "tr-0019",
       "x": 587.8,
-      "y": 247.9,
+      "y": 247.89,
       "gateId": "tr-0030",
       "nearestGateDistancePx": 0.62,
       "status": "gate-nearby"
@@ -848,7 +927,7 @@
       "fencePathId": "tr-0007",
       "transportPathId": "tr-0018",
       "x": 651,
-      "y": 264.2,
+      "y": 264.19,
       "gateId": "tr-0025",
       "nearestGateDistancePx": 0.58,
       "status": "gate-nearby"
@@ -856,8 +935,8 @@
     {
       "fencePathId": "tr-0007",
       "transportPathId": "tr-0018",
-      "x": 721,
-      "y": 274.8,
+      "x": 720.96,
+      "y": 274.78,
       "gateId": "tr-0024",
       "nearestGateDistancePx": 1.46,
       "status": "gate-nearby"
@@ -865,8 +944,8 @@
     {
       "fencePathId": "tr-0009",
       "transportPathId": "tr-0022",
-      "x": 481.2,
-      "y": 434.7,
+      "x": 481.23,
+      "y": 434.67,
       "gateId": "tr-0027",
       "nearestGateDistancePx": 0.04,
       "status": "gate-nearby"
@@ -874,8 +953,8 @@
     {
       "fencePathId": "tr-0009",
       "transportPathId": "tr-0023",
-      "x": 497.7,
-      "y": 428.9,
+      "x": 497.67,
+      "y": 428.93,
       "gateId": "tr-0026",
       "nearestGateDistancePx": 1.38,
       "status": "gate-nearby"
@@ -883,8 +962,8 @@
     {
       "fencePathId": "tr-0013",
       "transportPathId": "tr-0001",
-      "x": 664.3,
-      "y": 187.7,
+      "x": 664.27,
+      "y": 187.68,
       "gateId": null,
       "nearestGateDistancePx": 77.45,
       "status": "review-unmarked"
@@ -892,8 +971,8 @@
     {
       "fencePathId": "tr-0014",
       "transportPathId": "tr-0019",
-      "x": 485.8,
-      "y": 317.5,
+      "x": 485.82,
+      "y": 317.49,
       "gateId": "tr-0032",
       "nearestGateDistancePx": 3.47,
       "status": "gate-nearby"
@@ -901,8 +980,8 @@
     {
       "fencePathId": "tr-0014",
       "transportPathId": "tr-0021",
-      "x": 481.5,
-      "y": 323.6,
+      "x": 481.55,
+      "y": 323.57,
       "gateId": null,
       "nearestGateDistancePx": 4.12,
       "status": "review-unmarked"
@@ -910,8 +989,8 @@
     {
       "fencePathId": "tr-0015",
       "transportPathId": "tr-0022",
-      "x": 462.7,
-      "y": 415.6,
+      "x": 462.74,
+      "y": 415.64,
       "gateId": null,
       "nearestGateDistancePx": 26.53,
       "status": "review-unmarked"
@@ -919,8 +998,8 @@
     {
       "fencePathId": "tr-0015",
       "transportPathId": "tr-0022",
-      "x": 468,
-      "y": 420.6,
+      "x": 467.99,
+      "y": 420.63,
       "gateId": null,
       "nearestGateDistancePx": 19.3,
       "status": "review-unmarked"
@@ -928,7 +1007,7 @@
     {
       "fencePathId": "tr-0017",
       "transportPathId": "tr-0021",
-      "x": 483,
+      "x": 482.96,
       "y": 322.3,
       "gateId": "tr-0032",
       "nearestGateDistancePx": 2.22,
@@ -937,8 +1016,8 @@
     {
       "fencePathId": "tr-0034",
       "transportPathId": "tr-0047",
-      "x": 572.7,
-      "y": 634.4,
+      "x": 572.71,
+      "y": 634.38,
       "gateId": null,
       "nearestGateDistancePx": 21.66,
       "status": "review-unmarked"
@@ -946,8 +1025,8 @@
     {
       "fencePathId": "tr-0034",
       "transportPathId": "tr-0047",
-      "x": 577.5,
-      "y": 646.6,
+      "x": 577.54,
+      "y": 646.57,
       "gateId": null,
       "nearestGateDistancePx": 14.03,
       "status": "review-unmarked"
@@ -955,20 +1034,20 @@
     {
       "fencePathId": "tr-0035",
       "transportPathId": "tr-0047",
-      "x": 570,
-      "y": 626.3,
+      "x": 570.02,
+      "y": 626.33,
       "gateId": null,
       "nearestGateDistancePx": 29,
       "status": "review-unmarked"
     }
   ],
   "stats": {
-    "gateCount": 19,
-    "alignedGates": 19,
+    "gateCount": 20,
+    "alignedGates": 20,
     "ambiguousFenceCandidates": 4,
-    "fenceSections": 31,
+    "fenceSections": 37,
     "crossingCount": 29,
-    "unmarkedCrossings": 10,
-    "sectionLengthMaxRoundingErrorPx": 0
-  }
+    "unmarkedCrossings": 9
+  },
+  "notes": "Gate tr-0071 imported from user's revised JSON. Road visual width does not change path geometry or these centerline crossings."
 }
