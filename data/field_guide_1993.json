@@ -4404,7 +4404,7 @@
     "blue": "青い主区画フェンス（暫定）",
     "grayFence": "灰色の内部仕切りフェンス（暫定）"
   },
-  "version": "0.3.6",
+  "version": "0.3.8",
   "roadMaterials": {
     "tan": {
       "classification": "舗装路",
@@ -4521,10 +4521,15 @@
       "id": "tr-0071",
       "x": 796.1,
       "y": 380.3
+    },
+    {
+      "id": "tr-0072",
+      "x": 458.9,
+      "y": 392.6
     }
   ],
   "traceSource": "data/user_traced_paths_20261126.json",
-  "tracedPathsStatus": "2026-11-26: ユーザーの再アップロード71件・822点（ゲート tr-0071 追加）を反映。既存の経路座標は変更せず。",
+  "tracedPathsStatus": "手動入力72件（ゲート21件）を保存。13路線の表示補正は原本と分離。ルート・ゲート接続は未確定。",
   "rendering": {
     "roadWidthsPx": {
       "compactedEarth": {
@@ -4544,5 +4549,6 @@
       }
     },
     "notes": "reference coordinate pixel widths, user tracing centerlines unchanged; visual widths do not define simulation clearance"
-  }
+  },
+  "displayRoadOffsets": "data/road_display_offsets_v038.json"
 }
