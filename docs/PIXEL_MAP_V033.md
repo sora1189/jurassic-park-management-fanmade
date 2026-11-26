@@ -5,8 +5,8 @@
 Jurassic Field Guide（https://lucca2951.wixsite.com/jurassic-field-guide/jurassic-park ）を**配置モデル**として使用する。元画像をゲーム背景に貼るのではなく、座標・輪郭・道路・フェンスを別のデータと描画レイヤーに持たせたオリジナルのピクセルアートで再構成する。
 
 ## 線種
-- `roads.tan`：茶色の未舗装道路。幅広い砂利／土の表現、支柱なし
-- `roads.grayDirt.paths`：灰色の未舗装・作業道候補。幅広い土の表現、支柱なし
+- `roads.tan`：舗装路。島内の土を締め固めた比較的平滑な道路（アスファルトではない）。路面幅を確保し、支柱なし
+- `roads.grayDirt.paths`：未舗装路。森林を伐開しただけの荒れた道（草・根・起伏を残す）。舗装路より細く、不均一な縁、支柱なし
 - `roads.orange`：観光ツアー経路
 - `fences.blue.paths`：青い主区画フェンス候補。細い線と支柱
 - `fences.gray.paths`：内部の仕切りフェンス候補。細い銀色線と支柱
