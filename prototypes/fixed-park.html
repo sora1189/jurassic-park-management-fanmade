@@ -56,9 +56,8 @@ function pixelLayer(kind,built=false){
  if(kind==='tour'){
   for(const p of mapData.roads.orange){path(p,'#634e2f',12);path(p,built?'#f0c45b':'#c99c45',8);path(p,'#f9dc91',2,[12,8]);}
  }
- if(kind==='fences'){
-  const groups=[{paths:mapData.fences.blue.paths,c1:'#164f5d',c2:built?'#75cee7':'#438fa4',post:'#b6d9d5',step:22},
-  {paths:mapData.fences.gray.paths,c1:'#474945',c2:built?'#e4e6e3':'#a7b2b2',post:'#e3d9bc',step:18}];
+ if(kind==='fencesBlue'||kind==='fencesGray'){
+  const groups=kind==='fencesBlue'?[{paths:mapData.fences.blue.paths,c1:'#164f5d',c2:built?'#75cee7':'#438fa4',post:'#b6d9d5',step:22}]:[{paths:mapData.fences.gray.paths,c1:'#474945',c2:built?'#e4e6e3':'#a7b2b2',post:'#e3d9bc',step:18}];
   for(const grp of groups)for(const p of grp.paths){
    path(p,grp.c1,7);path(p,grp.c2,2.5);
    for(let i=0;i<p.length-1;i++){
@@ -66,7 +65,7 @@ function pixelLayer(kind,built=false){
     for(let j=0;j<count;j++){const t=j/count,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;
       g.fillStyle='#2f403b';g.fillRect(x-3,y-4,7,10);
       g.fillStyle=grp.post;g.fillRect(x-2,y-5,4,8);
-      if(kind==='fences'&&built&&j%3===0){g.fillStyle='#f5d66d';g.fillRect(x,y-3,2,2);}
+      if(built&&j%3===0){g.fillStyle='#f5d66d';g.fillRect(x,y-3,2,2);}
     }
    }
   }
@@ -83,7 +82,7 @@ function draw(){
  ctx.drawImage(pixelLayer('ground'),0,0,938,952);
  if(visibleLayers.roads)ctx.drawImage(pixelLayer('roads',state.sites.road_central.stage===2),0,0,938,952);
  if(visibleLayers.tour)ctx.drawImage(pixelLayer('tour',state.sites.tour_route.stage===2),0,0,938,952);
- if(visibleLayers.fences)ctx.drawImage(pixelLayer('fences',state.sites.fence_blue.stage===2&&state.sites.fence_gray.stage===2),0,0,938,952);
+ if(visibleLayers.fences){ctx.drawImage(pixelLayer('fencesBlue',state.sites.fence_blue.stage===2),0,0,938,952);ctx.drawImage(pixelLayer('fencesGray',state.sites.fence_gray.stage===2),0,0,938,952);}
  if(visibleLayers.markers)for(let i=0;i<sites.length;i++){
   const s=sites[i],p=state.sites[s.id],project=s.kind==='フェンス'||['road_south','road_central','tour_route'].includes(s.id),animal=s.kind==='飼育区画';
   if(layer==='facility'&&(project||animal)||layer==='paddock'&&!animal||layer==='project'&&!project)continue;
@@ -102,7 +101,7 @@ function draw(){
 function select(id){selected=id;render();}
 function render(){const s=sites.find(z=>z.id===selected),p=state.sites[s.id],a=eligibility(state,s);$('cash').textContent='資金 '+fmt(state.money);$('day').textContent='DAY '+state.day;$('progress').textContent='完成 '+Object.values(state.sites).filter(p=>p.stage===2).length+' / '+sites.length;
 const missing=(a.missing||[]).map(id=>sites.find(z=>z.id===id).name).join('、');
-$('detail').innerHTML='<small>'+s.kind+' / '+s.id.toUpperCase()+'</small><h2>'+s.name+'</h2><p>'+names[p.stage]+(p.job?'・工事中（残り '+p.job.remaining+' 日）':'')+'</p><p class="muted">'+s.source+'</p><div class="row"><span>開発総額</span><b>'+fmt(s.cost)+'</b></div><div class="row"><span>計画消費電力</span><b>'+s.power+' kW</b></div><div class="row"><span>耐久性（予定値）</span><b>'+ (p.stage===2?p.condition+'%':'未設置')+'</b></div><p>前提施設：'+(s.requires.map(id=>sites.find(z=>z.id===id).name).join('、')||'なし')+'</p><button id="action" class="wide" '+(a.ok?'':'disabled')+'>'+(a.ok?(p.stage===0?'土地整備':'建設')+' '+fmt(a.cost)+' / '+a.days+'日':a.reason)+'</button><p class="muted">'+missing+'</p>';
+$('detail').innerHTML='<small>'+s.kind+' / '+s.id.toUpperCase()+'</small><h2>'+s.name+'</h2><p>'+names[p.stage]+(p.job?'・工事中（残り '+p.job.remaining+' 日）':'')+'</p><p class="muted">'+s.source+'</p><div class="row"><span>開発総額</span><b>'+fmt(s.cost)+'</b></div><div class="row"><span>計画消費電力</span><b>'+(s.power??'未設定')+' kW</b></div><div class="row"><span>耐久性（予定値）</span><b>'+ (p.stage===2?p.condition+'%':'未設置')+'</b></div><p>前提施設：'+(s.requires.map(id=>sites.find(z=>z.id===id).name).join('、')||'なし')+'</p><button id="action" class="wide" '+(a.ok?'':'disabled')+'>'+(a.ok?(p.stage===0?'土地整備':'建設')+' '+fmt(a.cost)+' / '+a.days+'日':a.reason)+'</button><p class="muted">'+missing+'</p>';
 $('action').onclick=()=>{start(state,s);render()};const other=$('other');other.replaceChildren();if(tab==='ledger'){const g=document.createElement('div');g.className='grid';for(const x of sites){const b=document.createElement('button');b.className='item';b.textContent=x.name+' ｜ '+names[state.sites[x.id].stage];b.onclick=()=>{selected=x.id;layer='all';document.querySelectorAll('[data-layer]').forEach(b=>b.classList.toggle('active',b.dataset.layer==='all'));show('map')};g.append(b);}other.append(g);}else if(tab==='log'){for(const line of state.log){const p=document.createElement('p');p.textContent=line;other.append(p);}}else if(tab==='research'||tab==='control'){other.textContent=tab==='research'?'研究機能は次の開発段階で実装。フィールド研究所は島タブから建設可能。':'管制機能は未実装。電力は計画値のみで、実際の給電・故障判定は今後実装。';}draw();}
 function show(t){tab=t;$('map').hidden=t!=='map';$('other').hidden=t==='map';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));render();}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));$('next').onclick=()=>{advance(state,sites);render()};$('fit').onclick=()=>{zoom=1;panX=panY=0;draw()};
