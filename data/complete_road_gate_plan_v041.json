@@ -1,6 +1,6 @@
 {
   "schema": "ingen-complete-network-plan/v1",
-  "version": "0.4.1-plan",
+  "version": "0.4.1-rejected-gates",
   "approvedOn": "2026-11-27 JST",
   "sourceTrace": "data/user_traced_paths_20261126.json",
   "sourceOffsets": "data/road_display_offsets_v038.json",
@@ -1049,8 +1049,8 @@
       ],
       "kind": "inter-type",
       "reason": "crosses-fence",
-      "status": "approved-by-user",
-      "approvedCondition": "proposed-gate-at-crossing",
+      "status": "held-for-paddock-safety-review",
+      "approvedCondition": "道路全接続の意図は維持。ただし肉食恐竜パドックを横断しない新しい道路形状が決まるまで運用承認しない。",
       "source": "user approval 2026-11-27 JST"
     },
     {
@@ -1085,8 +1085,8 @@
       ],
       "kind": "inter-type",
       "reason": "crosses-fence",
-      "status": "approved-by-user",
-      "approvedCondition": "proposed-gate-at-crossing",
+      "status": "held-for-paddock-safety-review",
+      "approvedCondition": "道路全接続の意図は維持。ただし肉食恐竜パドックを横断しない新しい道路形状が決まるまで運用承認しない。",
       "source": "user approval 2026-11-27 JST"
     },
     {
@@ -1112,8 +1112,8 @@
       "ungatedCrossing": [],
       "kind": "same-type",
       "reason": "long-gap",
-      "status": "approved-by-user",
-      "approvedCondition": "road-connection",
+      "status": "held-for-paddock-safety-review",
+      "approvedCondition": "道路全接続の意図は維持。ただし肉食恐竜パドックを横断しない新しい道路形状が決まるまで運用承認しない。",
       "source": "user approval 2026-11-27 JST"
     },
     {
@@ -1139,8 +1139,8 @@
       "ungatedCrossing": [],
       "kind": "same-type",
       "reason": "too-close-to-fence",
-      "status": "approved-by-user",
-      "approvedCondition": "road-connection",
+      "status": "held-for-paddock-safety-review",
+      "approvedCondition": "道路全接続の意図は維持。ただし肉食恐竜パドックを横断しない新しい道路形状が決まるまで運用承認しない。",
       "source": "user approval 2026-11-27 JST"
     },
     {
@@ -1166,8 +1166,8 @@
       "ungatedCrossing": [],
       "kind": "same-type",
       "reason": "long-gap",
-      "status": "approved-by-user",
-      "approvedCondition": "road-connection",
+      "status": "held-for-paddock-safety-review",
+      "approvedCondition": "道路全接続の意図は維持。ただし肉食恐竜パドックを横断しない新しい道路形状が決まるまで運用承認しない。",
       "source": "user approval 2026-11-27 JST"
     },
     {
@@ -1193,8 +1193,8 @@
       "ungatedCrossing": [],
       "kind": "same-type",
       "reason": "medium-gap",
-      "status": "approved-by-user",
-      "approvedCondition": "road-connection",
+      "status": "held-for-paddock-safety-review",
+      "approvedCondition": "道路全接続の意図は維持。ただし肉食恐竜パドックを横断しない新しい道路形状が決まるまで運用承認しない。",
       "source": "user approval 2026-11-27 JST"
     },
     {
@@ -1220,8 +1220,8 @@
       "ungatedCrossing": [],
       "kind": "same-type",
       "reason": "long-gap",
-      "status": "approved-by-user",
-      "approvedCondition": "road-connection",
+      "status": "held-for-paddock-safety-review",
+      "approvedCondition": "道路全接続の意図は維持。ただし肉食恐竜パドックを横断しない新しい道路形状が決まるまで運用承認しない。",
       "source": "user approval 2026-11-27 JST"
     },
     {
@@ -1247,8 +1247,8 @@
       "ungatedCrossing": [],
       "kind": "same-type",
       "reason": "medium-gap",
-      "status": "approved-by-user",
-      "approvedCondition": "road-connection",
+      "status": "held-for-paddock-safety-review",
+      "approvedCondition": "道路全接続の意図は維持。ただし肉食恐竜パドックを横断しない新しい道路形状が決まるまで運用承認しない。",
       "source": "user approval 2026-11-27 JST"
     },
     {
@@ -1274,8 +1274,8 @@
       "ungatedCrossing": [],
       "kind": "same-type",
       "reason": "long-gap",
-      "status": "approved-by-user",
-      "approvedCondition": "road-connection",
+      "status": "held-for-paddock-safety-review",
+      "approvedCondition": "道路全接続の意図は維持。ただし肉食恐竜パドックを横断しない新しい道路形状が決まるまで運用承認しない。",
       "source": "user approval 2026-11-27 JST"
     },
     {
@@ -1301,8 +1301,8 @@
       "ungatedCrossing": [],
       "kind": "same-type",
       "reason": "medium-gap",
-      "status": "approved-by-user",
-      "approvedCondition": "road-connection",
+      "status": "held-for-paddock-safety-review",
+      "approvedCondition": "道路全接続の意図は維持。ただし肉食恐竜パドックを横断しない新しい道路形状が決まるまで運用承認しない。",
       "source": "user approval 2026-11-27 JST"
     }
   ],
@@ -1318,7 +1318,8 @@
       ],
       "purpose": "北東部フェンス横断・主区画",
       "type": "service",
-      "status": "proposed"
+      "status": "rejected",
+      "rejectionReason": "飼育区画（肉食恐竜パドック）の中を一般/作業道路が通過するルートになるため。ユーザー指摘により不採用。"
     },
     {
       "id": "plan-g02",
@@ -1331,7 +1332,8 @@
       ],
       "purpose": "北東部フェンス横断・内側区分",
       "type": "service",
-      "status": "proposed"
+      "status": "rejected",
+      "rejectionReason": "飼育区画（肉食恐竜パドック）の中を一般/作業道路が通過するルートになるため。ユーザー指摘により不採用。"
     },
     {
       "id": "plan-g03",
@@ -1343,7 +1345,8 @@
       ],
       "purpose": "中央東部の見学ルート横断1",
       "type": "tour",
-      "status": "proposed"
+      "status": "rejected",
+      "rejectionReason": "飼育区画（肉食恐竜パドック）の中を一般/作業道路が通過するルートになるため。ユーザー指摘により不採用。"
     },
     {
       "id": "plan-g04",
@@ -1355,14 +1358,26 @@
       ],
       "purpose": "中央東部の見学ルート横断2",
       "type": "tour",
-      "status": "proposed"
+      "status": "rejected",
+      "rejectionReason": "飼育区画（肉食恐竜パドック）の中を一般/作業道路が通過するルートになるため。ユーザー指摘により不採用。"
     }
   ],
   "explicitAssumptions": [
     "All 10 reviewed endpoint links are approved for a connected network, but do not overwrite hand-traced lines.",
     "At each new connection/fence intersection add a gate; repeated nearby intersection detections should not create duplicate gates.",
     "Original tr-0022 crossed tr-0015 twice and needs two gates in this map proposal.",
-    "The visual network is not yet a passable lane-and-gate simulation; some nearby roads and fences still need geometry validation."
+    "The visual network is not yet a passable lane-and-gate simulation; some nearby roads and fences still need geometry validation.",
+    "2026-11-27: all four proposed gates revoked after user identified carnivore paddock intrusion. No road through carnivore paddocks; emergency service access must not serve as a through-road."
   ],
-  "proposedNotCommittedToUserTrace": true
+  "proposedNotCommittedToUserTrace": true,
+  "status": "revoked-pending-paddock-boundary-review",
+  "safetyRules": {
+    "forbidRoadTransitInsideCarnivorePaddocks": true,
+    "forbidPublicTransitThroughAllPaddocks": true,
+    "gateAloneDoesNotMakeCrossingSafe": true,
+    "roadRoutingMustCheckEnclosurePolygons": true,
+    "carnivoreAccess": "dedicated secure, normally closed staff/service access only",
+    "roadConnectionGoal": "all intended external service roads connected, using detours outside enclosures"
+  },
+  "warning": "Paddock boundaries currently only inferred from lines and 15 marker coordinates; not validated polygons. No corrected gate sites can be responsibly claimed yet."
 }
