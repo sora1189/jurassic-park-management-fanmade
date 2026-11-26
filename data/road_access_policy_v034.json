@@ -1,0 +1,26 @@
+{
+  "schema": "ingen-road-access-policy/v1",
+  "effectiveDate": "2026-11-27 JST",
+  "routeTypes": {
+    "road_dirt_brown": {
+      "surface": "締固め土",
+      "guestAccess": false,
+      "paddockEntry": "allowed-for-staff"
+    },
+    "road_dirt_gray": {
+      "surface": "伐開路",
+      "guestAccess": false,
+      "paddockEntry": "allowed-for-staff"
+    },
+    "tour_route": {
+      "guestAccess": true,
+      "paddockEntry": "review-by-species-and-boundary",
+      "carnivoreTransit": false
+    }
+  },
+  "connectors": "inherit staff-only unless explicitly validated as part of tour; mixed junctions do not grant guests access to staff roads",
+  "gateRules": "Staff road crossing is permitted as layout, but physical gate continuity, authorization, operating state and containment must be verified; previously rejected gate sites are not automatically reinstated.",
+  "existingRoads": "retain geometry, including tr-0038 in Baryonyx paddock",
+  "visitorCenterRaptorPen": "separate secure enclosure, no through-road authorization inferred",
+  "scope": "design policy only; no runtime routing or map geometry change"
+}
