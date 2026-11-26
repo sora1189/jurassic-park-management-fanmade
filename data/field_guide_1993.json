@@ -1355,7 +1355,7 @@
       ]
     ],
     "grayDirt": {
-      "interpretation": "元画像の灰色で道のように見える線。未舗装・補助管理道という仮説。フェンスではない。",
+      "interpretation": "元画像の灰色で道のように見える線。未舗装路＝森林を切り開いただけの道というゲーム上の分類。線の正式な用途は未確定。",
       "paths": [
         [
           [
@@ -2045,11 +2045,27 @@
     }
   },
   "roadSemantics": {
-    "tan": "茶色の管理道路（未舗装）",
-    "grayDirt": "灰色の補助・作業道（未舗装／推定）",
+    "tan": "舗装路：土を締め固めて整備した茶色い道。アスファルト・コンクリート舗装ではない。",
+    "grayDirt": "未舗装路：森林を切り開いただけの道。草・根・凹凸が残り、路面整備は限定的。灰色線との対応は仮設定。",
     "orange": "オレンジの見学ツアー経路（暫定）",
     "blue": "青い主区画フェンス（暫定）",
     "grayFence": "灰色の内部仕切りフェンス（暫定）"
   },
-  "version": "0.3.3"
+  "version": "0.3.4",
+  "roadMaterials": {
+    "tan": {
+      "classification": "舗装路",
+      "surface": "締固め土",
+      "asphalt": false,
+      "roughness": "低",
+      "tracerType": "road_dirt_brown"
+    },
+    "grayDirt": {
+      "classification": "未舗装路",
+      "surface": "伐開された自然地表",
+      "asphalt": false,
+      "roughness": "高",
+      "tracerType": "road_dirt_gray"
+    }
+  }
 }
