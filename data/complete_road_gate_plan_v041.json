@@ -1367,17 +1367,20 @@
     "At each new connection/fence intersection add a gate; repeated nearby intersection detections should not create duplicate gates.",
     "Original tr-0022 crossed tr-0015 twice and needs two gates in this map proposal.",
     "The visual network is not yet a passable lane-and-gate simulation; some nearby roads and fences still need geometry validation.",
-    "2026-11-27: all four proposed gates revoked after user identified carnivore paddock intrusion. No road through carnivore paddocks; emergency service access must not serve as a through-road."
+    "2026-11-27: all four proposed gates revoked after user identified carnivore paddock intrusion. No road through carnivore paddocks; emergency service access must not serve as a through-road.",
+    "2026-11-27 supersedes earlier blanket prohibition: non-tour management roads may pass through paddocks. Guest tour routes must not traverse carnivore enclosures. Previously rejected gate locations remain rejected pending specific validation."
   ],
   "proposedNotCommittedToUserTrace": true,
-  "status": "revoked-pending-paddock-boundary-review",
+  "status": "road-access-policy-revised-pending-gate-validation",
   "safetyRules": {
-    "forbidRoadTransitInsideCarnivorePaddocks": true,
-    "forbidPublicTransitThroughAllPaddocks": true,
+    "forbidRoadTransitInsideCarnivorePaddocks": false,
+    "forbidGuestTransitInsideCarnivorePaddocks": true,
+    "allowStaffRoadsInsidePaddocks": true,
     "gateAloneDoesNotMakeCrossingSafe": true,
     "roadRoutingMustCheckEnclosurePolygons": true,
-    "carnivoreAccess": "dedicated secure, normally closed staff/service access only",
-    "roadConnectionGoal": "all intended external service roads connected, using detours outside enclosures"
+    "carnivoreAccess": "staff-only management roads permitted; controlled gates and access required",
+    "roadConnectionGoal": "connect intended road network while separating guest tour access from staff access"
   },
-  "warning": "Paddock boundaries currently only inferred from lines and 15 marker coordinates; not validated polygons. No corrected gate sites can be responsibly claimed yet."
+  "warning": "Layout access permission is not proof of safe operation; gates and fence closure remain to be validated.",
+  "accessPolicy": "data/road_access_policy_v034.json"
 }
