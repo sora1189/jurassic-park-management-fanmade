@@ -47,7 +47,8 @@ test('standalone game boots, begins construction, advances and saves',()=>{
  new Script(script+'\nglobalThis.JP_TEST={state,sites,start,advance,persist,loadCampaign};').runInContext(context);
  const {state,sites,start,advance,persist,loadCampaign}=context.JP_TEST;
  assert.equal(sites.filter(s=>s.kind==='飼育区画').length,16);
- assert.equal(sites.filter(s=>s.kind==='隔離檻').length,1);
+ assert.equal(sites.filter(s=>s.kind==='隔離檻').length,0,'visitor center raptor holding pen is deferred');
+ assert.ok(!sites.some(s=>s.id==='raptor-holding-visitor-center'));
  assert.ok(sites.filter(s=>s.kind==='飼育区画').every(s=>s.boundaryConfirmed===false));
  const east=sites.find(s=>s.id==='east_dock');
  assert.ok(start(state,east));
