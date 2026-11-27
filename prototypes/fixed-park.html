@@ -43,7 +43,7 @@ const artCache=new Map();
 const colors=['#485849','#a59465','#8da779'];const names=['未開拓','土地整備済み','建設完了'];
 
 
-function getVisualStrokeScale(){return Math.max(.2,visualWidthScale/Math.sqrt(Math.max(1,zoom)));}
+function getVisualStrokeScale(){return Math.max(.12,visualWidthScale/Math.sqrt(Math.max(1,zoom)));}
 function clearInfrastructureArtCache(){for(const k of artCache.keys())if(/^(roads|tour|connectors|fencesBlue|fencesGray):/.test(k))artCache.delete(k);}
 function eachPathStation(points,step,fn){
  let next=0,total=0,index=0;
@@ -448,12 +448,12 @@ if(visibleLayers.markers)for(let i=0;i<sites.length;i++){
   const s=sites[i],p=state.sites[s.id],project=s.kind==='フェンス'||['road_south','road_central','tour_route'].includes(s.id),animal=s.kind==='飼育区画'||s.kind==='隔離檻';
   if(layer==='facility'&&(project||animal)||layer==='paddock'&&!animal||layer==='project'&&!project)continue;
   if(!project&&!animal&&useFacilitySprites){paintFacilityPixel(ctx,s,p,previewFacilityCompletion,selected===s.id);continue;}
-  const radius=animal?14:project?10:14;
+  const radius=(animal?14:project?10:14)*Math.max(.30,1/Math.sqrt(zoom));
   ctx.beginPath();ctx.arc(s.x,s.y,radius,0,Math.PI*2);
   ctx.fillStyle=p.stage===2?(animal?(s.iconColor==='red'?'#a85d4c':'#689d58'):'#e3cd8c'):animal?(s.iconColor==='red'?'#613b38':'#37583c'):project?'#1b3539':'#2e4c59';
   ctx.globalAlpha=p.stage===0?.83:1;ctx.fill();ctx.globalAlpha=1;
   ctx.lineWidth=selected===s.id?3.5:2.1;ctx.strokeStyle=selected===s.id?'#fff1a6':p.job?'#f7c260':p.stage===2?'#d3efc4':animal?'#e0c48d':'#a0c8d7';ctx.stroke();
-  ctx.fillStyle='#fff8de';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 11px system-ui';
+  ctx.fillStyle='#fff8de';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold '+Math.max(4,Math.round(11*Math.max(.30,1/Math.sqrt(zoom))))+'px system-ui';
   ctx.fillText(animal?(s.kind==='隔離檻'?'R':(s.id.match(/fence-both-(\d+)/)?.[1]||'?')):project?'◇':String(i+1).padStart(2,'0'),s.x,s.y+.5);
   if(p.job){ctx.beginPath();ctx.arc(s.x+12,s.y-12,4,0,Math.PI*2);ctx.fillStyle='#f4c95e';ctx.fill();}
  }
