@@ -1,6 +1,48 @@
 # Changelog
 
-## Unreleased
+## Unreleased — development/fixed-park (2026-11-27 現在)
+
+**最新実装は v0.4.7b。** 詳細な実装・安全性・引継ぎ情報は [最新開発進捗](docs/PROJECT_PROGRESS_20261127.md) を参照。
+
+### v0.4.7b — 飼育エリア拡大・細線表示・映画参照の建物改良
+- 16飼育区画から選択して自動拡大（最大10倍）、全体へ戻る操作。線幅25～100%調整とズーム連動の視覚的細線化。
+- ビジターセンターの3円錐茅葺き屋根と曲面外壁、正面ゲートの木製大扉・門柱・炎の表現を強化。
+- **次の未実装要望**：ユーザー提供の飼育エリア画像の表示範囲プリセットと、指定Wixファンサイトの施設アイコンを参考にしたオリジナルのドット絵化。
+
+### v0.4.7 — 建物スプライト
+- 固定14施設に建設段階別のドット絵、完成予想（表示専用）、旧版切替を追加。ゲーム状態・セーブの内容は変えない。
+
+### v0.4.6 — 道路・フェンス・ゲートの装飾
+- 管理道路29、ツアー道路5、主フェンス7、観察フェンス（灰＝白）10、ゲート21に高精細表示と旧版切替を追加。51道路接続候補は暫定表示、3接続は保留。
+
+### v0.4.5 — 地形ドット絵
+- 海岸・浅瀬・海・森林・山岳・河川の詳細描画。旧地形と比較可能。
+
+### v0.4.4a — 元データを保持したマップ修正
+- v0.4.3の道路6路線の補正をゲーム表示へ取り込み、元トレース17フェンス・34道路・21ゲートは保持。
+- フェンス補助30件は未承認のまま、道路接続54候補のうち51表示・3保留。16区画の物理閉鎖は0件。ユーザーは配置の目視確認を了承。
+
+### v0.4.4 — 固定区画と建設
+- 手動v4.1の16飼育区画、建設・日数・資金・独立ローカルセーブを統合。
+- **変更履歴上の補足**：この時点で予定地に含めたビジターセンター前ラプトル隔離檻は、その後ユーザー指示により**後日追加**へ変更し、現行v0.4.7bでは未配置。
+
+### 検証の注意
+- JavaScript構文とデータ整合、過去の簡易DOM/Canvas動作検査あり。
+- **Node全テスト一括実行、実ブラウザ全操作・FPS測定、フェンス・ゲートの物理運用判定は未完了**。安全確定と混同しない。
+- `main`・Workers/D1・クラウドセーブは変更対象外。
+
+---
+
+## Historical notes (pre-v0.4.4a)
+
+- v0.4.4 (development/fixed-park): Imported 16 manually repaired paddock polygons and the separate visitor-center raptor holding pen; linked fixed-area construction stages, operations trial and isolated localStorage save/resume/reset. Original fences/roads/gates and main worker/D1 unchanged.
+- Added a paddock review tab and safety guard so unconfirmed containment areas cannot enter operation; added smoke test and engineering notes.
+- Private GitHub repository initialized.
+- Added development roadmap and cloud architecture plan.
+
+## v0.2.0 (local prototype; not yet deployed)
+- Initial Isla Nublar construction prototype, seven film species, basic building and management.
+
 - v0.4.4 (development/fixed-park): Imported 16 manually repaired paddock polygons and the separate visitor-center raptor holding pen; linked fixed-area construction stages, operations trial and isolated localStorage save/resume/reset. Original fences/roads/gates and main worker/D1 unchanged.
 - Added a paddock review tab and safety guard so unconfirmed containment areas cannot enter operation; added smoke test and engineering notes.
 - Private GitHub repository initialized.
