@@ -1,0 +1,83 @@
+{
+  "schema": "ingen-development-status/v1",
+  "asOfJST": "2026-11-27T16:23:00+09:00",
+  "repository": "sora1189/jurassic-park-management-fanmade",
+  "branch": "development/fixed-park",
+  "latestPrototypeVersion": "0.4.7b",
+  "prototype": "prototypes/fixed-park.html",
+  "sourceOfTruth": {
+    "originalTraces": "data/user_traced_paths_20261126.json",
+    "paddocks": "data/paddocks_manual_v41_20261127.json",
+    "roadAndFenceReview": "data/map_review_v044a.json"
+  },
+  "inventory": {
+    "traceSegments": 72,
+    "staffRoads": 29,
+    "tourRoutes": 5,
+    "totalRoads": 34,
+    "blueFences": 7,
+    "observationFencesGrayWhite": 10,
+    "existingGates": 21,
+    "manualPaddockAreas": 16,
+    "paddockClosedConfirmed": 0,
+    "buildingSprites": 14,
+    "buildableOrSelectableSites": 36,
+    "provisionalRoadConnectors": 51,
+    "withheldConnectors": [
+      "C45",
+      "C46",
+      "C47"
+    ],
+    "fenceStitchProposals": 30,
+    "newGateProposalsUnapproved": 3
+  },
+  "implemented": [
+    "fixedMap",
+    "twoStageConstruction",
+    "moneyAndDay",
+    "localStorageIndependentSave",
+    "areaSelectionLedger",
+    "visualOnlyFacilityPreview",
+    "staffTourPathSeparation",
+    "terrainPixelRenderer",
+    "roadFenceGatePixelRenderer",
+    "fourPhaseFacilitySprites",
+    "paddockSelectAndFocus",
+    "zoomUpTo10",
+    "roadFenceVisualWidthSlider",
+    "filmInspiredVisitorCenterAndMainGate"
+  ],
+  "limitations": [
+    "No verified physical enclosure for 16 paddocks",
+    "No operational gate lock/electricity/vehicle traversal",
+    "Paddock01/Paddock16 boundary ambiguity",
+    "Tour/observation clearance unverified",
+    "Wix fan-site icon extraction and original pixel icon adaptation not completed",
+    "User screenshot-specific enclosure viewport is not registered as a preset",
+    "Visitor center raptor holding pen deferred; not present in active game",
+    "No real-browser comprehensive performance test recorded",
+    "Power and finances beyond prototype are unimplemented"
+  ],
+  "nextImplementation": "0.4.8",
+  "userDeliveryFormat": [
+    "island overview JPG",
+    "user area close-up JPG",
+    "before-after JPG",
+    "web HTML if readily possible"
+  ],
+  "artifactsLocation": "Previous visual JPG/HTML previews remain in conversation attachments; not committed as binary files",
+  "testing": {
+    "latestStaticScriptSyntax": true,
+    "paddockEmbeddedEqualsSource": true,
+    "allNodeTestsRunThisTurn": false,
+    "fullBrowserFPSVerified": false
+  },
+  "constraints": [
+    "Do not modify main or production DB",
+    "Do not edit 72 source traces",
+    "Keep gray and white as same observation fence",
+    "Do not claim closed areas or approved new gates",
+    "Use original asset art informed by references; respect third-party image rights"
+  ],
+  "report": "docs/PROJECT_PROGRESS_20261127.md"
+}
