@@ -9,10 +9,10 @@ const read=p=>readFileSync(resolve(root,p),'utf8');
 const src=JSON.parse(read('data/paddocks_manual_v41_20261127.json'));
 const html=read('prototypes/fixed-park.html');
 const traces=JSON.parse(read('data/user_traced_paths_20261126.json'));
-const match=html.match(/<script id="paddock-v41-data" type="application\\/json">([\\s\\S]*?)<\\/script>/);
+const match=html.match(/<script id="paddock-v41-data" type="application\/json">([\s\S]*?)<\/script>/);
 assert.ok(match,'embedded map is missing');
 const embedded=JSON.parse(match[1]);
-const script=html.match(/<script>\\s*'use strict';([\\s\\S]*?)<\\/script>/)?.[1];
+const script=html.match(/<script>\s*'use strict';([\s\S]*?)<\/script>/)?.[1];
 assert.ok(script,'game runtime is missing');
 
 test('v4.1 is embedded without silently altering area data',()=>{
@@ -44,7 +44,7 @@ test('standalone game boots, begins construction, advances and saves',()=>{
  };
  document.getElementById('paddock-v41-data').textContent=match[1];
  const context=createContext({document,window:{devicePixelRatio:1},ResizeObserver:class{observe(){}},localStorage:{getItem(k){return storage.get(k)||null},setItem(k,v){storage.set(k,v)}},confirm:()=>true});
- new Script(script+'\\nglobalThis.JP_TEST={state,sites,start,advance,persist,loadCampaign};').runInContext(context);
+ new Script(script+'\nglobalThis.JP_TEST={state,sites,start,advance,persist,loadCampaign};').runInContext(context);
  const {state,sites,start,advance,persist,loadCampaign}=context.JP_TEST;
  assert.equal(sites.filter(s=>s.kind==='飼育区画').length,16);
  assert.equal(sites.filter(s=>s.kind==='隔離檻').length,1);
