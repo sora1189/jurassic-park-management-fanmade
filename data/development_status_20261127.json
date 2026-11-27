@@ -3,7 +3,7 @@
   "asOfJST": "2026-11-27T16:23:00+09:00",
   "repository": "sora1189/jurassic-park-management-fanmade",
   "branch": "development/fixed-park",
-  "latestPrototypeVersion": "0.4.7b",
+  "latestPrototypeVersion": "0.4.7c",
   "prototype": "prototypes/fixed-park.html",
   "sourceOfTruth": {
     "originalTraces": "data/user_traced_paths_20261126.json",
@@ -45,18 +45,21 @@
     "paddockSelectAndFocus",
     "zoomUpTo10",
     "roadFenceVisualWidthSlider",
-    "filmInspiredVisitorCenterAndMainGate"
+    "filmInspiredVisitorCenterAndMainGate",
+    "userScreenshotEastPaddockViewportPreset",
+    "fourteenOriginalFacilityPixelSymbols",
+    "visualSwitchBetweenIconsAndBuildingSprites"
   ],
   "limitations": [
     "No verified physical enclosure for 16 paddocks",
     "No operational gate lock/electricity/vehicle traversal",
     "Paddock01/Paddock16 boundary ambiguity",
     "Tour/observation clearance unverified",
-    "Wix fan-site icon extraction and original pixel icon adaptation not completed",
-    "User screenshot-specific enclosure viewport is not registered as a preset",
     "Visitor center raptor holding pen deferred; not present in active game",
     "No real-browser comprehensive performance test recorded",
-    "Power and finances beyond prototype are unimplemented"
+    "Power and finances beyond prototype are unimplemented",
+    "JFG source icon pixels were not directly copied or traced; original symbols only",
+    "Screenshot viewport uses an approximate world-coordinate registration"
   ],
   "nextImplementation": "0.4.8",
   "userDeliveryFormat": [
@@ -79,5 +82,12 @@
     "Do not claim closed areas or approved new gates",
     "Use original asset art informed by references; respect third-party image rights"
   ],
-  "report": "docs/PROJECT_PROGRESS_20261127.md"
+  "report": "docs/PROJECT_PROGRESS_20261127.md",
+  "latestChangeDocument": "docs/EAST_PADDOCK_ICONS_V047C.md",
+  "visualPreviewsInConversation": [
+    "JP_v047c_01_overview.jpg",
+    "JP_v047c_02_east_paddocks.jpg",
+    "JP_v047c_03_before_after.jpg",
+    "JP_v047c_three_previews.html"
+  ]
 }
