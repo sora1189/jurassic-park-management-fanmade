@@ -55,5 +55,10 @@ test('standalone game boots, begins construction, advances and saves',()=>{
  assert.equal(state.sites.east_dock.stage,1);
  assert.equal(state.day,3);
  assert.equal(loadCampaign().sites.east_dock.stage,1);
+ const enclosure=sites.find(s=>s.kind==='飼育区画');
+ state.sites[enclosure.id].stage=2;
+ state.sites[enclosure.id].operational=true;
+ persist();
+ assert.equal(loadCampaign().sites[enclosure.id].operational,false,'unconfirmed paddock must not become operational via save');
  assert.ok(storage.has('ingen.jp.fixed-park.campaign.v044'));
 });
