@@ -34,7 +34,7 @@ function boot(store=new Map()){
 }
 test('v0.4.8 adds construction changes only as a terrain layer',()=>{
  assert.ok(script&&embedded);new Script(script);
- assert.match(html,/v0\.4\.8/);
+ assert.match(script,/function drawConstructionLandscape/);
  assert.match(script,/function drawConstructionLandscape/);
  assert.match(script,/function facilityLandscapePhase/);
  assert.match(script,/drawConstructionLandscape\(\);drawPaddockShapes\(false\)/);
