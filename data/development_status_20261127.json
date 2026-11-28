@@ -3,7 +3,7 @@
   "asOfJST": "2026-11-27T16:23:00+09:00",
   "repository": "sora1189/jurassic-park-management-fanmade",
   "branch": "development/fixed-park",
-  "latestPrototypeVersion": "0.4.7d",
+  "latestPrototypeVersion": "0.4.7e",
   "prototype": "prototypes/fixed-park.html",
   "sourceOfTruth": {
     "originalTraces": "data/user_traced_paths_20261126.json",
@@ -52,7 +52,11 @@
     "userUploadedPngIconAtlasEmbeddedWebP",
     "twelvePaddockSpeciesIconRenders",
     "fourteenUserArtworkFacilityIconRenders",
-    "iconModeToggleWithoutSaveMutation"
+    "iconModeToggleWithoutSaveMutation",
+    "singleUserSuppliedMapIconSet",
+    "clickToOpenFacilityImageAndDescription",
+    "largeSpeciesArtInDetails",
+    "originalFacilityConceptArtInDetailPanel"
   ],
   "limitations": [
     "No verified physical enclosure for 16 paddocks",
@@ -80,7 +84,8 @@
     "latestStaticScriptSyntax": true,
     "paddockEmbeddedEqualsSource": true,
     "allNodeTestsRunThisTurn": false,
-    "fullBrowserFPSVerified": false
+    "fullBrowserFPSVerified": false,
+    "assetSelectorMockVerified": true
   },
   "constraints": [
     "Do not modify main or production DB",
@@ -90,7 +95,7 @@
     "Use original asset art informed by references; respect third-party image rights"
   ],
   "report": "docs/PROJECT_PROGRESS_20261127.md",
-  "latestChangeDocument": "docs/USER_SUPPLIED_ICONS_V047D.md",
+  "latestChangeDocument": "docs/ICON_DETAILS_V047E.md",
   "visualPreviewsInConversation": [
     "JP_v047c_01_overview.jpg",
     "JP_v047c_02_east_paddocks.jpg",
