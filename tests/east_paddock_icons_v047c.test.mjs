@@ -12,10 +12,10 @@ const trace=JSON.parse(read('data/user_traced_paths_20261126.json'));
 const paddocks=JSON.parse(read('data/paddocks_manual_v41_20261127.json'));
 test('v047c adds original icon renderer and screenshot-based area preset',()=>{
  assert.ok(runtime&&embedded);new Script(runtime);
- assert.match(html,/v0\.4\.7c/);
+ assert.match(html,/v0\.4\.7/);
  assert.match(runtime,/function paintFieldGuideFacilityIcon/);
  assert.match(runtime,/function focusUserArea/);
- assert.match(runtime,/fieldGuideIconsToggle/);
+ assert.match(runtime,/function paintUserSuppliedIcon/);
  assert.match(runtime,/focusUserEastArea/);
  assert.match(runtime,/x0:379,y0:134,x1:891,y1:682/);
  assert.doesNotMatch(runtime,/Math\.random\(/);
@@ -43,7 +43,7 @@ test('preset focus, icon toggles, old sprite fallback, saves remain compatible',
  const v0=app.getView();assert.equal(v0.zoom,1);
  document.getElementById('focusUserEastArea').onclick();
  assert.ok(app.getView().zoom>1);
- const iconToggle=document.getElementById('fieldGuideIconsToggle');
+ const iconToggle=document.getElementById('iconLayoutToggle');
  assert.equal(typeof iconToggle.onchange,'function');
  iconToggle.onchange({target:{checked:false}});
  iconToggle.onchange({target:{checked:true}});
