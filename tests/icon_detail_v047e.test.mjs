@@ -9,7 +9,7 @@ const script=h.match(/<script>\s*'use strict';([\s\S]*?)<\/script>/)?.[1];
 const data=h.match(/<script id="paddock-v41-data" type="application\/json">([\s\S]*?)<\/script>/)?.[1];
 test('single uploaded icon display and selection details are wired',()=>{
  assert.ok(script&&data);new Script(script);
- assert.match(h,/v0\.4\.7/);
+ assert.match(script,/function jpDrawSelectionArt/);
  assert.match(h,/id="detailArtworkCanvas"/); // string assembled into the detail panel
  assert.doesNotMatch(h,/id="fieldGuideIconsToggle"/);
  assert.doesNotMatch(h,/id="facilitySpriteToggle"/);
