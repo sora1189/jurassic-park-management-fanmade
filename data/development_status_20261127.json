@@ -3,7 +3,7 @@
   "asOfJST": "2026-11-28T00:00:00+09:00",
   "repository": "sora1189/jurassic-park-management-fanmade",
   "branch": "development/fixed-park",
-  "latestPrototypeVersion": "0.6-ui1",
+  "latestPrototypeVersion": "0.7-ui-phase1",
   "prototype": "prototypes/fixed-park.html",
   "sourceOfTruth": {
     "originalTraces": "data/user_traced_paths_20261126.json",
@@ -88,7 +88,13 @@
     "topStatsAndHazardDeck",
     "metallicTabsAndDetailCards",
     "collapsibleAdvancedMapLayers",
-    "visualMapHUD"
+    "visualMapHUD",
+    "blueInGenThirteenScreenShell",
+    "consoleOverviewAndTwelveMenuItems",
+    "liveFinancePowerDinosaurStaffAndLogisticsScreens",
+    "playableDemoAccessibleFromOverview",
+    "existingConstructionAndRepairActionsInScreens",
+    "bottomParkStatusTicker"
   ],
   "limitations": [
     "No verified physical enclosure for 16 paddocks",
@@ -112,7 +118,7 @@
     "Chapters 2-4 need distinct maps and campaign rules",
     "Integrated game remains local HTML, not deployed to authenticated cloud accounts"
   ],
-  "nextImplementation": "physical-staff-vehicles-gates",
+  "nextImplementation": "phase2-construction-facility-economy-power-logistics",
   "userDeliveryFormat": [
     "island overview JPG",
     "user area close-up JPG",
@@ -140,7 +146,11 @@
     "liveBrowserEndToEndVerified": false,
     "uiAllControlIdsVerified": true,
     "uiStaticCssBalanced": true,
-    "uiClickDetailMockVerified": true
+    "uiClickDetailMockVerified": true,
+    "thirteenScreenMockVerified": true,
+    "legacyDiagnosticScreensMockVerified": true,
+    "buildAndSaveMockVerified": true,
+    "realBrowserEndToEndVerified": false
   },
   "constraints": [
     "Do not modify main or production DB",
@@ -150,7 +160,7 @@
     "Use original asset art informed by references; respect third-party image rights"
   ],
   "report": "docs/PROJECT_PROGRESS_20261127.md",
-  "latestChangeDocument": "docs/INGEN_CONSOLE_UI_V061.md",
+  "latestChangeDocument": "docs/CONSOLE_13_SCREENS_V07.md",
   "visualPreviewsInConversation": [
     "JP_v05a_01_overview.jpg",
     "JP_v05a_02_power_closeup.jpg",
@@ -217,5 +227,19 @@
     "entrypoint": "index.html",
     "syncedWithDevelopment": true,
     "liveWebsiteChecked": false
-  }
+  },
+  "uiPhase1": {
+    "screens": 13,
+    "overview": 1,
+    "managementScreens": 12,
+    "blueReferenceBased": true,
+    "actualGameData": true,
+    "legacyDiagnosticScreensPreserved": 8,
+    "cloudSaveUnchanged": true
+  },
+  "roadmapNext": [
+    "Phase 2: construction and operations integration",
+    "Phase 3: dinosaurs research tourism and staff",
+    "Phase 4: accidents campaigns and chapters"
+  ]
 }
