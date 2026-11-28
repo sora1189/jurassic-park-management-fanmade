@@ -258,6 +258,48 @@ function dailyOps(sim,place=sites){
  o.latest='DAY '+sim.day+' ｜ 在庫更新・飼育・研究・来園者計算完了';
  sim.log=sim.log.slice(0,200);
 }
+
+const DEMO_BACKUP_KEY='ingen.jp.fixed-park.playtest-backup.v060';
+function makePlayableDemo(){
+ if(!confirm('現在の試遊状況を別キーにバックアップして、映画風のデモ用パークを準備します。フェンス未検証の仮飼育を含みます。実行しますか？'))return false;
+ try{if(!localStorage.getItem(DEMO_BACKUP_KEY))localStorage.setItem(DEMO_BACKUP_KEY,JSON.stringify(state));}
+ catch(e){return false;}
+ const sim=initial(sites);
+ sim.day=25;sim.money=525000;
+ for(const id of ['east_dock','road_south','road_central','geothermal','field_lab','visitor_center','main_gate','maintenance','tour_route','fence_blue','fence_gray','fence_gates','fence-both-04']){
+  if(sim.sites[id]){sim.sites[id].stage=2;sim.sites[id].job=null;}
+ }
+ for(const id of ['geothermal','field_lab','visitor_center','main_gate','maintenance','east_dock']){
+  sim.sites[id].operational=true;
+ }
+ sim.operations.crew={engineer:2,ranger:2,scientist:2,guide:2};
+ sim.operations.research.points=24;sim.operations.research.unlocks=['genetics'];
+ sim.operations.stock={food:65,parts:18,materials:40};
+ sim.operations.previewEnclosures=true;
+ const added=opsIntroduce(sim,'fence-both-04','velociraptor');
+ const opened=added&&opsTogglePark(sim);
+ if(!opened)return false;
+ sim.log.unshift('DAY '+sim.day+' 映画風プレイテストの初期状態を生成（元のセーブは別途バックアップ）');
+ Object.assign(state,sim);
+ return true;
+}
+function restorePlayableDemo(){
+ const json=localStorage.getItem(DEMO_BACKUP_KEY);
+ if(!json||!confirm('デモ開始前のセーブを復元します。現在のデモ内での進行は戻ります。よろしいですか？'))return false;
+ const snapshot=localStorage.getItem(STORAGE_KEY);
+ try{
+  localStorage.setItem(STORAGE_KEY,json);
+  const restored=loadCampaign();
+  if(!restored)throw Error('invalid backup');
+  Object.assign(state,restored);
+  localStorage.removeItem(DEMO_BACKUP_KEY);
+  return true;
+ }catch(e){
+  if(snapshot!==null)localStorage.setItem(STORAGE_KEY,snapshot);
+  return false;
+ }
+}
+
 let opsSection='logistics';
 function opsLabel(host,name,body){
  const title=document.createElement('h3');title.textContent=name;host.append(title);
@@ -275,6 +317,8 @@ function opsSwitch(host,label,on,fn){
 function renderOps(host){
  const o=state.operations,heading=document.createElement('h2');heading.textContent='InGen 島内運営・試遊（統合プロトタイプ）';host.append(heading);
  opsText(host,'この画面は物流・職員・研究・飼育・開園・緊急対応の最小ゲームループ。道路の物理的な接続とフェンスの閉鎖は未確認。','muted');
+ opsButton(host,'デモ用パークを準備（元のセーブは退避）',()=>makePlayableDemo());
+ opsButton(host,'デモ開始前のセーブを復元',()=>restorePlayableDemo(),!!localStorage.getItem(DEMO_BACKUP_KEY));
  const picker=document.createElement('select');picker.id='opsSection';
  for(const [id,name] of [['logistics','物流・通信'],['staff','職員'],['science','研究'],['animals','恐竜'],['visitors','来園者'],['incident','事故・映画イベント']]){
   const opt=document.createElement('option');opt.value=id;opt.textContent=name;picker.append(opt);
