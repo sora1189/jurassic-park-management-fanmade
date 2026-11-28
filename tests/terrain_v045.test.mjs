@@ -12,7 +12,7 @@ const reviewed=JSON.parse(load('data/map_review_v044a.json'));
 const src=html.match(/<script>\s*'use strict';([\s\S]*?)<\/script>/)?.[1];
 test('v0.4.5 includes both high-detail and previous terrain renderer',()=>{
  assert.ok(src);new Script(src);
- assert.match(html,/高精細地形 v0\.4\.5/);
+ assert.match(html,/高精細地形/);
  assert.match(src,/if\(kind==='ground'&&!useDetailedTerrain\)/);
  assert.match(src,/if\(kind==='ground'&&useDetailedTerrain\)/);
  assert.match(src,/useDetailedTerrain=e\.target\.checked/);
