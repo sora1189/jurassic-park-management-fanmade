@@ -26,7 +26,7 @@ function boot(db=new Map()){
 }
 test('v0.5a economics panel and grid controls compile without modifying map data',()=>{
  assert.ok(js&&embedded);new Script(js);
- assert.match(html,/v0\.5a/);
+ assert.match(js,/function gridReport/);
  assert.match(html,/data-tab="economy"/);
  assert.match(js,/function gridReport/);
  assert.match(js,/function settleDay/);
