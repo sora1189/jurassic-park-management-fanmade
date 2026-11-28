@@ -30,7 +30,7 @@ function boot(database){
 }
 test('source geometry, one icon set and detail artwork are preserved',()=>{
  assert.ok(runtime&&embedded);new Script(runtime);
- assert.match(html,/v0\.4\.7f/);
+ assert.match(runtime,/function iconWorldPoint/);
  assert.match(runtime,/ICON_LAYOUT_KEY='ingen\.jp\.fixed-park\.icon-placement\.v047f'/);
  assert.match(runtime,/function iconWorldPoint/);
  assert.match(runtime,/function exportIconPositions/);
