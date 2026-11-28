@@ -116,7 +116,7 @@ const OPS_SHIP={food:{label:'飼料',count:25,cost:2400},parts:{label:'交換部
  materials:{label:'建設資材',count:18,cost:3100}};
 const OPS_TECH={genetics:{label:'遺伝子復元',points:12,cost:4200},
  treatment:{label:'獣医療改善',points:20,cost:5000},
- resilience:{label:'非常電源設計',points:25,cost:6200}};
+ resilience:{label:'設備耐候性改良',points:25,cost:6200}};
 function safeOperations(raw){
  const fresh=freshOperations();
  if(!raw||typeof raw!=='object'||Array.isArray(raw))return fresh;
@@ -231,8 +231,8 @@ function dailyOps(sim,place=sites){
  let living=0;
  for(const [id,a] of Object.entries(o.animals)){
   const need=Math.max(1,a.count);
-  if(o.stock.food>=need){o.stock.food-=need;a.health=Math.min(100,a.health+(o.crew.ranger>0?2:0));}
-  else{a.health=Math.max(0,a.health-14);o.park.rating=Math.max(0,o.park.rating-3);
+  if(o.stock.food>=need){o.stock.food-=need;a.health=Math.min(100,a.health+(o.crew.ranger>0?(o.research.unlocks.includes('treatment')?6:2):0));}
+  else{a.health=Math.max(0,a.health-(o.research.unlocks.includes('treatment')?9:14));o.park.rating=Math.max(0,o.park.rating-3);
    if(a.health<45&&!o.incidents.some(i=>i.type==='hungry'&&!i.resolved)){o.incidents.unshift({type:'hungry',day:sim.day,resolved:false});}
   }
   if(a.health<=0){delete o.animals[id];sim.log.unshift('DAY '+sim.day+' 飼育失敗：'+id+' の個体を喪失');}
@@ -247,12 +247,12 @@ function dailyOps(sim,place=sites){
  }else{o.park.guests=0;}
  if(o.park.open&&sim.day>=30&&!o.seen.includes('storm')){
   o.seen.push('storm');o.incidents.unshift({type:'storm',day:sim.day,resolved:false});
-  sim.sites.geothermal.condition=Math.max(0,sim.sites.geothermal.condition-40);
+  sim.sites.geothermal.condition=Math.max(0,sim.sites.geothermal.condition-(o.research.unlocks.includes('resilience')?15:40));
   o.park.guests=0;sim.log.unshift('DAY '+sim.day+' 映画イベント（試作）：嵐で発電設備が損傷');
  }
  if(o.park.open&&sim.day>=60&&!o.seen.includes('sabotage')){
   o.seen.push('sabotage');o.incidents.unshift({type:'sabotage',day:sim.day,resolved:false});
-  sim.sites.geothermal.condition=Math.max(0,sim.sites.geothermal.condition-50);
+  sim.sites.geothermal.condition=Math.max(0,sim.sites.geothermal.condition-(o.research.unlocks.includes('resilience')?30:50));
   o.park.guests=0;sim.log.unshift('DAY '+sim.day+' 映画イベント（試作）：内部破壊工作を検知');
  }
  o.latest='DAY '+sim.day+' ｜ 在庫更新・飼育・研究・来園者計算完了';
