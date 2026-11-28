@@ -3,7 +3,7 @@
   "asOfJST": "2026-11-27T16:23:00+09:00",
   "repository": "sora1189/jurassic-park-management-fanmade",
   "branch": "development/fixed-park",
-  "latestPrototypeVersion": "0.4.7c",
+  "latestPrototypeVersion": "0.4.7d",
   "prototype": "prototypes/fixed-park.html",
   "sourceOfTruth": {
     "originalTraces": "data/user_traced_paths_20261126.json",
@@ -48,7 +48,11 @@
     "filmInspiredVisitorCenterAndMainGate",
     "userScreenshotEastPaddockViewportPreset",
     "fourteenOriginalFacilityPixelSymbols",
-    "visualSwitchBetweenIconsAndBuildingSprites"
+    "visualSwitchBetweenIconsAndBuildingSprites",
+    "userUploadedPngIconAtlasEmbeddedWebP",
+    "twelvePaddockSpeciesIconRenders",
+    "fourteenUserArtworkFacilityIconRenders",
+    "iconModeToggleWithoutSaveMutation"
   ],
   "limitations": [
     "No verified physical enclosure for 16 paddocks",
@@ -59,7 +63,10 @@
     "No real-browser comprehensive performance test recorded",
     "Power and finances beyond prototype are unimplemented",
     "JFG source icon pixels were not directly copied or traced; original symbols only",
-    "Screenshot viewport uses an approximate world-coordinate registration"
+    "Screenshot viewport uses an approximate world-coordinate registration",
+    "Proceratosaurus icon absent in uploaded images; species uses fallback marker",
+    "Spinosaurus asset imported but unassigned",
+    "Raptor holding facility art imported but facility remains deferred"
   ],
   "nextImplementation": "0.4.8",
   "userDeliveryFormat": [
@@ -83,11 +90,19 @@
     "Use original asset art informed by references; respect third-party image rights"
   ],
   "report": "docs/PROJECT_PROGRESS_20261127.md",
-  "latestChangeDocument": "docs/EAST_PADDOCK_ICONS_V047C.md",
+  "latestChangeDocument": "docs/USER_SUPPLIED_ICONS_V047D.md",
   "visualPreviewsInConversation": [
     "JP_v047c_01_overview.jpg",
     "JP_v047c_02_east_paddocks.jpg",
     "JP_v047c_03_before_after.jpg",
     "JP_v047c_three_previews.html"
+  ],
+  "userSuppliedIconManifest": "data/user_supplied_icon_manifest_v047d.json",
+  "deliveredPreviews": [
+    "JP_v047d_01_overview.jpg",
+    "JP_v047d_02_east_paddocks.jpg",
+    "JP_v047d_03_before_after.jpg",
+    "JP_v047d_three_previews.html",
+    "JP_v047d_user_icons_pack.zip"
   ]
 }
