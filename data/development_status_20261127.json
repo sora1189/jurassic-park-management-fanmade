@@ -3,7 +3,7 @@
   "asOfJST": "2026-11-28T00:00:00+09:00",
   "repository": "sora1189/jurassic-park-management-fanmade",
   "branch": "development/fixed-park",
-  "latestPrototypeVersion": "0.6-playtest",
+  "latestPrototypeVersion": "0.6-ui1",
   "prototype": "prototypes/fixed-park.html",
   "sourceOfTruth": {
     "originalTraces": "data/user_traced_paths_20261126.json",
@@ -83,7 +83,12 @@
     "visitorOpenAndTicketRevenue",
     "deterministicStormAndSabotageEvents",
     "manualEmergencyResponse",
-    "chapterOneQuickDemoWithLocalBackupRestore"
+    "chapterOneQuickDemoWithLocalBackupRestore",
+    "industrialInGenControlRoomSkin",
+    "topStatsAndHazardDeck",
+    "metallicTabsAndDetailCards",
+    "collapsibleAdvancedMapLayers",
+    "visualMapHUD"
   ],
   "limitations": [
     "No verified physical enclosure for 16 paddocks",
@@ -132,7 +137,10 @@
     "demoRollbackMockVerified": true,
     "stormSabotageDayChecksVerified": true,
     "fullNodeSuiteRun": false,
-    "liveBrowserEndToEndVerified": false
+    "liveBrowserEndToEndVerified": false,
+    "uiAllControlIdsVerified": true,
+    "uiStaticCssBalanced": true,
+    "uiClickDetailMockVerified": true
   },
   "constraints": [
     "Do not modify main or production DB",
@@ -142,7 +150,7 @@
     "Use original asset art informed by references; respect third-party image rights"
   ],
   "report": "docs/PROJECT_PROGRESS_20261127.md",
-  "latestChangeDocument": "docs/INTEGRATED_PLAYTEST_V06.md",
+  "latestChangeDocument": "docs/INGEN_CONSOLE_UI_V061.md",
   "visualPreviewsInConversation": [
     "JP_v05a_01_overview.jpg",
     "JP_v05a_02_power_closeup.jpg",
@@ -202,5 +210,12 @@
     "normalAdmissionAllowed": false,
     "explicitDemoToggleRequired": true,
     "doesNotChangeTraceCoordinates": true
+  },
+  "gameplayVersion": "0.6-playtest",
+  "publicRelease": {
+    "branch": "gh-pages",
+    "entrypoint": "index.html",
+    "syncedWithDevelopment": true,
+    "liveWebsiteChecked": false
   }
 }
