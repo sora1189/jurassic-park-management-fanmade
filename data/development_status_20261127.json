@@ -3,7 +3,7 @@
   "asOfJST": "2026-11-28T00:00:00+09:00",
   "repository": "sora1189/jurassic-park-management-fanmade",
   "branch": "development/fixed-park",
-  "latestPrototypeVersion": "0.4.8",
+  "latestPrototypeVersion": "0.5a",
   "prototype": "prototypes/fixed-park.html",
   "sourceOfTruth": {
     "originalTraces": "data/user_traced_paths_20261126.json",
@@ -66,7 +66,14 @@
     "forestClearingAndLevelingLandscape",
     "temporaryConstructionGrounds",
     "finishedLandscapedFacilityGrounds",
-    "toggleableConstructionLandscapeLayer"
+    "toggleableConstructionLandscapeLayer",
+    "dailyParkBudgetAnd90DayLedger",
+    "facilityUpkeepAndOperationalExpense",
+    "temporaryInGenGrantThroughDay60",
+    "virtualGeothermalCapacityDispatch",
+    "powerWaitingAndRestoration",
+    "economyControlTabs",
+    "legacySaveOptionalEconomyMigration"
   ],
   "limitations": [
     "No verified physical enclosure for 16 paddocks",
@@ -81,9 +88,12 @@
     "Proceratosaurus icon absent in uploaded images; species uses fallback marker",
     "Spinosaurus asset imported but unassigned",
     "Raptor holding facility art imported but facility remains deferred",
-    "Icon position overrides are browser-local; exporting the JSON is necessary to share or adopt a common default"
+    "Icon position overrides are browser-local; exporting the JSON is necessary to share or adopt a common default",
+    "Communications network and goods transport not implemented; v0.5b",
+    "Power allocation is virtual capacity only; no physical wiring, gate or fence safety modeled",
+    "Visitor ticketing and operational park revenue not implemented"
   ],
-  "nextImplementation": "0.5",
+  "nextImplementation": "0.5b",
   "userDeliveryFormat": [
     "island overview JPG",
     "user area close-up JPG",
@@ -100,7 +110,10 @@
     "iconDragAndReloadMockVerified": true,
     "iconJsonImportMockVerified": true,
     "landscapeStageMockVerified": true,
-    "actualBrowserFPSVerified": false
+    "actualBrowserFPSVerified": false,
+    "powerFinanceMockVerified": true,
+    "completeNodeTestSuiteRun": false,
+    "realBrowserFpsVerified": false
   },
   "constraints": [
     "Do not modify main or production DB",
@@ -110,12 +123,12 @@
     "Use original asset art informed by references; respect third-party image rights"
   ],
   "report": "docs/PROJECT_PROGRESS_20261127.md",
-  "latestChangeDocument": "docs/LANDSCAPE_V048.md",
+  "latestChangeDocument": "docs/ECONOMY_POWER_V05A.md",
   "visualPreviewsInConversation": [
-    "JP_v048_01_overview.jpg",
-    "JP_v048_02_closeup.jpg",
-    "JP_v048_03_before_after.jpg",
-    "JP_v048_three_previews.html"
+    "JP_v05a_01_overview.jpg",
+    "JP_v05a_02_power_closeup.jpg",
+    "JP_v05a_03_before_after.jpg",
+    "JP_v05a_three_previews.html"
   ],
   "userSuppliedIconManifest": "data/user_supplied_icon_manifest_v047d.json",
   "deliveredPreviews": [
@@ -152,5 +165,16 @@
     "buildingArtOnMap": false,
     "paddockAreaForestsNotCleared": true,
     "facilityFootprintApproximate": true
+  },
+  "economy": {
+    "startingMoney": 750000,
+    "corporateGrantPerDay": 2000,
+    "corporateGrantLastDay": 60,
+    "adminPerDay": 900,
+    "dailyRevenueBeforeParkOpening": 0,
+    "generatorMaxKW": 2400,
+    "siteElectricityProfiles": 14,
+    "physicalTransmissionModeled": false,
+    "oldSaveSchemaVersionUnchanged": true
   }
 }
