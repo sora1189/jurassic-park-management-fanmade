@@ -92,7 +92,7 @@ function renderPowerPanel(host){
   const item=document.createElement('div');item.className='econ-metric';const label=document.createElement('small');label.textContent=name;const bold=document.createElement('b');bold.textContent=value;item.append(label,bold);cards.append(item);
  }
  host.append(cards);
- const meter=document.createElement('div');meter.className='energy-meter',bar=document.createElement('div');
+ const meter=document.createElement('div');meter.className='energy-meter';const bar=document.createElement('div');
  bar.style.width=report.supply?Math.min(100,report.used/report.supply*100)+'%':'0%';meter.append(bar);host.append(meter);
  if(report.waiting.length){const alert=document.createElement('p');alert.className='econ-warning';alert.textContent='給電待機：'+report.waiting.map(id=>sites.find(s=>s.id===id)?.name||id).join('、');host.append(alert);}
  for(const s of sites.filter(s=>powerProfiles[s.id])){
