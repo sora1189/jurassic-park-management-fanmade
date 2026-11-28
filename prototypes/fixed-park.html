@@ -29,7 +29,7 @@ const state=loadCampaign()||initial(sites),canvas=$('canvas'),ctx=canvas.getCont
 const ICON_LAYOUT_KEY='ingen.jp.fixed-park.icon-placement.v047f';
 const ICON_LAYOUT_SCHEMA='ingen-icon-positions/v1';
 let iconEditMode=false,iconPointerDrag=null,ignoreNextMapClick=false;
-function editableIconSite(s){return !!s&&(s.kind==='飼育区画'||Object.prototype.hasOwnProperty.call(jpUploadedSpriteIndex,s.id));}
+function editableIconSite(s){return !!s&&(s.kind==='飼育区画'||(!['フェンス','道路','ツアー'].includes(s.kind)&&!['road_south','road_central','tour_route'].includes(s.id)));}
 function sanitizeIconPositions(entries){
  const result={};
  if(!entries||typeof entries!=='object'||Array.isArray(entries))return result;
@@ -784,7 +784,7 @@ $('detail').innerHTML='<small>'+s.kind+' / '+s.id.toUpperCase()+'</small><h2>'+s
 jpDrawSelectionArt();
 if(editableIconSite(s)){
  const set=$('setIconPosition'),reset=$('resetIconPosition');
- set.onclick=()=>{const x=Number($('iconPositionX').value),y=Number($('iconPositionY').value);if(updateIconPosition(s.id,x,y))render();};
+ set.onclick=()=>{const vx=$('iconPositionX').value,vy=$('iconPositionY').value;if(vx===''||vy==='')return;const x=Number(vx),y=Number(vy);if(updateIconPosition(s.id,x,y))render();};
  reset.onclick=()=>resetIconPosition(s.id);
 }
 $('action').onclick=()=>{if(start(state,s))persist();render()};if(p.stage===2){const safe=s.kind!=='飼育区画'&&s.kind!=='隔離檻'||s.boundaryConfirmed===true;const b=document.createElement('button');b.className='wide';b.disabled=!safe;b.textContent=!safe?'閉鎖未確認：生体搬入・運用不可':p.operational?'試験運用を停止':'試験運用を開始';const note=document.createElement('p');note.className='muted';note.textContent=safe?'運用状態：'+(p.operational?'試験運用中':'停止中')+'（給電・ゲート・実車両の判定は今後実装）':'この区画の塗り範囲は実際のフェンスではありません。閉鎖確認前の運用は禁止。';$('detail').append(note,b);b.onclick=()=>{if(!safe)return;p.operational=!p.operational;state.log.unshift('Day '+state.day+' '+s.name+'：'+(p.operational?'試験運用開始':'運用停止'));persist();render()};}const other=$('other');other.replaceChildren();if(tab==='ledger'){const g=document.createElement('div');g.className='grid';for(const x of sites){const b=document.createElement('button');b.className='item';b.textContent=x.name+' ｜ '+names[state.sites[x.id].stage];b.onclick=()=>{selected=x.id;layer='all';document.querySelectorAll('[data-layer]').forEach(b=>b.classList.toggle('active',b.dataset.layer==='all'));show('map')};g.append(b);}other.append(g);}else if(tab==='log'){for(const line of state.log){const p=document.createElement('p');p.textContent=line;other.append(p);}}else if(tab==='audit'){
