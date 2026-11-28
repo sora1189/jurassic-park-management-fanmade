@@ -15,8 +15,8 @@ test('v047 contains art for fourteen static facilities and previous fallback',()
  assert.match(js,/function paintFacilityPixel/);
  assert.match(js,/let useFacilitySprites=true/);
  assert.match(js,/previewFacilityCompletion=false/);
- assert.match(js,/if\(!project&&!animal&&useFacilitySprites\)/);
- assert.match(js,/facilitySpriteToggle/);
+ assert.match(js,/function jpDrawSelectionArt/);
+ assert.doesNotMatch(html,/id="facilitySpriteToggle"/);
  assert.match(js,/facilityPreviewToggle/);
  assert.match(js,/const STORAGE_KEY='ingen\.jp\.fixed-park\.campaign\.v044'/);
 });
@@ -33,8 +33,7 @@ test('rendering and preview work for stage 0, prep, construction, completion wit
  assert.equal(sites.filter(s=>s.kind==='隔離檻').length,0);
  const before=JSON.stringify(state);
  document.getElementById('facilityPreviewToggle').onchange({target:{checked:true}});
- document.getElementById('facilitySpriteToggle').onchange({target:{checked:false}});
- document.getElementById('facilitySpriteToggle').onchange({target:{checked:true}});
+ assert.match(html,/detailArtworkCanvas/);
  assert.equal(JSON.stringify(state),before,'visual preview must never mutate saved state');
  for(const p of [{stage:0,job:null,condition:100},{stage:1,job:null,condition:100},{stage:1,job:{remaining:1},condition:100},{stage:2,job:null,condition:80,operational:true}]){
   paintFacilityPixel(ctx,buildings[0],p,false,false);
