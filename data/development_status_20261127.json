@@ -1,9 +1,9 @@
 {
   "schema": "ingen-development-status/v1",
-  "asOfJST": "2026-11-27T16:23:00+09:00",
+  "asOfJST": "2026-11-28T00:00:00+09:00",
   "repository": "sora1189/jurassic-park-management-fanmade",
   "branch": "development/fixed-park",
-  "latestPrototypeVersion": "0.4.7f",
+  "latestPrototypeVersion": "0.4.8",
   "prototype": "prototypes/fixed-park.html",
   "sourceOfTruth": {
     "originalTraces": "data/user_traced_paths_20261126.json",
@@ -61,7 +61,12 @@
     "manualIconDragPlacement",
     "numericIconPositionEditing",
     "independentIconPositionLocalSave",
-    "iconPositionJSONExportImport"
+    "iconPositionJSONExportImport",
+    "siteConstructionStagesDriveTerrainAppearance",
+    "forestClearingAndLevelingLandscape",
+    "temporaryConstructionGrounds",
+    "finishedLandscapedFacilityGrounds",
+    "toggleableConstructionLandscapeLayer"
   ],
   "limitations": [
     "No verified physical enclosure for 16 paddocks",
@@ -78,7 +83,7 @@
     "Raptor holding facility art imported but facility remains deferred",
     "Icon position overrides are browser-local; exporting the JSON is necessary to share or adopt a common default"
   ],
-  "nextImplementation": "0.4.8",
+  "nextImplementation": "0.5",
   "userDeliveryFormat": [
     "island overview JPG",
     "user area close-up JPG",
@@ -93,7 +98,9 @@
     "fullBrowserFPSVerified": false,
     "assetSelectorMockVerified": true,
     "iconDragAndReloadMockVerified": true,
-    "iconJsonImportMockVerified": true
+    "iconJsonImportMockVerified": true,
+    "landscapeStageMockVerified": true,
+    "actualBrowserFPSVerified": false
   },
   "constraints": [
     "Do not modify main or production DB",
@@ -103,12 +110,12 @@
     "Use original asset art informed by references; respect third-party image rights"
   ],
   "report": "docs/PROJECT_PROGRESS_20261127.md",
-  "latestChangeDocument": "docs/ICON_PLACEMENT_V047F.md",
+  "latestChangeDocument": "docs/LANDSCAPE_V048.md",
   "visualPreviewsInConversation": [
-    "JP_v047c_01_overview.jpg",
-    "JP_v047c_02_east_paddocks.jpg",
-    "JP_v047c_03_before_after.jpg",
-    "JP_v047c_three_previews.html"
+    "JP_v048_01_overview.jpg",
+    "JP_v048_02_closeup.jpg",
+    "JP_v048_03_before_after.jpg",
+    "JP_v048_three_previews.html"
   ],
   "userSuppliedIconManifest": "data/user_supplied_icon_manifest_v047d.json",
   "deliveredPreviews": [
@@ -130,5 +137,20 @@
     "originalSiteGeometryUnchanged": true,
     "saveIsSeparateFromCampaign": true,
     "exportFile": "jp-icon-positions-v047f.json"
+  },
+  "constructionLandscape": {
+    "siteCount": 14,
+    "phases": [
+      "untouched",
+      "clearing",
+      "prepared",
+      "construction",
+      "finished"
+    ],
+    "sourcedFromExistingBuildState": true,
+    "changesOnlyDisplay": true,
+    "buildingArtOnMap": false,
+    "paddockAreaForestsNotCleared": true,
+    "facilityFootprintApproximate": true
   }
 }
