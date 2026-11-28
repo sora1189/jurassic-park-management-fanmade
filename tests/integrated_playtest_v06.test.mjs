@@ -29,7 +29,7 @@ function boot(db=new Map()){
 }
 test('playtest is integrated with old geometry and a single save schema',()=>{
  assert.ok(js&&embedded);new Script(js);
- assert.match(source,/v0\.6-playtest/);
+ assert.match(js,/function makePlayableDemo/);
  assert.match(source,/data-tab="operations"/);
  assert.match(js,/function safeOperations/);
  assert.match(js,/function opsIntroduce/);
