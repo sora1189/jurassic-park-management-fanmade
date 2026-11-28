@@ -1651,7 +1651,7 @@ function uiScreen(host,page){
   const a=paddocks.find(x=>x.id===selected)||paddocks[0],d=op.animals[a.id];
   row(p,'選択区画',a.name);row(p,'収容候補',a.species.map(x=>jpSpeciesNames[x]||x).join('・')||'未確定');
   row(p,'仮飼育',d?d.count+'頭':'なし');row(p,'健康',d?d.health+'%':'—');
-  uiNote(p,'16区画のフェンス閉鎖確認は未完。通常モードでの生体搬入は禁止。試遊用の仮個体と物理的な安全性は区別します。',true);
+  uiNote(p,'16区画は安全未認証（フェンス閉鎖確認未完）。通常モードでの生体搬入は禁止。試遊用の仮個体と物理的な安全性は区別します。',true);
   if(!d && a.species?.length){
    for(const key of a.species.slice(0,2)){
      const ready=state.sites[a.id].stage===2 && (a.confirmed||op.previewEnclosures) && op.research.unlocks.includes('genetics') && op.crew.ranger>0 && op.stock.food>=2 && state.money>=1800;
