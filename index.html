@@ -183,6 +183,15 @@ footer:after{content:"";position:fixed;right:25px;bottom:15px;width:130px;height
 }
 @media (prefers-reduced-motion:reduce){button{transition:none}}
 
+
+/* Final masthead legibility adjustment: solid brass heading and carnivore warning. */
+#detail .detail-masthead{padding:0 11px 8px;overflow:hidden}
+#detail .detail-masthead:before{display:none}
+#detail .detail-masthead small{display:block;margin:0 -11px 5px;padding:5px 12px;height:auto;min-height:23px;
+ background:linear-gradient(#f0cb7f,#b48d43);color:#152019;text-shadow:none;font-size:11px;letter-spacing:.04em}
+#detail .detail-masthead h2{margin:3px 0 0}
+#detail .detail-classification.danger{border-color:#ad614c}
+#detail .detail-classification.danger .status-chip{color:#ffc39a;border-color:#d05c3e;background:#44271f}
 </style><body><div class="command-deck"><header><span class="ingen-wordmark"><b>ii</b>Gen</span><strong>JURASSIC PARK / InGen</strong><small>v0.6-ui1 試遊統合：物流・職員・研究・飼育・見学・事故</small><span class="command-hazard" aria-hidden="true"></span></header><div class="stats"><span id="cash"></span><span id="dailyNet"></span><span id="powerInfo"></span><span id="day"></span><span id="progress"></span><button id="next">翌日へ ▶</button><button id="saveLocal">この試作を保存</button><button id="resetLocal">新規ゲーム</button><small id="saveStatus">ローカル保存専用</small><button id="fit">島全体</button></div></div><nav id="tabs"><button data-tab="map" class="active">島・施設</button><button data-tab="ledger">施設台帳</button><button data-tab="economy">経営・収支</button><button data-tab="operations">運営・試遊</button><button data-tab="log">工事記録</button><button data-tab="research">研究</button><button data-tab="control">管制</button><button data-tab="audit">接続点検</button><button data-tab="paddockcheck">区画台帳</button><button data-tab="roadnet">道路ネットワーク</button></nav><div class="maptools" aria-label="マップ操作">
   <div class="layer-head">
     <div class="layer-choice"><b>表示対象</b>
@@ -1484,8 +1493,9 @@ const position=iconPosition(s);
 const iconEditorHtml=editableIconSite(s)?'<div class="icon-coordinate-editor"><label>X座標<input id="iconPositionX" type="number" min="0" max="938" step="0.1" value="'+position.x+'"></label><label>Y座標<input id="iconPositionY" type="number" min="0" max="952" step="0.1" value="'+position.y+'"></label><button id="setIconPosition" type="button">位置を反映</button><button id="resetIconPosition" type="button">元位置へ</button><div class="icon-placement-note">「アイコン配置編集」をONにするとドラッグで移動できます。アイコンの表示位置のみ変更し、建物・飼育区画・道路の座標には影響しません。位置はブラウザに自動保存。GitHubへ確定する際は配置JSONを書き出してください。</div></div>':'';
 const detailClass=species?(species.risk==='carnivore'?'肉食恐竜':species.risk==='herbivore'?'草食恐竜':'分類未確定'):s.kind;
 const detailState=species?'飼育予定（未搬入）':names[p.stage];
+const detailDanger=species&&species.risk==='carnivore'?' danger':'';
 $('detail').innerHTML='<div class="detail-masthead"><small>'+s.kind+' / '+s.id.toUpperCase()+'</small><h2>'+s.name+'</h2></div>'+
-'<div class="detail-classification"><span class="class-key">分類</span><strong>'+detailClass+'</strong><span class="status-chip">'+detailState+'</span></div>'+
+'<div class="detail-classification'+detailDanger+'"><span class="class-key">分類</span><strong>'+detailClass+'</strong><span class="status-chip">'+detailState+'</span></div>'+
 '<div class="detail-image-frame"><canvas id="detailArtworkCanvas" width="256" height="140" aria-label="選択対象のアイコンと施設イメージ"></canvas></div>'+
 '<p class="detail-caption">'+visualNote+'</p><p class="detail-description">'+jpSelectionDescription(s)+'</p>'+iconEditorHtml+
 (missingArt?'<p class="detail-caption">'+missingArt+'</p>':'')+
