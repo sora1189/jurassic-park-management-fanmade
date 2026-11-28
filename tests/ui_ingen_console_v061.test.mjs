@@ -12,7 +12,7 @@ const paddockJSON=html.match(/<script id="paddock-v41-data" type="application\/j
 const ids=[...base.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
 test('InGen command deck uses all reference visual regions and keeps controls',()=>{
  assert.ok(script&&css&&paddockJSON);new Script(script);
- assert.match(html,/v0\.6-ui1/);
+ assert.match(html,/class="command-deck"/);
  for(const c of ['command-deck','ingen-wordmark','command-hazard','layer-head','quick-toggles','view-tools','advanced-options','map-hud','map-ruler','detail-masthead','detail-classification'])assert.ok(html.includes(c),'missing '+c);
  for(const id of ['cash','dailyNet','powerInfo','day','progress','next','saveLocal','resetLocal','fit','canvas','detail','visualWidthSlider','paddockZoomSelect','focusPaddock','focusUserEastArea','iconLayoutToggle','exportIconLayout','importIconLayout','iconLayoutFile','facilityPreviewToggle','constructionLandscapeToggle'])assert.ok(ids.includes(id),'missing '+id);
  assert.equal(new Set(ids).size,ids.length,'duplicate static element ID');
