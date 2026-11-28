@@ -178,7 +178,7 @@ function opsIntroduce(sim,id,species){
 }
 function opsVisitorReady(sim){
  const op=sim.operations,grid=gridReport(sim,sites);
- return sim.sites.visitor_center.stage===2&&sim.sites.main_gate.stage===2&&sim.sites.tour_route.stage===2&&
+ return (op.previewEnclosures||Object.keys(op.animals).every(id=>paddocks.find(a=>a.id===id)?.confirmed))&&sim.sites.visitor_center.stage===2&&sim.sites.main_gate.stage===2&&sim.sites.tour_route.stage===2&&
   grid.powered.includes('visitor_center')&&op.crew.guide>=1&&Object.keys(op.animals).length>0&&operationsComms(sim,sites);
 }
 function opsTogglePark(sim){
@@ -197,9 +197,17 @@ function opsRepair(sim,id){
 }
 function opsResolveIncident(sim,type){
  const op=sim.operations,incident=op.incidents.find(e=>e.type===type&&!e.resolved);
- if(!incident||op.crew.engineer<1||op.stock.parts<2)return false;
- op.stock.parts-=2;incident.resolved=true;
- if(type==='storm'||type==='sabotage')sim.sites.geothermal.condition=Math.min(100,sim.sites.geothermal.condition+25);
+ if(!incident)return false;
+ if(type==='hungry'){
+  if(op.crew.ranger<1||op.stock.food<3)return false;
+  op.stock.food-=3;
+  for(const a of Object.values(op.animals))a.health=Math.min(100,a.health+30);
+ }else{
+  if(op.crew.engineer<1||op.stock.parts<2)return false;
+  op.stock.parts-=2;
+  if(type==='storm'||type==='sabotage')sim.sites.geothermal.condition=Math.min(100,sim.sites.geothermal.condition+25);
+ }
+ incident.resolved=true;
  sim.log.unshift('DAY '+sim.day+' 緊急対応完了：'+type);return true;
 }
 function opsWage(op){return Object.entries(OPS_ROLE).reduce((total,[k,v])=>total+op.crew[k]*v.wage,0);}
@@ -299,7 +307,16 @@ function renderOps(host){
   }
  }else if(opsSection==='animals'){
   opsLabel(host,'恐竜と飼育区画','元の16区画は全件フェンス閉鎖未確認。試遊用データの収容を許可しても区画の confirmed は変更されず、本番収容が安全と認証されたわけではありません。');
-  opsSwitch(host,'未検証区画での仮飼育デモを有効化（安全認証ではない）',o.previewEnclosures,v=>{o.previewEnclosures=v;});
+  opsSwitch(host,'未検証区画での仮飼育デモを有効化（安全認証ではない）',o.previewEnclosures,v=>{
+  if(!v&&Object.keys(o.animals).some(id=>!paddocks.find(a=>a.id===id)?.confirmed))return;
+  o.previewEnclosures=v;
+ });
+ opsButton(host,'仮飼育データを撤去（テスト専用）',()=>{
+   if(!o.previewEnclosures||!Object.keys(o.animals).length)return false;
+   o.animals={};o.park.open=false;o.park.guests=0;o.incidents=o.incidents.filter(i=>i.type!=='hungry');return true;
+ },o.previewEnclosures&&Object.keys(o.animals).length>0);
+ const safetyNote=document.createElement('p');safetyNote.className='muted';
+ safetyNote.textContent='仮飼育の個体が残っている場合は、撤去してからデモを解除してください。';host.append(safetyNote);
   opsText(host,'飼育個体：'+opsAnimalsCount(o)+'頭 ／ 飼料：'+o.stock.food+' ／ 飼育員：'+o.crew.ranger+'名');
   for(const a of paddocks.filter(a=>a.species.length)){
    const animal=o.animals[a.id],site=state.sites[a.id];
@@ -321,7 +338,8 @@ function renderOps(host){
   opsText(host,'累計イベント：'+o.incidents.length+' ／ 未解決：'+o.incidents.filter(i=>!i.resolved).length);
   for(const item of o.incidents){
    opsText(host,'DAY '+item.day+' '+({storm:'嵐',sabotage:'内部妨害',hungry:'飼料不足'}[item.type]||item.type)+' ｜ '+(item.resolved?'対応済み':'対応待ち'));
-   if(!item.resolved)opsButton(host,'応急対応（整備技師1名・部品2）',()=>opsResolveIncident(state,item.type),o.crew.engineer>0&&o.stock.parts>=2);
+   if(!item.resolved)opsButton(host,item.type==='hungry'?'給餌再開（飼育員1名・飼料3）':'応急対応（整備技師1名・部品2）',
+    ()=>opsResolveIncident(state,item.type),item.type==='hungry'?(o.crew.ranger>0&&o.stock.food>=3):(o.crew.engineer>0&&o.stock.parts>=2));
   }
  }
 }
@@ -332,8 +350,11 @@ function loadCampaign(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_
 if(saved.economy&&Array.isArray(saved.economy.entries)){base.economy.entries=saved.economy.entries.filter(e=>e&&Number.isInteger(e.day)&&Number.isFinite(e.net)&&Number.isFinite(e.balance)&&Number.isFinite(e.aid)&&Number.isFinite(e.upkeep)&&Number.isFinite(e.operation)&&Number.isFinite(e.admin)).slice(0,90);base.economy.last=base.economy.entries[0]||null;}base.operations=safeOperations(saved.operations);for(const s of sites){const old=saved.sites[s.id];if(!old||![0,1,2].includes(old.stage))continue;const p=base.sites[s.id];p.stage=old.stage;p.condition=Number.isFinite(old.condition)?Math.max(0,Math.min(100,old.condition)):100;p.job=old.job&&[1,2].includes(old.job.target)&&Number.isInteger(old.job.remaining)&&old.job.remaining>0?{target:old.job.target,remaining:old.job.remaining}:null;p.operational=old.stage===2&&old.operational===true&&(s.boundaryConfirmed!==false);}return base;}catch{return null;}}
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));$('saveStatus').textContent='この端末に保存済み';return true;}catch{$('saveStatus').textContent='保存不可（ブラウザ設定を確認）';return false;}}
 
-function eligibility(state,site){const p=state.sites[site.id];if(p.job)return {ok:false,reason:"工事中"};if(p.stage>=2)return {ok:false,reason:"完成済み"};const missing=site.requires.filter(id=>state.sites[id].stage!==2);if(missing.length)return {ok:false,reason:"前提施設が未完成",missing};const cost=p.stage===0?Math.ceil(site.cost*.2):site.cost-Math.ceil(site.cost*.2);if(state.money<cost)return {ok:false,reason:"資金不足",cost};return {ok:true,cost,days:p.stage===0?2:4};}
-function start(state,site){const a=eligibility(state,site);if(!a.ok)return false;state.money-=a.cost;state.sites[site.id].job={target:state.sites[site.id].stage+1,remaining:a.days};state.log.unshift("Day "+state.day+" "+site.name+"：工事開始");return true;}
+function eligibility(state,site){const p=state.sites[site.id];if(p.job)return {ok:false,reason:"工事中"};if(p.stage>=2)return {ok:false,reason:"完成済み"};const missing=site.requires.filter(id=>state.sites[id].stage!==2);if(missing.length)return {ok:false,reason:"前提施設が未完成",missing};const cost=p.stage===0?Math.ceil(site.cost*.2):site.cost-Math.ceil(site.cost*.2);if(state.money<cost)return {ok:false,reason:"資金不足",cost};
+ const neededMaterials=p.stage===1?(site.kind==='フェンス'?3:2):0;
+ if(neededMaterials&&state.operations&&state.operations.stock.materials<neededMaterials)return {ok:false,reason:"建設資材不足（物流から発注）",cost};
+ return {ok:true,cost,days:p.stage===0?2:4,neededMaterials};}
+function start(state,site){const a=eligibility(state,site);if(!a.ok)return false;state.money-=a.cost;if(a.neededMaterials&&state.operations)state.operations.stock.materials-=a.neededMaterials;state.sites[site.id].job={target:state.sites[site.id].stage+1,remaining:a.days};state.log.unshift("Day "+state.day+" "+site.name+"：工事開始");return true;}
 function advance(state,sites){state.day++;for(const s of sites){const p=state.sites[s.id];if(p.job&&--p.job.remaining<=0){p.stage=p.job.target;p.job=null;state.log.unshift("Day "+state.day+" "+s.name+"："+(p.stage===1?"土地整備完了":"建設完了"));}}dailyOps(state,sites);settleDay(state,sites);}
 const $=id=>document.getElementById(id),fmt=n=>'$'+n.toLocaleString('ja-JP');
 const state=loadCampaign()||initial(sites),canvas=$('canvas'),ctx=canvas.getContext('2d');let selected='east_dock',tab='map',zoom=1,panX=0,panY=0,drag=null,layer='all';
