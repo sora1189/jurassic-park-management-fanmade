@@ -1605,6 +1605,7 @@ function uiChrome(){
  set('bottomAnimals','飼育 '+x.animals+'頭');
  set('bottomStatus',x.alerts?'警報 '+x.alerts+'件':'状態 '+(x.op.park.open?'試験営業':'開発中'));
  if(uiPages[tab]){set('screenTitle',uiPages[tab][0]);set('screenSubtitle',uiPages[tab][1]);}
+ else{const legacy={ledger:'施設台帳',operations:'旧・統合試遊',log:'工事記録',research:'研究',control:'電力管制',audit:'接続点検',paddockcheck:'区画照合台帳',roadnet:'道路ネットワーク'};set('screenTitle',legacy[tab]||'管理画面');set('screenSubtitle','既存の詳細点検・互換機能');}
 }
 function uiScreen(host,page){
  const root=uiE('div','console-sheet');host.append(root);
@@ -1617,6 +1618,10 @@ function uiScreen(host,page){
   uiMetric(p,[['DAY',state.day],['保有資金',money(state.money)],['翌日収支',(fin.net>=0?'+':'')+money(fin.net),fin.net>=0?'good':'alert'],['配電中',grid.used+'kW'],['完成施設',complete+'/'+sites.length],['飼育個体',animals+'頭'],['来園者',op.park.guests+'名'],['未解決アラート',alerts+'件',alerts?'alert':'good']]);
   p=uiPanel(root,'インフラ状況');uiStatus(p,'地熱発電所 '+(grid.plantReady?'試験運転要求あり':'停止または未完成'),!grid.plantReady);uiStatus(p,'研究所・ビジターセンター間 '+(operationsComms(state,sites)?'通信可能（抽象モデル）':'未接続'),!operationsComms(state,sites));uiLink(p,'インフラ管制へ','infrastructure');
   p=uiPanel(root,'経営サマリー');row(p,'開発支援金',money(fin.aid));row(p,'入園収入',money(fin.revenue));row(p,'管理費',money(fin.admin));row(p,'職員数',staff+'名');row(p,'工事中',building+'件');uiLink(p,'経営・財務へ','economy');
+  p=uiPanel(root,'試遊シナリオ（元のセーブを退避）');
+  uiNote(p,'試遊デモは未検証区画の仮飼育を含むため、現実の区画安全認証ではありません。');
+  uiAction(p,'デモ用パークを準備',()=>makePlayableDemo());
+  uiAction(p,'デモ開始前のセーブを復元',()=>restorePlayableDemo(),!!localStorage.getItem(DEMO_BACKUP_KEY));
   p=uiPanel(root,'最新の運営記録',true);for(const s of state.log.slice(0,5))row(p,s,'');break;
  }
  case'build':{
@@ -1647,6 +1652,12 @@ function uiScreen(host,page){
   row(p,'選択区画',a.name);row(p,'収容候補',a.species.map(x=>jpSpeciesNames[x]||x).join('・')||'未確定');
   row(p,'仮飼育',d?d.count+'頭':'なし');row(p,'健康',d?d.health+'%':'—');
   uiNote(p,'16区画のフェンス閉鎖確認は未完。通常モードでの生体搬入は禁止。試遊用の仮個体と物理的な安全性は区別します。',true);
+  if(!d && a.species?.length){
+   for(const key of a.species.slice(0,2)){
+     const ready=state.sites[a.id].stage===2 && (a.confirmed||op.previewEnclosures) && op.research.unlocks.includes('genetics') && op.crew.ranger>0 && op.stock.food>=2 && state.money>=1800;
+     uiAction(p,(jpSpeciesNames[key]||key)+'の仮導入',()=>opsIntroduce(state,a.id,key),ready);
+   }
+  }
   uiLink(p,'区画を島で確認','map');uiLink(p,'安全管理','safety');break;
  }
  case'genetics':{
@@ -1711,7 +1722,7 @@ function uiScreen(host,page){
   p=uiPanel(root,'安全チェック・確認ツール');
   row(p,'仮飼育モード',op.previewEnclosures?'有効（デモ専用）':'無効');
   uiAction(p,'仮飼育モードON',()=>{op.previewEnclosures=true;},!op.previewEnclosures);
-  uiAction(p,'仮飼育データを撤去して解除',()=>{op.animals={};op.previewEnclosures=false;op.park.open=false;op.park.guests=0;},op.previewEnclosures);
+  uiAction(p,'仮飼育データを撤去して解除',()=>{if(!confirm('仮飼育中の個体を削除し、試験営業を終了します。続けますか？'))return false;op.animals={};op.previewEnclosures=false;op.park.open=false;op.park.guests=0;},op.previewEnclosures);
   uiLink(p,'区画の照合','paddockcheck');uiLink(p,'フェンス・ゲートの接続点検','audit');break;
  }
  case'campaign':{
