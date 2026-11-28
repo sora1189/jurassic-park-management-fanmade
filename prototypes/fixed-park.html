@@ -632,11 +632,11 @@ function facilityLandscapePhase(p){
  return p.stage===2?'finished':p.stage===1?'prepared':'untouched';
 }
 function getLandscapeSize(s){
- if(s.id==='airstrip')return [62,22];
- if(s.id==='helipad')return [40,40];
- if(s.id==='east_dock'||s.id==='north_dock'||s.id==='river_cruise')return [32,23];
- if(s.id==='geothermal'||s.id==='visitor_center')return [43,34];
- return [36,29];
+ if(s.id==='airstrip')return [72,34];
+ if(s.id==='helipad')return [55,55];
+ if(s.id==='east_dock'||s.id==='north_dock'||s.id==='river_cruise')return [52,35];
+ if(s.id==='geothermal'||s.id==='visitor_center')return [64,52];
+ return [55,43];
 }
 function drawConstructionLandscape(stateOverride=state){
  if(!showConstructionLandscape||!visibleLayers.construction)return;
