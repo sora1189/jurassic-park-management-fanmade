@@ -1,9 +1,21 @@
-# Cloud architecture (planned, not deployed)
+# クラウド保存・認証構成（2026-11-30更新）
 
-Cloudflare Workers serves the game and authenticated API. D1 stores accounts, sessions, and campaign save slots. GitHub main deploys stable builds; develop is for testing with a separate database. All game assets require authentication or an outer access gate; a private GitHub repository alone does not protect deployed assets.
+[進捗詳細](DEVELOPMENT_STATUS_20261130.md)
 
-Passwords: use a reviewed password hashing implementation with per-user salts; never store plaintext. Sessions: unpredictable tokens, hashed at rest, Secure HttpOnly SameSite cookies, expiry, rotation, CSRF checks and rate limits. Disable public registration initially. Keep secrets out of Git.
+## 実装済みと未接続の区別
 
-Save API: derive owner ID from authenticated session, never trust client owner ID. Validate campaign, slot, payload size and schema. Use revisions for optimistic concurrency and prevent overwrites by stale clients. Autosave only when changed. Maintain backup and migration policy. D1 limits and quotas must be checked before enabling autosave.
+- **`main`:** `src/worker.js` にCloudflare Workers用の認証／保存API実装が存在する。D1用のスキーマと関連設定もある。ユーザーは旧環境でログイン・保存の動作を過去に報告している。
+- **`gh-pages`:** 現在の正式なゲームサイト（v0.7.4）。`index.html` は**ブラウザのlocalStorageに保存**する。Workers/D1の保存APIとの実接続は**未実装・未検証**。
+- **セーブの移行:** 旧D1に保存された利用者データがPages版へ自動移行された事実はない。旧データを上書きしない。
 
-Deployment: configure account and database in Cloudflare, bind DB, apply migrations, test account isolation and restore, then connect GitHub to build and deployment. No cloud resources are created by this document.
+## 接続前に設計・検証すべき項目
+
+1. PagesのオリジンからWorker APIへのCORS・認証Cookie（SameSite、Secure、HttpOnly、CSRFへの対応）を確認する。
+2. ユーザー名とパスワードの保護、認証済み所有者のみのセーブ読書き、レート制限を検証する。
+3. 旧セーブとv0.7.4 `schemaVersion`・`mapVersion`を混同しない。新しいキャンペーン／スロットは分離し、後方互換・移行の可否を調査する。
+4. データのバックアップ、リビジョン・競合検出、復元手順と所有者分離テストを先に作る。
+5. API・D1の実動作、別アカウントからのアクセス拒否、リロード／別端末復元を確認してからクラウドセーブ対応と表示する。
+
+認証情報・API秘密情報・利用者のセーブデータはGitHubに記録しない。
+
+**当面の原則:** v0.7.4の画面／飼育ロジックを保持し、クラウド保存の導入を理由に旧データを無断変更しない。
