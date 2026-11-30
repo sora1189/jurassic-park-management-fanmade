@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>InGen パーク運営統合システム v0.7-ui-phase1</title><style>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>InGen パーク運営統合システム v0.7.1-map</title><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#101b20;color:#e6eee3;font:14px system-ui}body{display:flex;flex-direction:column;padding:10px;gap:8px}header,nav,.stats{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header strong{color:#e9cd78;font-size:21px}header small{color:#9baea5}button{background:#29433d;color:#e3efe3;border:1px solid #567366;border-radius:4px;padding:7px 11px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button.active{background:#527b50} .stats span{background:#20332f;padding:6px 12px;border-radius:4px}.workspace{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:8px}.viewport{position:relative;overflow:hidden;min-height:0;background:#254f60;border:1px solid #547d79;touch-action:none}canvas{width:100%;height:100%;display:block;image-rendering:pixelated}aside,section{background:#1c302c;border:1px solid #4b6256;padding:12px;min-height:0;overflow:auto}h2{margin:0 0 9px;font-size:18px}p{margin:8px 0}small,.muted{color:#a4b8aa} .row{display:flex;justify-content:space-between;gap:8px;margin:8px 0}.wide{width:100%} #other{flex:1;min-height:0} [hidden]{display:none!important} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px}.item{text-align:left}footer{font-size:11px;color:#b9c6bb}@media(max-width:760px){.workspace{grid-template-columns:minmax(0,1fr) 200px}aside{padding:7px}}
 .maptools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px}.maptools button{padding:5px 8px}.maptools button.active{background:#446e5c;border-color:#a6d7af}.sw{display:inline-block;width:11px;height:4px;margin:0 3px 2px 8px;vertical-align:middle;border-radius:1px}#legend{margin-left:auto;color:#c3d2c5}#detail{line-height:1.6}.economy-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin:12px 0}.econ-metric{background:#26433b;border:1px solid #517568;padding:12px;border-radius:8px;display:flex;flex-direction:column;gap:8px}.econ-metric b{color:#eed38b;font-size:19px}.econ-entry{padding:8px;border-bottom:1px solid #4a655d}.econ-facility{display:block;width:100%;margin:6px 0}.energy-meter{height:17px;background:#263b39;border:1px solid #688b75;border-radius:8px;overflow:hidden;margin:10px 0}.energy-meter>div{height:100%;background:#8dbd88}.econ-warning{color:#ffc777}.detail-image-frame{height:148px;border:1px solid #557268;border-radius:8px;overflow:hidden;background:#132c32;margin:10px 0 4px}.detail-image-frame canvas{width:100%;height:140px;object-fit:contain;image-rendering:pixelated}.detail-caption{font-size:11px;color:#b9cabd;margin:3px 0 10px}.detail-description{font-size:13px;line-height:1.65;background:#28413b;padding:10px;border-left:3px solid #ceb37c;border-radius:3px}.detail-description+.detail-caption{color:#efcf88}.icon-mode-toggle{background:#375444;padding:5px 8px;border-radius:4px;border:1px solid #9cbf85}.icon-coordinate-editor{display:flex;flex-wrap:wrap;gap:5px;align-items:end;padding:9px;background:#243b37;border:1px solid #567365;border-radius:7px;margin:8px 0}.icon-coordinate-editor input{width:68px;background:#142c2b;color:#eef7dc;border:1px solid #799389;padding:5px;border-radius:3px}.icon-coordinate-editor label{font-size:11px;color:#d5e0d1}.icon-coordinate-editor button{font-size:11px;padding:5px 7px}.icon-placement-note{font-size:11px;color:#b8cab7;line-height:1.45}@media(max-height:700px){body{padding:5px;gap:4px}.maptools button{padding:3px 6px}header strong{font-size:17px}}.toggles{display:flex;gap:8px;margin-left:auto;font-size:11px}.toggles label{white-space:nowrap;cursor:pointer}.toggles input{accent-color:#9ed7b0;vertical-align:middle;margin:0 2px 0 0}.maptools{row-gap:4px}.viewport canvas{image-rendering:pixelated}.workspace{grid-template-columns:minmax(0,1fr) 290px}footer{line-height:1.25}@media(max-width:1120px){#legend{display:none}.toggles{margin-left:0}}
 /* v0.6-ui1 — InGen industrial operations deck, styled from user's reference screenshot.
@@ -274,7 +274,64 @@ footer{max-height:27px;min-height:26px;font-size:9px}
 @media(max-width:1150px){.ingen-layout{grid-template-columns:135px minmax(0,1fr)}#tabs button{font-size:10px}.screen-banner strong{min-width:170px}#map.workspace{grid-template-columns:minmax(0,1fr) 255px}}
 @media(max-width:850px){.console-panel{grid-column:span 12}.command-deck header small{display:none}.console-topmeta{height:32px}.console-meta{min-width:65px}}
 @media(max-width:720px){.ingen-layout{grid-template-columns:1fr;grid-template-rows:44px minmax(0,1fr)}#tabs{flex-direction:row;overflow-x:auto;overflow-y:hidden}#tabs button{min-width:85px;width:auto}#tabs .side-label{display:none}#map.workspace{grid-template-columns:1fr;overflow:auto}.viewport{min-height:360px}.screen-banner{min-height:42px}.screen-banner strong{font-size:13px;min-width:0}.screen-banner span{font-size:10px}}
-</style><body><div class="command-deck"><header><span class="ingen-wordmark"><b>ii</b>Gen</span><strong>JURASSIC PARK / InGen</strong><small>v0.7-ui：青い管制室・全13画面</small><div class="console-topmeta"><div class="console-meta"><small>日数</small><b id="consoleDay">D 001</b></div><div class="console-meta"><small>時刻</small><b>未実装</b></div><div class="console-meta" id="consoleParkStatus"><small>パーク状態</small><b id="consoleParkText">開発中</b></div></div></header><div class="stats"><span id="cash"></span><span id="dailyNet"></span><span id="powerInfo"></span><span id="day"></span><span id="progress"></span><button id="next">翌日へ ▶</button><button id="saveLocal">この試作を保存</button><button id="resetLocal">新規ゲーム</button><small id="saveStatus">ローカル保存専用</small><button id="fit">島全体</button></div></div><div class="ingen-layout"><nav id="tabs" aria-label="InGenメインメニュー"><span class="side-label">メインメニュー</span><button type="button" data-tab="overview">運営概要</button><button type="button" data-tab="map" class="active" aria-current="page">1 島・マップ</button><button type="button" data-tab="build">2 建設・開発</button><button type="button" data-tab="facilities">3 施設管理</button><button type="button" data-tab="dinosaurs">4 恐竜管理</button><button type="button" data-tab="genetics">5 研究・遺伝子</button><button type="button" data-tab="staff">6 職員・車両</button><button type="button" data-tab="logistics">7 物流・在庫</button><button type="button" data-tab="tourism">8 観光・来園者</button><button type="button" data-tab="economy">9 経営・財務</button><button type="button" data-tab="infrastructure">10 インフラ管制</button><button type="button" data-tab="safety">11 安全・緊急対応</button><button type="button" data-tab="campaign">12 キャンペーン・目標</button><span class="side-label">システム</span><div class="legacy-tab-anchor" hidden><button data-tab="map" class="active">島・施設</button><button data-tab="ledger">施設台帳</button><button data-tab="economy">経営・収支</button><button data-tab="operations">運営・試遊</button><button data-tab="log">工事記録</button><button data-tab="research">研究</button><button data-tab="control">管制</button><button data-tab="audit">接続点検</button><button data-tab="paddockcheck">区画台帳</button><button data-tab="roadnet">道路ネットワーク</button></div></nav><main class="ingen-main"><div class="screen-banner"><strong id="screenTitle">1 島・マップ</strong><span id="screenSubtitle">道路・フェンス・区画・施設アイコンの配置</span></div><div class="maptools" id="maptools" aria-label="マップ操作">
+
+/* v0.7.1 map: portrait-oriented island receives half of content area; tools collapsed by default. */
+#map.workspace{
+ flex:1 1 auto;min-width:0;min-height:0;height:100%;width:100%;
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ grid-template-rows:minmax(0,1fr);gap:8px;align-items:stretch
+}
+#map .viewport{
+ width:100%;height:100%;min-width:0;min-height:0;position:relative;align-self:stretch
+}
+#map #canvas{height:100%;width:100%;display:block}
+#map #detail{width:100%;height:100%;min-width:0;min-height:0;overflow-y:auto}
+#map .map-hud{font-size:10px;left:24px;top:18px}
+#map .map-hud small{font-size:9px;margin-top:8px}
+#map .map-north{right:24px;top:18px}
+#map .map-ruler{left:24px;bottom:20px;font-size:10px}
+#map .map-ruler:after{width:165px}
+.map-control-drawer{
+ display:block;flex:0 0 auto;min-width:0;width:100%;
+ border:3px ridge #8baeed;background:linear-gradient(100deg,#154782,#06192f);
+ border-radius:6px;color:#e2f4ff
+}
+.map-control-drawer>summary{
+ padding:7px 12px;min-height:32px;cursor:pointer;font-size:12px;font-weight:900;
+ list-style-position:inside;user-select:none
+}
+.map-control-drawer>summary:hover{background:#316bb16b}
+.map-control-drawer>summary:focus-visible{outline:2px solid #5deafa;outline-offset:-3px}
+.map-control-drawer .drawer-hint{font-weight:500;font-size:11px;opacity:.75;margin-left:12px}
+.map-control-drawer #maptools{
+ margin:0;min-height:0;max-height:190px;overflow-y:auto;
+ border:0;border-top:1px solid #5c8fbf;border-radius:0
+}
+.map-control-drawer:not([open]) #maptools{display:none}
+.map-control-drawer[hidden],.map-display-note[hidden]{display:none!important}
+.map-display-note{
+ padding:3px 9px;flex:0 0 auto;color:#b8e3ff;background:#0b2b50;
+ border:1px solid #417db6;border-radius:3px;font-size:10px
+}
+@media(max-width:1150px){
+ #map.workspace{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #map .map-hud small{display:none}
+}
+@media(max-width:800px){
+ #map .map-ruler{display:none}
+ #map .map-hud{font-size:9px;left:14px;top:14px}
+}
+@media(max-width:720px){
+ #map.workspace{
+  grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(340px,60%) minmax(260px,40%);
+  height:100%;overflow-y:auto
+ }
+ #map .viewport{min-height:340px;max-height:none}
+ #map #detail{min-height:260px;max-height:none}
+ .map-control-drawer .drawer-hint{font-size:10px}
+}
+
+</style><body><div class="command-deck"><header><span class="ingen-wordmark"><b>ii</b>Gen</span><strong>JURASSIC PARK / InGen</strong><small>v0.7.1：完成建物アイコン＋縦長マップ</small><div class="console-topmeta"><div class="console-meta"><small>日数</small><b id="consoleDay">D 001</b></div><div class="console-meta"><small>時刻</small><b>未実装</b></div><div class="console-meta" id="consoleParkStatus"><small>パーク状態</small><b id="consoleParkText">開発中</b></div></div></header><div class="stats"><span id="cash"></span><span id="dailyNet"></span><span id="powerInfo"></span><span id="day"></span><span id="progress"></span><button id="next">翌日へ ▶</button><button id="saveLocal">この試作を保存</button><button id="resetLocal">新規ゲーム</button><small id="saveStatus">ローカル保存専用</small><button id="fit">島全体</button></div></div><div class="ingen-layout"><nav id="tabs" aria-label="InGenメインメニュー"><span class="side-label">メインメニュー</span><button type="button" data-tab="overview">運営概要</button><button type="button" data-tab="map" class="active" aria-current="page">1 島・マップ</button><button type="button" data-tab="build">2 建設・開発</button><button type="button" data-tab="facilities">3 施設管理</button><button type="button" data-tab="dinosaurs">4 恐竜管理</button><button type="button" data-tab="genetics">5 研究・遺伝子</button><button type="button" data-tab="staff">6 職員・車両</button><button type="button" data-tab="logistics">7 物流・在庫</button><button type="button" data-tab="tourism">8 観光・来園者</button><button type="button" data-tab="economy">9 経営・財務</button><button type="button" data-tab="infrastructure">10 インフラ管制</button><button type="button" data-tab="safety">11 安全・緊急対応</button><button type="button" data-tab="campaign">12 キャンペーン・目標</button><span class="side-label">システム</span><div class="legacy-tab-anchor" hidden><button data-tab="map" class="active">島・施設</button><button data-tab="ledger">施設台帳</button><button data-tab="economy">経営・収支</button><button data-tab="operations">運営・試遊</button><button data-tab="log">工事記録</button><button data-tab="research">研究</button><button data-tab="control">管制</button><button data-tab="audit">接続点検</button><button data-tab="paddockcheck">区画台帳</button><button data-tab="roadnet">道路ネットワーク</button></div></nav><main class="ingen-main"><div class="screen-banner"><strong id="screenTitle">1 島・マップ</strong><span id="screenSubtitle">道路・フェンス・区画・施設アイコンの配置</span></div><details id="mapControlDrawer" class="map-control-drawer"><summary>地図表示・編集ツール <span class="drawer-hint">道路・フェンス・ズーム・配置編集</span></summary><div class="maptools" id="maptools" aria-label="マップ操作">
   <div class="layer-head">
     <div class="layer-choice"><b>表示対象</b>
       <button data-layer="all" class="active">すべて</button>
@@ -314,7 +371,7 @@ footer{max-height:27px;min-height:26px;font-size:9px}
     <details class="advanced-options">
       <summary>詳細表示・検証</summary>
       <div class="advanced-layer-list">
-        <label><input type="checkbox" id="facilityPreviewToggle">完成予想（表示のみ）</label>
+        <label><input type="checkbox" id="facilityPreviewToggle">完成予想（景観のみ）</label>
         <label><input type="checkbox" data-show="connections" checked>接続補完</label>
         <label><input type="checkbox" data-show="roadreview">保留接続3件</label>
         <label><input type="checkbox" data-show="fencepatch" checked>補助柵候補30</label>
@@ -324,7 +381,7 @@ footer{max-height:27px;min-height:26px;font-size:9px}
       </div>
     </details>
   </div>
-</div><div id="map" class="workspace"><div class="viewport"><canvas id="canvas"></canvas>
+</div></details><div class="map-display-note" id="mapDisplayNote" hidden>建物アイコンは完成後に表示します。未完成施設は「建設・開発」「施設管理」で選択できます。恐竜アイコンは飼育予定種を表します。</div><div id="map" class="workspace"><div class="viewport"><canvas id="canvas"></canvas>
 <div class="map-hud" aria-hidden="true">ISLA NUBLAR // PARK OPERATIONS<small>GRID　: 16 × 16 km
 SECTOR : E-04
 ELEV　 : 0 – 421 m</small></div><div class="map-north" aria-hidden="true">N ↑</div><div class="map-ruler" aria-hidden="true">0　　2.5　　5.0　　10.0 km</div>
@@ -780,6 +837,8 @@ function iconWorldPoint(e){
 }
 function iconSiteVisible(s){
  const project=s.kind==='フェンス'||['road_south','road_central','tour_route'].includes(s.id),animal=s.kind==='飼育区画'||s.kind==='隔離檻';
+ // Fixed facility/building icons are not placed on the map until their construction is completed.
+ if(!project&&!animal&&state.sites[s.id]?.stage!==2)return false;
  return layer==='all'||layer==='facility'&&!project&&!animal||layer==='paddock'&&animal||layer==='project'&&project;
 }
 function iconHitTest(x,y,editableOnly=false){
@@ -1446,6 +1505,7 @@ if(visibleLayers.markers)for(let i=0;i<sites.length;i++){
   const s=sites[i],p=state.sites[s.id],project=s.kind==='フェンス'||['road_south','road_central','tour_route'].includes(s.id),animal=s.kind==='飼育区画'||s.kind==='隔離檻';
   const marker=iconPosition(s),mx=marker.x,my=marker.y;
   if(layer==='facility'&&(project||animal)||layer==='paddock'&&!animal||layer==='project'&&!project)continue;
+  if(!project&&!animal&&p.stage!==2)continue; // No building sprites or fallback ? icon before completion.
   if(!project&&!animal){
    if(!paintUserSuppliedIcon(ctx,s,p,selected===s.id,previewFacilityCompletion)){
     ctx.save();ctx.fillStyle='#33494a';ctx.fillRect(mx-11,my-11,22,22);ctx.fillStyle='#d4cfac';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',mx,my);ctx.restore();
@@ -1467,7 +1527,7 @@ if(visibleLayers.markers)for(let i=0;i<sites.length;i++){
 }
 const userAreaView={id:'user-east-paddocks',x0:379,y0:134,x1:891,y1:682,referenceImage:'2026-11-27 screenshot, approximate 512x548 crop; not a physical enclosure boundary'};
 function focusUserArea(){
- tab='map';$('map').hidden=false;$('other').hidden=true;
+ tab='map';$('map').hidden=false;$('other').hidden=true;$('maptools').hidden=false;$('mapControlDrawer').hidden=false;$('mapDisplayNote').hidden=false;
  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab==='map'));
  const w=canvas.clientWidth,h=canvas.clientHeight,base=Math.min(w/960,h/975);
  if(!w||!h||!base)return;
@@ -1569,7 +1629,7 @@ function select(id){selected=id;render();}
 // v0.7 phase 1: all 13 reference screens use real campaign data.
 const uiPages={
  overview:['運営概要','パーク全体の収支・電力・設備・事故を確認'],
- map:['1 島・マップ','道路・フェンス・区画・アイコンを確認'],
+ map:['1 島・マップ','完成した建物だけ表示｜縦長マップを拡大'],
  build:['2 建設・開発','土地の整備・施設工事・資金管理'],
  facilities:['3 施設管理','完成状態・耐久・運用・修理'],
  dinosaurs:['4 恐竜管理','飼育区画・仮飼育個体・給餌と健康'],
@@ -1782,8 +1842,8 @@ const note=document.createElement('p');note.className='muted';note.textContent='
   for(const gap of roadGapReviews){const b=document.createElement('button');b.className='item';b.style.margin='3px';b.textContent=gap.from+' '+gap.fromEnd+' → '+gap.to+'（'+gap.lengthPx+'px・'+gap.reason+'）';b.onclick=()=>{visibleLayers.roadreview=true;document.querySelector('[data-show=roadreview]').checked=true;show('map');zoom=2.3;const x=gap.points[0][0],y=gap.points[0][1],w=canvas.clientWidth,v=canvas.clientHeight,k=Math.min(w/960,v/975)*zoom;panX=w/2-(w-938*k)/2-x*k;panY=v/2-(v-952*k)/2-y*k;draw()};other.append(b);}
 }else if(tab==='paddockcheck'){const h=document.createElement('h2');h.textContent='16区画の照合台帳';other.append(h);const note=document.createElement('p');note.textContent='図形は16/16有効。ただし閉鎖確認は0/16。ビジターセンター前隔離檻は後日追加するため未配置。破線の管理境界はフェンスやゲートを生成しません。';other.append(note);for(const a of paddocks){const b=document.createElement('button');b.className='item';b.style.display='block';b.style.width='100%';b.style.margin='5px 0';b.textContent=a.id.replace('fence-both-','区画 ')+' | '+a.name+' | '+(a.confirmed?'閉鎖確認済':'境界未確認');b.onclick=()=>{selected=a.id;layer='all';document.querySelectorAll('[data-layer]').forEach(x=>x.classList.toggle('active',x.dataset.layer==='all'));show('map')};other.append(b);}const p=document.createElement('p');p.className='muted';p.textContent='隔離檻は今回の修正では配置せず、後続の施設制作工程で新規設計します。';other.append(p);
 }else if(tab==='control'){renderPowerPanel(other);}else if(tab==='research'){other.textContent='研究機能は次の開発段階で実装。フィールド研究所は島タブから建設可能。';}draw();}
-function show(t){tab=t;const mapVisible=t==='map';$('map').hidden=!mapVisible;$('other').hidden=mapVisible;$('maptools').hidden=!mapVisible;document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===t;b.classList.toggle('active',active);if(typeof b.setAttribute==='function'&&typeof b.removeAttribute==='function'){if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}});render();}
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));$('next').onclick=()=>{advance(state,sites);persist();render()};$('saveLocal').onclick=()=>persist();$('resetLocal').onclick=()=>{if(!confirm('この試作の独立セーブをリセットします。mainのクラウドデータには影響しません。よろしいですか？'))return;Object.assign(state,initial(sites));persist();render()};$('fit').onclick=()=>{zoom=1;panX=panY=0;clearInfrastructureArtCache();draw()};
+function show(t){tab=t;const mapVisible=t==='map';$('map').hidden=!mapVisible;$('other').hidden=mapVisible;$('maptools').hidden=!mapVisible;$('mapControlDrawer').hidden=!mapVisible;$('mapDisplayNote').hidden=!mapVisible;document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===t;b.classList.toggle('active',active);if(typeof b.setAttribute==='function'&&typeof b.removeAttribute==='function'){if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}});render();}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));$('next').onclick=()=>{advance(state,sites);persist();render()};$('saveLocal').onclick=()=>persist();$('resetLocal').onclick=()=>{if(!confirm('この試作の独立セーブをリセットします。mainのクラウドデータには影響しません。よろしいですか？'))return;Object.assign(state,initial(sites));persist();render()};$('fit').onclick=()=>{zoom=1;panX=panY=0;clearInfrastructureArtCache();show('map')};
 canvas.addEventListener('click',e=>{
  if(e.button!==0)return;
  if(ignoreNextMapClick){ignoreNextMapClick=false;return;}
