@@ -1,9 +1,9 @@
 {
   "schema": "ingen-development-status/v1",
-  "asOfJST": "2026-11-28T00:00:00+09:00",
+  "asOfJST": "2026-11-30T09:35:00+09:00",
   "repository": "sora1189/jurassic-park-management-fanmade",
   "branch": "development/fixed-park",
-  "latestPrototypeVersion": "0.7-ui-phase1",
+  "latestPrototypeVersion": "0.7.1-map",
   "prototype": "prototypes/fixed-park.html",
   "sourceOfTruth": {
     "originalTraces": "data/user_traced_paths_20261126.json",
@@ -94,7 +94,12 @@
     "liveFinancePowerDinosaurStaffAndLogisticsScreens",
     "playableDemoAccessibleFromOverview",
     "existingConstructionAndRepairActionsInScreens",
-    "bottomParkStatusTicker"
+    "bottomParkStatusTicker",
+    "completedBuildingsOnlyOnMap",
+    "hiddenConstructionIconsExcludedFromHitTest",
+    "portraitHalfScreenIslandMap",
+    "collapsibleMapEditingTools",
+    "fullMapButtonReturnsToMap"
   ],
   "limitations": [
     "No verified physical enclosure for 16 paddocks",
@@ -150,7 +155,11 @@
     "thirteenScreenMockVerified": true,
     "legacyDiagnosticScreensMockVerified": true,
     "buildAndSaveMockVerified": true,
-    "realBrowserEndToEndVerified": false
+    "realBrowserEndToEndVerified": false,
+    "facilityIconStageTransitionsVerified": true,
+    "facilityHiddenHitTestVerified": true,
+    "oldSaveAfterConstructionVerified": true,
+    "realBrowserLayoutChecked": false
   },
   "constraints": [
     "Do not modify main or production DB",
@@ -160,7 +169,7 @@
     "Use original asset art informed by references; respect third-party image rights"
   ],
   "report": "docs/PROJECT_PROGRESS_20261127.md",
-  "latestChangeDocument": "docs/CONSOLE_13_SCREENS_V07.md",
+  "latestChangeDocument": "docs/MAP_COMPLETED_ICONS_V071.md",
   "visualPreviewsInConversation": [
     "JP_v05a_01_overview.jpg",
     "JP_v05a_02_power_closeup.jpg",
@@ -241,5 +250,11 @@
     "Phase 2: construction and operations integration",
     "Phase 3: dinosaurs research tourism and staff",
     "Phase 4: accidents campaigns and chapters"
-  ]
+  ],
+  "mapUX": {
+    "completedBuildingIconsOnly": true,
+    "mapWidthFraction": 0.5,
+    "advancedControlsCollapsedByDefault": true,
+    "originalPaddockIconsUnchanged": true
+  }
 }
