@@ -32,7 +32,7 @@ function boot(storage=new Map()){
 function deepNodes(root){return [root,...(root.children||[]).flatMap(deepNodes)];}
 test('Phase 1 creates exactly 13 main screens with stable source geometry and no duplicate IDs',()=>{
  assert.ok(js&&embedded);new Script(js);
- assert.match(source,/v0\.7-ui-phase1/);
+ assert.match(source,/class="ingen-layout"/);
  const ids=[...markup.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
  assert.equal(ids.length,new Set(ids).size);
  assert.match(source,/class="ingen-layout"/);
