@@ -495,9 +495,10 @@ const OPS_ROLE={engineer:{label:'整備技師',wage:110},ranger:{label:'飼育�
 const OPS_SHIP={food:{label:'飼料',count:25,cost:2400},parts:{label:'交換部品',count:10,cost:4200},
  materials:{label:'建設資材',count:18,cost:3100}};
 const INITIAL_BUILDABLE=new Set(['east_dock','road_south','road_central','geothermal','airstrip']);
+const JP_RESEARCH_SPECIES={parasaurolophus:'パラサウロロフス',brachiosaurus:'ブラキオサウルス',tyrannosaurus:'ティラノサウルス',velociraptor:'ヴェロキラプトル',triceratops:'トリケラトプス',baryonyx:'バリオニクス',gallimimus:'ガリミムス',metriacanthosaurus:'メトリアカントサウルス',herrerasaurus:'ヘレラサウルス',segisaurus:'セギサウルス',dilophosaurus:'ディロフォサウルス',proceratosaurus:'プロケラトサウルス'};
 const OPS_TECH={genetics:{label:'遺伝子復元',points:12,cost:4200,requires:['facility:field_lab']},treatment:{label:'獣医療改善',points:20,cost:5000,requires:['genetics']},resilience:{label:'設備耐候性改良',points:25,cost:6200},containment:{label:'飼育設備開発',points:18,cost:5500,requires:['genetics']},'facility:field_lab':{label:'フィールド研究所の設計',points:12,cost:3500}};
 for(const t of originalSites.filter(s=>!INITIAL_BUILDABLE.has(s.id)&&s.kind!=='飼育区画'&&s.id!=='field_lab'))OPS_TECH['facility:'+t.id]={label:t.name+'の設計',points:18,cost:5000,requires:['facility:field_lab']};
-for(const sp of new Set(paddocks.flatMap(a=>a.species||[])))OPS_TECH['species:'+sp]={label:sp+' DNA復元',points:['tyrannosaurus','velociraptor'].includes(sp)?30:16,cost:6500,requires:['genetics','containment']};
+for(const sp of new Set(paddocks.flatMap(a=>a.species||[])))OPS_TECH['species:'+sp]={label:(JP_RESEARCH_SPECIES[sp]||sp)+' DNA復元',points:['tyrannosaurus','velociraptor'].includes(sp)?30:16,cost:6500,requires:['genetics','containment']};
 function researchReady(sim,key){const t=OPS_TECH[key];if(!t||sim.operations.research.unlocks.includes(key))return false;if((t.requires||[]).some(k=>!sim.operations.research.unlocks.includes(k)))return false;if(key!=='facility:field_lab'&&(sim.sites.field_lab?.stage!==2||sim.operations.crew.scientist<1||!gridReport(sim,sites).powered.includes('field_lab')))return false;return sim.operations.research.points>=t.points&&sim.money>=t.cost;}
 function safeOperations(raw){
  const fresh=freshOperations();
@@ -505,6 +506,8 @@ function safeOperations(raw){
  for(const k of Object.keys(fresh.stock))if(Number.isFinite(raw.stock?.[k]))fresh.stock[k]=Math.max(0,Math.floor(raw.stock[k]));
  for(const k of Object.keys(fresh.crew))if(Number.isFinite(raw.crew?.[k]))fresh.crew[k]=Math.min(30,Math.max(0,Math.floor(raw.crew[k])));
  if(Number.isFinite(raw.research?.points))fresh.research.points=Math.min(99999,Math.max(0,Math.floor(raw.research.points)));
+  // Legacy saves predate facility research. Reserve enough points to unlock the laboratory once.
+  if(!Array.isArray(raw.research?.unlocks)||!raw.research.unlocks.includes('facility:field_lab'))fresh.research.points=Math.max(12,fresh.research.points);
  if(Array.isArray(raw.research?.unlocks))fresh.research.unlocks=raw.research.unlocks.filter(x=>Object.prototype.hasOwnProperty.call(OPS_TECH,x));
  fresh.previewEnclosures=raw.previewEnclosures===true;
  if(Array.isArray(raw.shipments))fresh.shipments=raw.shipments.filter(x=>x&&OPS_SHIP[x.item]&&Number.isInteger(x.arrival)&&x.arrival>=0&&x.arrival<100000&&Number.isInteger(x.count)&&x.count>0).slice(0,40).map(x=>({item:x.item,arrival:x.arrival,count:x.count}));
