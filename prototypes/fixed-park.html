@@ -715,7 +715,7 @@ function makePlayableDemo(){
  }
  sim.operations.crew={engineer:2,ranger:2,scientist:2,guide:2};
  sim.operations.research.points=24;sim.operations.research.unlocks=['facility:field_lab','genetics','containment','species:velociraptor',...['visitor_center','main_gate','maintenance','tour_route','fence_blue','fence_gray','fence_gates'].map(id=>'facility:'+id)];
- sim.operations.stock={food:65,parts:18,materials:40};
+ sim.operations.stock={food:65,parts:18,materials:40,fuel:40};
  sim.operations.previewEnclosures=false;
  const added=opsIntroduce(sim,'fence-both-04','velociraptor');
  const opened=added&&opsTogglePark(sim);
@@ -768,7 +768,7 @@ function renderOps(host){
  if(opsSection==='logistics'){
   opsLabel(host,'物資と通信','東／北ドック・飛行場のどれかが完成すると船便・空輸の抽象モデルで補給可能。ゲート越えの輸送ルートは未検証のまま。');
   opsText(host,'在庫：飼料 '+o.stock.food+' ／ 部品 '+o.stock.parts+' ／ 資材 '+o.stock.materials);
-  opsText(host,'通信：'+(operationsComms(state,sites)?'拠点間通信可能（容量上の試算）':'未接続：ビジターセンターとフィールド研究所の給電が必要'));
+  opsText(host,'通信：'+(operationsComms(state,sites)?'拠点間通信可能（容量上の試算）':'未接続：ビジターセンターへの電力供給を確認'));
   for(const [id,s] of Object.entries(OPS_SHIP)){
    const can=state.money>=s.cost&&['east_dock','north_dock','airstrip'].some(k=>state.sites[k].stage===2);
    opsButton(host,s.label+' '+s.count+'を発注（'+fmt(s.cost)+'、2日）',()=>opsShip(state,id),can);
@@ -781,7 +781,7 @@ function renderOps(host){
    opsButton(host,'＋'+s.label+'を1名採用（'+fmt(400)+'）',()=>opsHire(state,id),state.money>=400&&o.crew[id]<30);
   }
   for(const s of sites.filter(s=>state.sites[s.id].stage===2&&state.sites[s.id].condition<100)){
-   opsButton(host,s.name+'を修理（交換部品1）',()=>opsRepair(state,s.id),o.crew.engineer>0&&o.stock.parts>=1);
+   opsButton(host,s.name+'を修理（交換部品1）',()=>opsRepair(state,s.id),o.crew.engineer>0&&o.stock.parts>=1&&state.sites.maintenance.stage===2&&state.sites.maintenance.operational);
   }
  }else if(opsSection==='science'){
   opsLabel(host,'遺伝子と技術研究','ビジターセンター稼働時は研究員1名につき毎日2pt。フィールド研究所は研究効率を追加強化します。');
@@ -809,7 +809,7 @@ function renderOps(host){
   for(const item of o.incidents){
    opsText(host,'DAY '+item.day+' '+({storm:'嵐',sabotage:'内部妨害',hungry:'飼料不足'}[item.type]||item.type)+' ｜ '+(item.resolved?'対応済み':'対応待ち'));
    if(!item.resolved)opsButton(host,item.type==='hungry'?'給餌再開（飼育員1名・飼料3）':'応急対応（整備技師1名・部品2）',
-    ()=>opsResolveIncident(state,item.type),item.type==='hungry'?(o.crew.ranger>0&&o.stock.food>=3):(o.crew.engineer>0&&o.stock.parts>=2));
+    ()=>opsResolveIncident(state,item.type),item.type==='hungry'?(o.crew.ranger>0&&o.stock.food>=3):(o.crew.engineer>0&&o.stock.parts>=2&&state.sites.maintenance.stage===2&&state.sites.maintenance.operational));
   }
  }
 }
@@ -1755,7 +1755,7 @@ function uiScreen(host,page){
  case'overview':{
   let p=uiPanel(root,'パーク統合ステータス',true);
   uiMetric(p,[['DAY',state.day],['保有資金',money(state.money)],['翌日収支',(fin.net>=0?'+':'')+money(fin.net),fin.net>=0?'good':'alert'],['配電中',grid.used+'kW'],['完成施設',complete+'/'+sites.length],['飼育個体',animals+'頭'],['来園者',op.park.guests+'名'],['未解決アラート',alerts+'件',alerts?'alert':'good']]);
-  p=uiPanel(root,'インフラ状況');uiStatus(p,'地熱発電所 '+(grid.plantReady?'試験運転要求あり':'停止または未完成'),!grid.plantReady);uiStatus(p,'研究所・ビジターセンター間 '+(operationsComms(state,sites)?'通信可能（抽象モデル）':'未接続'),!operationsComms(state,sites));uiLink(p,'インフラ管制へ','infrastructure');
+  p=uiPanel(root,'インフラ状況');uiStatus(p,'ビジターセンター燃料式発電 '+(grid.fuelReady?'運転中':'停止・燃料不足'),!grid.fuelReady);uiStatus(p,'中央通信 '+(operationsComms(state,sites)?'接続':'未接続'),!operationsComms(state,sites));uiLink(p,'インフラ管制へ','infrastructure');
   p=uiPanel(root,'経営サマリー');row(p,'開発支援金',money(fin.aid));row(p,'入園収入',money(fin.revenue));row(p,'管理費',money(fin.admin));row(p,'職員数',staff+'名');row(p,'工事中',building+'件');uiLink(p,'経営・財務へ','economy');
   p=uiPanel(root,'試遊シナリオ（元のセーブを退避）');
   uiNote(p,'試遊デモは未検証区画の仮飼育を含むため、現実の区画安全認証ではありません。');
@@ -1782,7 +1782,7 @@ function uiScreen(host,page){
   else if(st.stage<2&&!st.job)uiNote(e,a.reason);
   if(st.stage===2&&landscapeFacilities.has(s.id)){
    uiAction(e,st.operational?'運用停止':'運用開始',()=>{st.operational=!st.operational;return true;});
-   if(st.condition<100)uiAction(e,'修理（交換部品1）',()=>opsRepair(state,s.id),op.crew.engineer>0&&op.stock.parts>0);
+   if(st.condition<100)uiAction(e,'修理（交換部品1）',()=>opsRepair(state,s.id),op.crew.engineer>0&&op.stock.parts>0&&state.sites.maintenance.stage===2&&state.sites.maintenance.operational);
   }
  }
  p=uiPanel(root,'完成施設・保守');
@@ -1819,7 +1819,7 @@ function uiScreen(host,page){
   const studyHubPowered=grid.powered.includes('visitor_center');
    const studyPerDay=studyHubPowered?op.crew.scientist*(grid.powered.includes('field_lab')?5:2):0;
    uiMetric(p,[['研究ポイント',op.research.points+'pt'],['翌日の獲得予定','+'+studyPerDay+'pt'],['研究員',op.crew.scientist+'名'],['研究拠点給電',studyHubPowered?'可':'不可'],['解放済技術',op.research.unlocks.length]]);
-   uiNote(p,'InGen研究部門：ビジターセンター研究室は研究員1名あたり毎日2pt。フィールド研究所の拡張後はさらに3pt。');
+   uiNote(p,'InGen研究部門：ビジターセンター研究室は研究員1名あたり毎日2pt。稼働中のフィールド研究所を追加すると毎日さらに3pt。研究用電力と燃料を確保してください。');
    uiNote(p,'InGen初期研究予算24pt。飼育フェンス開発を承認し、青フェンスを建設。種類別DNA復元で恐竜の搬入を解放します。');
   p=uiPanel(root,'研究技術');
   for(const [key,t]of Object.entries(OPS_TECH)){row(p,t.label,t.points+'pt / '+money(t.cost));uiAction(p,op.research.unlocks.includes(key)?'解放済み':'研究を実行',()=>opsResearch(state,key),researchReady(state,key));}break;
@@ -1829,7 +1829,7 @@ function uiScreen(host,page){
   uiMetric(p,[['合計職員',staff+'名'],['日次人件費',money(fin.wages)]]);
   for(const [key,t]of Object.entries(OPS_ROLE)){const e=uiItem(p,t.label,op.crew[key]+'名 / '+money(t.wage)+'/日');uiAction(e,'1名採用',()=>opsHire(state,key),state.money>=400&&op.crew[key]<30);}
   p=uiPanel(root,'車両と作業指示');row(p,'修理対応が必要な設備',sites.filter(s=>state.sites[s.id].stage===2&&state.sites[s.id].condition<100).length+'件');row(p,'交換部品',op.stock.parts+'単位');
-  uiNote(p,'車両一覧・作業ルート・担当エリア・シフトの実処理は未実装。参考画像の車両台数はゲームのデータとして使用していません。');uiLink(p,'施設管理','facilities');break;
+  uiNote(p,'施設修理には整備シェッドの完成・運用、整備技師と交換部品が必要です。車両移動・担当区域の詳細設定は今後の拡張です。');uiLink(p,'施設管理','facilities');break;
  }
  case'logistics':{
   let p=uiPanel(root,'物資在庫・輸送状況');
@@ -1837,7 +1837,7 @@ function uiScreen(host,page){
   row(p,'輸送待ち',op.shipments.length+'便');
   p=uiPanel(root,'発注・補給');
   const dock=['east_dock','north_dock','airstrip'].some(id=>state.sites[id].stage===2);
-  uiNote(p,'ドックまたは飛行場が完成すると、抽象物流モデルで2日後に物資が到着。実際の車両・ゲート経路は未検証。');
+  uiNote(p,'完成したドックから燃料・飼料・建設資材を発注できます。物資は2日後に到着します。燃料がなくなるとビジターセンター発電機は停止します。');
   for(const [id,item]of Object.entries(OPS_SHIP)){row(p,item.label,item.count+'単位 / '+money(item.cost));uiAction(p,item.label+'を発注',()=>opsShip(state,id),dock&&state.money>=item.cost);}
   p=uiPanel(root,'到着予定',true);for(const x of op.shipments)row(p,OPS_SHIP[x.item].label+' '+x.count+'単位','DAY '+x.arrival);if(!op.shipments.length)uiNote(p,'輸送中の荷物はありません。');break;
  }
@@ -1861,10 +1861,10 @@ function uiScreen(host,page){
   let p=uiPanel(root,'電力の供給能力');
   uiMetric(p,[['発電能力',grid.supply+'kW'],['要求負荷',grid.needed+'kW'],['割当中',grid.used+'kW'],['供給余力',grid.available+'kW']]);
   uiBar(p,grid.supply?grid.used/grid.supply*100:0);
-  uiStatus(p,'地熱発電所 '+(grid.plantReady?'試験運転中':'停止または未完成'),!grid.plantReady);
+  uiStatus(p,'ビジターセンター非常用発電 '+(grid.fuelReady?'運転中':'停止・燃料不足'),!grid.fuelReady);uiStatus(p,'地熱発電所（拡張） '+(grid.geothermalReady?'運転中':'未設置・停止'),!grid.geothermalReady);row(p,'発電燃料',op.stock.fuel+'単位 / 発電時に毎日1単位');
   for(const id of grid.waiting)uiItem(p,sites.find(s=>s.id===id)?.name||id,'給電待機',showSite(id));
   p=uiPanel(root,'通信・給水・施設接続');
-  uiStatus(p,'研究所↔ビジターセンターの通信：'+(operationsComms(state,sites)?'抽象モデル上で接続':'未接続'),!operationsComms(state,sites));
+  uiStatus(p,'ビジターセンター通信：'+(operationsComms(state,sites)?'稼働':'停止'),!operationsComms(state,sites));
   uiStatus(p,'給水：未実装',true);uiStatus(p,'物理送電・フェンス通電：未検証',true);
   uiNote(p,'MW・給水量・回線品質など、添付画像にだけ記載された数値はゲーム内データにはしていません。',true);
   uiNote(p,'地図制作時の接続点検データは開発資料として保持しています。');break;
@@ -1872,9 +1872,9 @@ function uiScreen(host,page){
  case'safety':{
   let p=uiPanel(root,'緊急アラート概要',true);
   uiMetric(p,[['未解決事故',alerts+'件',alerts?'alert':'good'],['稼働区画',paddocks.filter(a=>state.sites[a.id]?.operational).length+'/'+paddocks.length],['設備要修理',paddocks.filter(a=>state.sites[a.id]?.stage===2&&state.sites[a.id]?.condition<30).length+'区画'],['交換部品',op.stock.parts+'単位'],['整備技師',op.crew.engineer+'名']]);
-  uiNote(p,'飼育可否と安全状態はゲーム内の区画設備・耐久性・電力・職員で管理します。地図用フェンスの形状とは独立しています。');
+  uiNote(p,'初期飼育はビジターセンターの電源と青フェンスで管理します。設備故障の復旧には整備シェッドの稼働が必要です。');
   p=uiPanel(root,'事故・応急対応');
-  for(const x of op.incidents){const label={storm:'嵐',sabotage:'内部妨害',hungry:'飼料不足'}[x.type]||x.type;const e=uiItem(p,'DAY '+x.day+' '+label,x.resolved?'対応済み':'未対応');if(!x.resolved)uiAction(e,'応急対応',()=>opsResolveIncident(state,x.type),x.type==='hungry'?(op.crew.ranger>0&&op.stock.food>=3):(op.crew.engineer>0&&op.stock.parts>=2));}
+  for(const x of op.incidents){const label={storm:'嵐',sabotage:'内部妨害',hungry:'飼料不足'}[x.type]||x.type;const e=uiItem(p,'DAY '+x.day+' '+label,x.resolved?'対応済み':'未対応');if(!x.resolved)uiAction(e,'応急対応',()=>opsResolveIncident(state,x.type),x.type==='hungry'?(op.crew.ranger>0&&op.stock.food>=3):(op.crew.engineer>0&&op.stock.parts>=2&&state.sites.maintenance.stage===2&&state.sites.maintenance.operational));}
   if(!op.incidents.length)uiNote(p,'発生済みの事故はありません。');
   p=uiPanel(root,'安全チェック・確認ツール');
   row(p,'仮飼育モード',op.previewEnclosures?'有効（デモ専用）':'無効');
@@ -1883,7 +1883,7 @@ function uiScreen(host,page){
   uiNote(p,'マップ用フェンスと区画の幾何学的な接続確認はゲーム内の安全判定に使用しません。');break;
  }
  case'campaign':{
-  const goals=[['東ドックを建設',state.sites.east_dock.stage===2],['中央管理道路を完成',state.sites.road_central.stage===2],['地熱発電所を建設',state.sites.geothermal.stage===2],['ビジターセンターを完成',state.sites.visitor_center.stage===2],['遺伝子復元技術を解放',op.research.unlocks.includes('genetics')],['試遊用恐竜を導入',animals>0],['試験開園する',op.park.open]];
+  const goals=[['東ドックを建設',state.sites.east_dock.stage===2],['中央管理道路を完成',state.sites.road_central.stage===2],['ビジターセンターを完成',state.sites.visitor_center.stage===2],['ビジターセンターの燃料発電を稼働',grid.fuelReady],['飼育フェンスを開発・建設',op.research.unlocks.includes('containment')&&state.sites.fence_blue.stage===2],['試遊用恐竜を導入',animals>0],['試験開園する',op.park.open]];
   let p=uiPanel(root,'初代パーク編・暫定達成目標',true);const count=goals.filter(x=>x[1]).length;
   uiMetric(p,[['到達した目標',count+' / '+goals.length],['現在DAY',state.day],['記録された映画イベント',op.seen.length+'件']]);uiBar(p,count/goals.length*100);
   for(const [name,done]of goals)uiStatus(p,name,!done);
