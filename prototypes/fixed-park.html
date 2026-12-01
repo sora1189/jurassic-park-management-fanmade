@@ -787,6 +787,7 @@ function renderOps(host){
   opsLabel(host,'遺伝子と技術研究','ビジターセンター稼働時は研究員1名につき毎日2pt。フィールド研究所は研究効率を追加強化します。');
   opsText(host,'現在の研究ポイント：'+o.research.points+'pt ／ 翌日獲得予定：+'+(gridReport(state,sites).powered.includes('visitor_center')?o.crew.scientist*(gridReport(state,sites).powered.includes('field_lab')?5:2):0)+'pt（ビジターセンター研究室）');
   for(const [key,s] of Object.entries(OPS_TECH)){
+   if(key==='facility:fence_blue')continue;
    const ready=researchReady(state,key);
    opsButton(host,s.label+'（'+s.points+'pt / '+fmt(s.cost)+'）'+(o.research.unlocks.includes(key)?' ✓研究完了':''),()=>opsResearch(state,key),ready);
   }
@@ -1822,7 +1823,7 @@ function uiScreen(host,page){
    uiNote(p,'InGen研究部門：ビジターセンター研究室は研究員1名あたり毎日2pt。稼働中のフィールド研究所を追加すると毎日さらに3pt。研究用電力と燃料を確保してください。');
    uiNote(p,'InGen初期研究予算24pt。飼育フェンス開発を承認し、青フェンスを建設。種類別DNA復元で恐竜の搬入を解放します。');
   p=uiPanel(root,'研究技術');
-  for(const [key,t]of Object.entries(OPS_TECH)){row(p,t.label,t.points+'pt / '+money(t.cost));uiAction(p,op.research.unlocks.includes(key)?'解放済み':'研究を実行',()=>opsResearch(state,key),researchReady(state,key));}break;
+  for(const [key,t]of Object.entries(OPS_TECH)){if(key==='facility:fence_blue')continue;row(p,t.label,t.points+'pt / '+money(t.cost));uiAction(p,op.research.unlocks.includes(key)?'解放済み':'研究を実行',()=>opsResearch(state,key),researchReady(state,key));}break;
  }
  case'staff':{
   let p=uiPanel(root,'職員採用・人員情報');
