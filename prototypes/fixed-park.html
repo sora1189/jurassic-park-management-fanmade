@@ -438,7 +438,7 @@ const paddocks=paddockData.areas.filter(a=>Array.isArray(a.species)&&a.species.l
 const holdingPens=[]; // 隔離檻は後続の施設制作工程で追加
 function pointInPolygon(points,x,y){let hit=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const [xi,yi]=points[i],[xj,yj]=points[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)hit=!hit;}return hit;}
 function labelPosition(points){let sum=0,cx=0,cy=0;for(let i=0;i<points.length;i++){const p=points[i],q=points[(i+1)%points.length],f=p[0]*q[1]-q[0]*p[1];sum+=f;cx+=(p[0]+q[0])*f;cy+=(p[1]+q[1])*f;}if(Math.abs(sum)>1e-8){const x=cx/(3*sum),y=cy/(3*sum);if(pointInPolygon(points,x,y))return {x,y};}const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);for(let y=y0+3;y<y1;y+=5)for(let x=x0+3;x<x1;x+=5)if(pointInPolygon(points,x,y))return {x,y};return {x:points[0][0],y:points[0][1]};}
-const sites=originalSites.filter(s=>s.kind!=='飼育区画').map(s=>s.id==='fence_gray'?{...s,name:'観察用フェンス網（灰・白）',source:'青・灰（白）は物理的なフェンス。灰と白は同一種類であり、観察用途を持つ。座標は元のトレースを保持。'}:s).concat(
+const sites=originalSites.filter(s=>s.kind!=='飼育区画').map(s=>s.id==='fence_blue'?{...s,requires:['visitor_center'],source:'ビジターセンターと飼育フェンス研究で建設可能。固定フェンス座標は保持。'}:s.id==='fence_gray'?{...s,name:'観察用フェンス網（灰・白）',source:'青・灰（白）は物理的なフェンス。灰と白は同一種類であり、観察用途を持つ。座標は元のトレースを保持。'}:s).concat(
  paddocks.map(a=>({...labelPosition(a.points),id:a.id,name:a.name,kind:'飼育区画',cost:15000,requires:['visitor_center','fence_blue'],risk:a.risk,boundaryConfirmed:a.confirmed===true,source:'v4.1の独立飼育区画。地図に描画したフェンス線はゲーム上の飼育成立判定に使わない。'})),
  holdingPens.map(p=>({id:p.id,name:p.name,kind:'隔離檻',x:p.position.x,y:p.position.y,cost:12000,requires:['visitor_center','fence_gates'],boundaryConfirmed:p.boundaryConfirmed===true,source:'ビジターセンター前の独立隔離檻。形状が未定義のため生体搬入不可。'}))
 );
@@ -784,8 +784,8 @@ function renderOps(host){
    opsButton(host,s.name+'を修理（交換部品1）',()=>opsRepair(state,s.id),o.crew.engineer>0&&o.stock.parts>=1);
   }
  }else if(opsSection==='science'){
-  opsLabel(host,'遺伝子と技術研究','研究所に電力と研究員があれば1人につき1日3ポイント。');
-  opsText(host,'現在の研究ポイント：'+o.research.points+'pt ／ 翌日獲得予定：+'+(gridReport(state,sites).powered.includes('field_lab')?o.crew.scientist*3:0)+'pt（研究所が稼働・給電、研究員を配置している場合のみ）');
+  opsLabel(host,'遺伝子と技術研究','ビジターセンター稼働時は研究員1名につき毎日2pt。フィールド研究所は研究効率を追加強化します。');
+  opsText(host,'現在の研究ポイント：'+o.research.points+'pt ／ 翌日獲得予定：+'+(gridReport(state,sites).powered.includes('visitor_center')?o.crew.scientist*(gridReport(state,sites).powered.includes('field_lab')?5:2):0)+'pt（ビジターセンター研究室）');
   for(const [key,s] of Object.entries(OPS_TECH)){
    const ready=researchReady(state,key);
    opsButton(host,s.label+'（'+s.points+'pt / '+fmt(s.cost)+'）'+(o.research.unlocks.includes(key)?' ✓研究完了':''),()=>opsResearch(state,key),ready);
@@ -1765,7 +1765,7 @@ function uiScreen(host,page){
  }
  case'build':{
  let p=uiPanel(root,'建設・施設管理',true);
- uiNote(p,'設計承認済みの設備を建設し、完成施設の運用・修理を管理します。');
+ uiNote(p,'東ドック→管理道路→ビジターセンター→青フェンス→飼育区画の順に開発。整備シェッドは保守、地熱発電所・フィールド研究所は拡張用。');
  const permitted=sites.filter(s=>{
   const st=state.sites[s.id];
   if(st.stage>0||st.job)return true;
@@ -1805,7 +1805,7 @@ function uiScreen(host,page){
   const a=paddocks.find(x=>x.id===selected)||paddocks[0],d=op.animals[a.id];
   row(p,'選択区画',a.name);row(p,'収容候補',a.species.map(x=>jpSpeciesNames[x]||x).join('・')||'未確定');
   row(p,'飼育頭数',d?d.count+'頭':'なし');row(p,'健康',d?d.health+'%':'—');
-  uiNote(p,'飼育は区画ごとの完成・設備耐久・電力・飼育員・飼料・DNA研究で判定。描画上のフェンスの接続は判定しません。');
+  uiNote(p,'青フェンス・飼育区画の完成、ビジターセンター電源、DNA研究、飼育員と飼料が必要。整備シェッドは故障後の修理に使用します。');
   if(!d && a.species?.length){
    for(const key of a.species.slice(0,2)){
      const ready=paddockGameReady(state,a.id,key);
@@ -1816,11 +1816,11 @@ function uiScreen(host,page){
  }
  case'genetics':{
   let p=uiPanel(root,'研究の稼働');
-  const studyLabPowered=grid.powered.includes('field_lab');
-   const studyPerDay=studyLabPowered?op.crew.scientist*3:0;
-   uiMetric(p,[['研究ポイント',op.research.points+'pt'],['翌日の獲得予定','+'+studyPerDay+'pt'],['研究員',op.crew.scientist+'名'],['研究所給電',studyLabPowered?'可':'不可'],['解放済技術',op.research.unlocks.length]]);
-   uiNote(p,'InGen研究部門：フィールド研究所の稼働と電力供給が確保された場合、研究員1名につき翌日3ptを獲得します。');
-   uiNote(p,'InGen研究予算：初期研究ポイント24ptを支給。新しい施設・遺伝子技術は研究承認後に利用可能となります。');
+  const studyHubPowered=grid.powered.includes('visitor_center');
+   const studyPerDay=studyHubPowered?op.crew.scientist*(grid.powered.includes('field_lab')?5:2):0;
+   uiMetric(p,[['研究ポイント',op.research.points+'pt'],['翌日の獲得予定','+'+studyPerDay+'pt'],['研究員',op.crew.scientist+'名'],['研究拠点給電',studyHubPowered?'可':'不可'],['解放済技術',op.research.unlocks.length]]);
+   uiNote(p,'InGen研究部門：ビジターセンター研究室は研究員1名あたり毎日2pt。フィールド研究所の拡張後はさらに3pt。');
+   uiNote(p,'InGen初期研究予算24pt。飼育フェンス開発を承認し、青フェンスを建設。種類別DNA復元で恐竜の搬入を解放します。');
   p=uiPanel(root,'研究技術');
   for(const [key,t]of Object.entries(OPS_TECH)){row(p,t.label,t.points+'pt / '+money(t.cost));uiAction(p,op.research.unlocks.includes(key)?'解放済み':'研究を実行',()=>opsResearch(state,key),researchReady(state,key));}break;
  }
