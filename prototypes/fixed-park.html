@@ -864,7 +864,7 @@ function eligibility(state,site){const p=state.sites[site.id],a=site.kind==='飼
 function start(state,site){const a=eligibility(state,site);if(!a.ok)return false;state.money-=a.cost;if(a.neededMaterials&&state.operations)state.operations.stock.materials-=a.neededMaterials;state.sites[site.id].job={target:2,remaining:a.days};state.log.unshift("Day "+state.day+" "+site.name+"：建設開始");return true;}
 function advance(state,sites){state.day++;for(const s of sites){const p=state.sites[s.id];if(p.job&&--p.job.remaining<=0){p.stage=p.job.target;p.job=null;if(p.stage===2&&isAutoInfrastructure(s))p.operational=true;state.log.unshift("Day "+state.day+" "+s.name+"：建設完了"+(isAutoInfrastructure(s)?"・供用開始":""));}}dailyOps(state,sites);settleDay(state,sites);}
 const $=id=>document.getElementById(id),fmt=n=>'$'+n.toLocaleString('ja-JP');
-const state=loadCampaign()||initial(sites),canvas=$('canvas'),ctx=canvas.getContext('2d');let selected='east_dock',tab='map',zoom=1,panX=0,panY=0,drag=null,layer='all';
+const state=loadCampaign()||initial(sites),canvas=$('canvas'),ctx=canvas.getContext('2d');let selected='east_dock',tab='map',researchFilter='ready',zoom=1,panX=0,panY=0,drag=null,layer='all';
 
 // Display-only icon coordinates. Original facilities, animal paddocks, roads and fences are immutable.
 const ICON_LAYOUT_KEY='ingen.jp.fixed-park.icon-placement.v047f';
@@ -1874,8 +1874,16 @@ function uiScreen(host,page){
   uiMetric(p,[['研究ポイント',op.research.points+'pt'],['研究取得 / 日','+'+dailyGain+'pt'],['研究員',op.crew.scientist+'名'],['承認済み',completed.length+'/'+allResearch.length]]);
   uiNote(p,'研究拠点：'+(researchPowered?'稼働中':'停止中')+' ／ ビジターセンターの研究室で基礎研究を実施。');
   p=uiPanel(root,'研究開発計画 — 未承認 '+pending.length+'件',true);
+  const selector=uiE('select');selector.setAttribute('aria-label','研究一覧の表示分類');
+  for(const [value,label] of [['ready','研究可能'],['all','未承認の全件'],['species','恐竜DNA'],['facility','施設設計'],['technology','技術研究']]){
+   const opt=uiE('option','',label);opt.value=value;selector.append(opt);
+  }
+  selector.value=researchFilter;
+  selector.onchange=()=>{researchFilter=selector.value;render();};
+  p.append(selector);
+  const visible=pending.filter(([key])=>researchFilter==='all'||researchFilter==='ready'&&researchReady(state,key)||researchFilter==='species'&&key.startsWith('species:')||researchFilter==='facility'&&key.startsWith('facility:')||researchFilter==='technology'&&!key.includes(':'));
   const gridList=uiE('div','research-grid');p.append(gridList);
-  for(const [key,project] of pending){
+  for(const [key,project] of visible){
    const can=researchReady(state,key),item=uiE('div','research-entry'+(can?'':' unavailable'));
    const detail=uiE('div','research-entry-label'),title=uiE('strong','',project.label);
    const deps=(project.requires||[]).filter(dep=>!op.research.unlocks.includes(dep));
@@ -1887,6 +1895,7 @@ function uiScreen(host,page){
    gridList.append(item);
   }
   if(!pending.length)uiStatus(p,'すべての研究計画が承認されています。');
+  else if(!visible.length)uiNote(p,'この分類に表示できる研究はありません。表示分類を変更すると、ほかの未承認研究を確認できます。');
   p=uiPanel(root,'承認済み研究 — '+completed.length+'件',true);
   const archive=uiE('details','research-registry');
   archive.append(uiE('summary','','研究記録を表示（'+completed.length+'件）'));
