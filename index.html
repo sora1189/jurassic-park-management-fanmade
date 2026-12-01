@@ -591,7 +591,7 @@ function safeOperations(raw){
   // Preserve historical research points without laboratory-era bonuses.
  if(Array.isArray(raw.research?.unlocks))fresh.research.unlocks=raw.research.unlocks.filter(x=>Object.prototype.hasOwnProperty.call(OPS_TECH,x));
  fresh.previewEnclosures=raw.previewEnclosures===true;
- if(Array.isArray(raw.shipments))fresh.shipments=raw.shipments.filter(x=>x&&OPS_SHIP[x.item]&&Number.isInteger(x.arrival)&&x.arrival>=0&&x.arrival<100000&&Number.isInteger(x.count)&&x.count>0).slice(0,40).map(x=>({item:x.item,arrival:x.arrival,count:x.count}));
+ if(Array.isArray(raw.shipments))fresh.shipments=raw.shipments.filter(x=>x&&OPS_SHIP[x.item]&&Number.isInteger(x.arrival)&&x.arrival>=0&&x.arrival<100000&&Number.isInteger(x.count)&&x.count>0).map(x=>({item:x.item,arrival:x.arrival,count:x.count}));
  if(raw.animals&&typeof raw.animals==='object')for(const a of paddocks){
   const x=raw.animals[a.id];if(!x||!a.species?.includes(x.species))continue;
   if(!Number.isInteger(x.count)||x.count<1||x.count>12)continue;
