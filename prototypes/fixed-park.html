@@ -1152,7 +1152,7 @@ function pixelLayer(kind,built=false){
   }else if(kind==='tour'){
    for(let i=0;i<roadPathIds.tour.length;i++){const p=useRoadOffsets&&roadDisplayOffsets[roadPathIds.tour[i]]||mapData.roads.orange[i];paintRoadDetail(g,p,'tour_route',built,i+101);}
   }else if(kind==='connectors'){
-   for(let i=0;i<roadConnections.length;i++){const c=roadConnections[i];paintRoadDetail(g,c.points,c.type,false,i+201,true);}
+   for(let i=0;i<roadConnections.length;i++){const c=roadConnections[i];if(!roadSectionVisible(c.points)||c.type==='tour_route'&&state.sites.tour_route.stage!==2)continue;paintRoadDetail(g,c.points,c.type,true,i+201,true);}
   }else if(kind==='fencesBlue'||kind==='fencesGray'){
    paintFenceDetail(g,kind==='fencesBlue'?mapData.fences.blue.paths:mapData.fences.gray.paths,kind==='fencesBlue',built);
   }
@@ -1167,7 +1167,7 @@ function pixelLayer(kind,built=false){
   for(let i=0;i<mapData.roads.orange.length;i++){const p=useRoadOffsets&&roadDisplayOffsets[roadPathIds.tour[i]]||mapData.roads.orange[i];path(p,'#634e2f',6.2);path(p,built?'#f0c45b':'#c99c45',4.2);path(p,'#f9dc91',.8,[12,8]);}
  }
  if(kind==='connectors'){
-  for(const link of roadConnections){const style=link.type==='tour_route'?['#644b2a','#cb9d49',5.5,3.9]:link.type==='road_dirt_gray'?['#385a3c','#96a38a',4,2.7]:['#705838','#bda079',5.5,4];
+  for(const link of roadConnections){if(!roadSectionVisible(link.points)||link.type==='tour_route'&&state.sites.tour_route.stage!==2)continue;const style=link.type='tour_route'?['#644b2a','#cb9d49',5.5,3.9]:link.type==='road_dirt_gray'?['#385a3c','#96a38a',4,2.7]:['#705838','#bda079',5.5,4];
     const p=link.points;path(p,style[0],style[2]);path(p,style[1],style[3]);}
  }
  if(kind==='fencesBlue'||kind==='fencesGray'){
@@ -1541,7 +1541,7 @@ function draw(){
  const roadMask=(state.sites.road_south.stage===2?1:0)|(state.sites.road_central.stage===2?2:0);
  if(visibleLayers.roads&&roadMask)ctx.drawImage(pixelLayer('roads',roadMask),0,0,938,952);
  if(visibleLayers.tour&&state.sites.tour_route.stage===2)ctx.drawImage(pixelLayer('tour',true),0,0,938,952);
- if(visibleLayers.connections&&useRoadOffsets&&roadMask)ctx.drawImage(pixelLayer('connectors',true),0,0,938,952);
+ if(visibleLayers.connections&&useRoadOffsets&&roadMask)ctx.drawImage(pixelLayer('connectors',roadMask),0,0,938,952);
  if(visibleLayers.fences&&state.sites.fence_blue.stage===2)ctx.drawImage(pixelLayer('fencesBlue',true),0,0,938,952);
  if(visibleLayers.fences&&state.sites.fence_gray.stage===2)ctx.drawImage(pixelLayer('fencesGray',true),0,0,938,952);
  if(visibleLayers.fencepatch&&state.sites.fence_gray.stage===2){ctx.save();ctx.setLineDash([2,3]);ctx.lineWidth=2.5*getVisualStrokeScale();ctx.strokeStyle='#a4e5a9';for(const p of fencePatchProposals){ctx.beginPath();ctx.moveTo(...p.points[0]);ctx.lineTo(...p.points.at(-1));ctx.stroke();}ctx.restore();}
