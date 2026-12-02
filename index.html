@@ -667,6 +667,7 @@ function parkAdmissionChecks(sim){
   ['ガイド',op.crew.guide>=1,'ガイドを1名以上採用'],
   ['展示恐竜',held.length>0,'飼育区画に恐竜を導入'],
   ['飼育施設',held.every(([id])=>sim.sites[id]?.stage===2&&sim.sites[id]?.condition>=30),'飼育区画の建設と耐久性30%以上を確保'],
+  ['青フェンス',sim.sites.fence_blue?.stage===2&&sim.sites.fence_blue.condition>=30,'青フェンスの完成・耐久性30%以上を確保'],
   ['緊急対応',!op.incidents.some(x=>!x.resolved),'未解決の事故への対応を完了']
  ];
 }
@@ -678,8 +679,6 @@ function parkOperatingPlan(sim){
  const o=sim.operations,checks=parkAdmissionChecks(sim);
  const hard=checks.filter(([name,ok])=>!ok&&['ビジターセンター','正面ゲート','見学ツアー','ガイド','展示恐竜'].includes(name));
  const hazards=checks.filter(([name,ok])=>!ok&&!['ビジターセンター','正面ゲート','見学ツアー','ガイド','展示恐竜'].includes(name));
- const fence=sim.sites.fence_blue;
- if(fence?.stage===2&&fence.condition<30)hazards.push(['青フェンス',false,'耐久性を回復']);
  const risky=hazards.length>0,policy=o.park.policy||'pending';
  const factor=!o.park.open||hard.length?0:!risky?1:policy==='continue'?1:policy==='partial'?0.4:0;
  return {hard,hazards,risky,policy,factor,label:!o.park.open?'休園中':hard.length?'営業不可':!risky?'開園中':policy==='continue'?'危険下で営業継続':policy==='partial'?'制限営業':'判断待ち・新規入園保留'};
@@ -729,6 +728,7 @@ function opsResolveIncident(sim,type){
   if(type==='storm'||type==='sabotage'){const id=sim.sites.geothermal?.stage===2?'geothermal':'visitor_center';sim.sites[id].condition=Math.min(100,sim.sites[id].condition+25);}
  }
  incident.resolved=true;
+ if(!parkOperatingPlan(sim).risky)op.park.policy='pending';
  sim.log.unshift('DAY '+sim.day+' 緊急対応完了：'+type);return true;
 }
 function opsWage(op){return Object.entries(OPS_ROLE).reduce((total,[k,v])=>total+op.crew[k]*v.wage,0);}
@@ -757,7 +757,7 @@ function dailyOps(sim,place=sites){
   const need=Math.max(1,a.count);
   if(o.stock.food>=need){o.stock.food-=need;a.health=Math.min(100,a.health+(o.crew.ranger>0?(o.research.unlocks.includes('treatment')?6:2):0));}
   else{a.health=Math.max(0,a.health-(o.research.unlocks.includes('treatment')?9:14));o.park.rating=Math.max(0,o.park.rating-3);
-   if(a.health<45&&!o.incidents.some(i=>i.type==='hungry'&&!i.resolved)){o.incidents.unshift({type:'hungry',day:sim.day,resolved:false});}
+   if(a.health<45&&!o.incidents.some(i=>i.type==='hungry'&&!i.resolved)){o.incidents.unshift({type:'hungry',day:sim.day,resolved:false});o.park.policy='pending';}
   }
   if(a.health<=0){delete o.animals[id];sim.log.unshift('DAY '+sim.day+' 飼育失敗：'+id+' の個体を喪失');}
   else living+=a.count;
