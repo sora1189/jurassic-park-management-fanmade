@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>InGen パーク運営統合システム v0.7.19-map</title><style>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>InGen パーク運営統合システム v0.7.20-map</title><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#101b20;color:#e6eee3;font:14px system-ui}body{display:flex;flex-direction:column;padding:10px;gap:8px}header,nav,.stats{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header strong{color:#e9cd78;font-size:21px}header small{color:#9baea5}button{background:#29433d;color:#e3efe3;border:1px solid #567366;border-radius:4px;padding:7px 11px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button.active{background:#527b50} .stats span{background:#20332f;padding:6px 12px;border-radius:4px}.workspace{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:8px}.viewport{position:relative;overflow:hidden;min-height:0;background:#254f60;border:1px solid #547d79;touch-action:none}canvas{width:100%;height:100%;display:block;image-rendering:pixelated}aside,section{background:#1c302c;border:1px solid #4b6256;padding:12px;min-height:0;overflow:auto}h2{margin:0 0 9px;font-size:18px}p{margin:8px 0}small,.muted{color:#a4b8aa} .row{display:flex;justify-content:space-between;gap:8px;margin:8px 0}.wide{width:100%} #other{flex:1;min-height:0} [hidden]{display:none!important} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px}.item{text-align:left}footer{font-size:11px;color:#b9c6bb}@media(max-width:760px){.workspace{grid-template-columns:minmax(0,1fr) 200px}aside{padding:7px}}
 .maptools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px}.maptools button{padding:5px 8px}.maptools button.active{background:#446e5c;border-color:#a6d7af}.sw{display:inline-block;width:11px;height:4px;margin:0 3px 2px 8px;vertical-align:middle;border-radius:1px}#legend{margin-left:auto;color:#c3d2c5}#detail{line-height:1.6}.economy-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin:12px 0}.econ-metric{background:#26433b;border:1px solid #517568;padding:12px;border-radius:8px;display:flex;flex-direction:column;gap:8px}.econ-metric b{color:#eed38b;font-size:19px}.econ-entry{padding:8px;border-bottom:1px solid #4a655d}.econ-facility{display:block;width:100%;margin:6px 0}.energy-meter{height:17px;background:#263b39;border:1px solid #688b75;border-radius:8px;overflow:hidden;margin:10px 0}.energy-meter>div{height:100%;background:#8dbd88}.econ-warning{color:#ffc777}.detail-image-frame{height:148px;border:1px solid #557268;border-radius:8px;overflow:hidden;background:#132c32;margin:10px 0 4px}.detail-image-frame canvas{width:100%;height:140px;object-fit:contain;image-rendering:pixelated}.detail-caption{font-size:11px;color:#b9cabd;margin:3px 0 10px}.detail-description{font-size:13px;line-height:1.65;background:#28413b;padding:10px;border-left:3px solid #ceb37c;border-radius:3px}.detail-description+.detail-caption{color:#efcf88}.icon-mode-toggle{background:#375444;padding:5px 8px;border-radius:4px;border:1px solid #9cbf85}.icon-coordinate-editor{display:flex;flex-wrap:wrap;gap:5px;align-items:end;padding:9px;background:#243b37;border:1px solid #567365;border-radius:7px;margin:8px 0}.icon-coordinate-editor input{width:68px;background:#142c2b;color:#eef7dc;border:1px solid #799389;padding:5px;border-radius:3px}.icon-coordinate-editor label{font-size:11px;color:#d5e0d1}.icon-coordinate-editor button{font-size:11px;padding:5px 7px}.icon-placement-note{font-size:11px;color:#b8cab7;line-height:1.45}@media(max-height:700px){body{padding:5px;gap:4px}.maptools button{padding:3px 6px}header strong{font-size:17px}}.toggles{display:flex;gap:8px;margin-left:auto;font-size:11px}.toggles label{white-space:nowrap;cursor:pointer}.toggles input{accent-color:#9ed7b0;vertical-align:middle;margin:0 2px 0 0}.maptools{row-gap:4px}.viewport canvas{image-rendering:pixelated}.workspace{grid-template-columns:minmax(0,1fr) 290px}footer{line-height:1.25}@media(max-width:1120px){#legend{display:none}.toggles{margin-left:0}}
 /* v0.6-ui1 — InGen industrial operations deck, styled from user's reference screenshot.
@@ -410,7 +410,7 @@ body.map-screen #map.workspace{flex:1 1 0;min-height:0;height:100%}
 .tourism-check.missing strong{color:#ffcca0}
 @media(max-width:900px){.tourism-check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:510px){.tourism-check-grid{grid-template-columns:1fr}}
-</style><body class="map-screen"><div class="command-deck"><header><span class="ingen-wordmark"><b>ii</b>Gen</span><strong>JURASSIC PARK / InGen</strong><small>v0.7.19：開園・観光経営を整備</small><div class="console-topmeta"><div class="console-meta"><small>日数</small><b id="consoleDay">D 001</b></div><div class="console-meta"><small>時刻</small><b>未実装</b></div><div class="console-meta" id="consoleParkStatus"><small>パーク状態</small><b id="consoleParkText">開発中</b></div></div></header><div class="stats"><span id="cash"></span><span id="dailyNet"></span><span id="powerInfo"></span><span id="day"></span><span id="progress"></span><button id="next">翌日へ ▶</button><button id="saveLocal">この試作を保存</button><button id="resetLocal">新規ゲーム</button><small id="saveStatus">ローカル保存専用</small><button id="fit">島全体</button></div></div><div class="ingen-layout"><nav id="tabs" aria-label="InGenメインメニュー"><span class="side-label">メインメニュー</span><button type="button" data-tab="overview">運営概要</button><button type="button" data-tab="map" class="active" aria-current="page">1 島・マップ</button><button type="button" data-tab="build">2 建設・施設管理</button><button type="button" data-tab="dinosaurs">3 恐竜管理</button><button type="button" data-tab="genetics">4 研究・遺伝子</button><button type="button" data-tab="staff">5 職員・車両</button><button type="button" data-tab="logistics">6 物流・在庫</button><button type="button" data-tab="tourism">7 観光・来園者</button><button type="button" data-tab="economy">8 経営・財務</button><button type="button" data-tab="infrastructure">9 インフラ管制</button><button type="button" data-tab="safety">10 安全・緊急対応</button><button type="button" data-tab="campaign">11 キャンペーン・目標</button><span class="side-label">システム</span><div class="legacy-tab-anchor" hidden><button data-tab="map" class="active">島・施設</button><button data-tab="ledger">施設台帳</button><button data-tab="economy">経営・収支</button><button data-tab="operations">運営・試遊</button><button data-tab="log">工事記録</button><button data-tab="research">研究</button><button data-tab="control">管制</button><button data-tab="audit">接続点検</button><button data-tab="paddockcheck">区画台帳</button><button data-tab="roadnet">道路ネットワーク</button></div></nav><main class="ingen-main"><div class="screen-banner"><strong id="screenTitle">1 島・マップ</strong><span id="screenSubtitle">道路・フェンス・区画・施設アイコンの配置</span></div><details id="mapControlDrawer" class="map-control-drawer"><summary>地図表示オプション <span class="drawer-hint">道路・フェンス・ズーム</span></summary><div class="maptools" id="maptools" aria-label="マップ操作">
+</style><body class="map-screen"><div class="command-deck"><header><span class="ingen-wordmark"><b>ii</b>Gen</span><strong>JURASSIC PARK / InGen</strong><small>v0.7.20：開園・観光経営を整備</small><div class="console-topmeta"><div class="console-meta"><small>日数</small><b id="consoleDay">D 001</b></div><div class="console-meta"><small>時刻</small><b>未実装</b></div><div class="console-meta" id="consoleParkStatus"><small>パーク状態</small><b id="consoleParkText">開発中</b></div></div></header><div class="stats"><span id="cash"></span><span id="dailyNet"></span><span id="powerInfo"></span><span id="day"></span><span id="progress"></span><button id="next">翌日へ ▶</button><button id="saveLocal">この試作を保存</button><button id="resetLocal">新規ゲーム</button><small id="saveStatus">ローカル保存専用</small><button id="fit">島全体</button></div></div><div class="ingen-layout"><nav id="tabs" aria-label="InGenメインメニュー"><span class="side-label">メインメニュー</span><button type="button" data-tab="overview">運営概要</button><button type="button" data-tab="map" class="active" aria-current="page">1 島・マップ</button><button type="button" data-tab="build">2 建設・施設管理</button><button type="button" data-tab="dinosaurs">3 恐竜管理</button><button type="button" data-tab="genetics">4 研究・遺伝子</button><button type="button" data-tab="staff">5 職員・車両</button><button type="button" data-tab="logistics">6 物流・在庫</button><button type="button" data-tab="tourism">7 観光・来園者</button><button type="button" data-tab="economy">8 経営・財務</button><button type="button" data-tab="infrastructure">9 インフラ管制</button><button type="button" data-tab="safety">10 安全・緊急対応</button><button type="button" data-tab="campaign">11 キャンペーン・目標</button><span class="side-label">システム</span><div class="legacy-tab-anchor" hidden><button data-tab="map" class="active">島・施設</button><button data-tab="ledger">施設台帳</button><button data-tab="economy">経営・収支</button><button data-tab="operations">運営・試遊</button><button data-tab="log">工事記録</button><button data-tab="research">研究</button><button data-tab="control">管制</button><button data-tab="audit">接続点検</button><button data-tab="paddockcheck">区画台帳</button><button data-tab="roadnet">道路ネットワーク</button></div></nav><main class="ingen-main"><div class="screen-banner"><strong id="screenTitle">1 島・マップ</strong><span id="screenSubtitle">道路・フェンス・区画・施設アイコンの配置</span></div><details id="mapControlDrawer" class="map-control-drawer"><summary>地図表示オプション <span class="drawer-hint">道路・フェンス・ズーム</span></summary><div class="maptools" id="maptools" aria-label="マップ操作">
   <div class="layer-head">
     <div class="layer-choice"><b>表示対象</b>
       <button data-layer="all" class="active">すべて</button>
@@ -570,7 +570,7 @@ function freshOperations(){
  return {stock:{food:12,parts:6,materials:20,fuel:16},shipments:[],
   crew:{engineer:0,ranger:0,scientist:0,guide:0},
   research:{points:24,unlocks:[]},animals:{},previewEnclosures:false,
-  park:{open:false,guests:0,rating:60},incidents:[],seen:[],latest:'未運営'};
+  park:{open:false,guests:0,rating:60,policy:'pending'},incidents:[],seen:[],latest:'未運営'};
 }
 const OPS_ROLE={engineer:{label:'整備技師',wage:110},ranger:{label:'飼育員',wage:100},
  scientist:{label:'研究員',wage:150},guide:{label:'ガイド',wage:90}};
@@ -599,6 +599,7 @@ function safeOperations(raw){
  }
  if(raw.park&&typeof raw.park==='object'){
   fresh.park.open=raw.park.open===true;
+  fresh.park.policy=['pending','partial','continue'].includes(raw.park.policy)?raw.park.policy:'pending';
   if(Number.isFinite(raw.park.guests))fresh.park.guests=Math.min(1000,Math.max(0,Math.floor(raw.park.guests)));
   if(Number.isFinite(raw.park.rating))fresh.park.rating=Math.max(0,Math.min(100,Math.floor(raw.park.rating)));
  }
@@ -672,6 +673,25 @@ function parkAdmissionChecks(sim){
 function opsVisitorReady(sim){
  return parkAdmissionChecks(sim).every(([,ok])=>ok);
 }
+// Policy is independent of normal admission readiness. No escape/casualty simulation yet.
+function parkOperatingPlan(sim){
+ const o=sim.operations,checks=parkAdmissionChecks(sim);
+ const hard=checks.filter(([name,ok])=>!ok&&['ビジターセンター','正面ゲート','見学ツアー','ガイド','展示恐竜'].includes(name));
+ const hazards=checks.filter(([name,ok])=>!ok&&!['ビジターセンター','正面ゲート','見学ツアー','ガイド','展示恐竜'].includes(name));
+ const fence=sim.sites.fence_blue;
+ if(fence?.stage===2&&fence.condition<30)hazards.push(['青フェンス',false,'耐久性を回復']);
+ const risky=hazards.length>0,policy=o.park.policy||'pending';
+ const factor=!o.park.open||hard.length?0:!risky?1:policy==='continue'?1:policy==='partial'?0.4:0;
+ return {hard,hazards,risky,policy,factor,label:!o.park.open?'休園中':hard.length?'営業不可':!risky?'開園中':policy==='continue'?'危険下で営業継続':policy==='partial'?'制限営業':'判断待ち・新規入園保留'};
+}
+function opsSetParkPolicy(sim,policy){
+ const o=sim.operations,plan=parkOperatingPlan(sim);
+ if(!o.park.open||!plan.risky||!['partial','continue','close'].includes(policy))return false;
+ if(policy==='close'){o.park.open=false;o.park.guests=0;o.park.policy='pending';}
+ else{o.park.policy=policy;}
+ sim.log.unshift('DAY '+sim.day+' 営業方針：'+({close:'全面休園',partial:'制限営業',continue:'営業継続'}[policy]));
+ return true;
+}
 function parkTourismStats(sim){
  const op=sim.operations,animals=Object.values(op.animals);
  const varieties=new Set(animals.map(a=>a.species)).size,heads=animals.reduce((n,a)=>n+a.count,0);
@@ -684,9 +704,9 @@ function parkTourismStats(sim){
 }
 function opsTogglePark(sim){
  const op=sim.operations;
- if(op.park.open){op.park.open=false;op.park.guests=0;return true;}
+ if(op.park.open){op.park.open=false;op.park.guests=0;op.park.policy='pending';return true;}
  if(!opsVisitorReady(sim))return false;
- op.park.open=true;sim.log.unshift('DAY '+sim.day+' 試験公開開始');
+ op.park.open=true;op.park.policy='pending';sim.log.unshift('DAY '+sim.day+' 試験公開開始');
  return true;
 }
 function opsRepair(sim,id){
@@ -715,7 +735,7 @@ function opsWage(op){return Object.entries(OPS_ROLE).reduce((total,[k,v])=>total
 function opsAnimalsCount(op){return Object.values(op.animals).reduce((v,x)=>v+x.count,0);}
 function opsRevenue(sim){
  const op=sim.operations;
- if(!op?.park.open||!opsVisitorReady(sim)||op.incidents.some(x=>!x.resolved))return 0;
+ if(!op?.park.open||parkOperatingPlan(sim).factor===0)return 0;
  return op.park.guests*parkTourismStats(sim).admissionPrice;
 }
 function dailyOps(sim,place=sites){
@@ -742,23 +762,24 @@ function dailyOps(sim,place=sites){
   if(a.health<=0){delete o.animals[id];sim.log.unshift('DAY '+sim.day+' 飼育失敗：'+id+' の個体を喪失');}
   else living+=a.count;
  }
- const bad=o.incidents.some(i=>!i.resolved);
+ const plan=parkOperatingPlan(sim);
+ if(!plan.risky)o.park.policy='pending';
  if(o.park.open){
-  if(opsVisitorReady(sim)&&!bad&&living>0){
-   o.park.guests=parkTourismStats(sim).guests;
+  if(plan.factor>0&&living>0){
+   o.park.guests=Math.floor(parkTourismStats(sim).guests*plan.factor);
    const unhealthy=Object.values(o.animals).some(animal=>animal.health<60);
-   o.park.rating=Math.max(0,Math.min(100,o.park.rating+(unhealthy?-2:1)));
-  }else{o.park.guests=0;o.park.rating=Math.max(0,o.park.rating-3);}
+   o.park.rating=Math.max(0,Math.min(100,o.park.rating+(plan.risky?(plan.policy==='continue'?-3:-1):unhealthy?-2:1)));
+  }else{o.park.guests=0;}
  }else{o.park.guests=0;}
  if(o.park.open&&sim.day>=30&&!o.seen.includes('storm')){
   o.seen.push('storm');o.incidents.unshift({type:'storm',day:sim.day,resolved:false});
   {const target=sim.sites.geothermal?.stage===2?'geothermal':'visitor_center';sim.sites[target].condition=Math.max(0,sim.sites[target].condition-(o.research.unlocks.includes('resilience')?15:40));}
-  o.park.guests=0;sim.log.unshift('DAY '+sim.day+' 映画イベント（試作）：嵐で発電設備が損傷');
+  o.park.policy='pending';o.park.guests=0;sim.log.unshift('DAY '+sim.day+' 映画イベント（試作）：嵐で発電設備が損傷');
  }
  if(o.park.open&&sim.day>=60&&!o.seen.includes('sabotage')){
   o.seen.push('sabotage');o.incidents.unshift({type:'sabotage',day:sim.day,resolved:false});
   {const target=sim.sites.geothermal?.stage===2?'geothermal':'visitor_center';sim.sites[target].condition=Math.max(0,sim.sites[target].condition-(o.research.unlocks.includes('resilience')?30:50));}
-  o.park.guests=0;sim.log.unshift('DAY '+sim.day+' 映画イベント（試作）：内部破壊工作を検知');
+  o.park.policy='pending';o.park.guests=0;sim.log.unshift('DAY '+sim.day+' 映画イベント（試作）：内部破壊工作を検知');
  }
  o.latest='DAY '+sim.day+' ｜ 在庫更新・飼育・研究・来園者計算完了';
  sim.log=sim.log.slice(0,200);
@@ -1798,6 +1819,15 @@ function uiItem(p,name,val,onClick){const e=uiE('div','console-item');e.append(u
 function uiStatus(p,name,off=false,warn=false){p.append(uiE('div','console-status'+(off?' off':warn?' warn':''),name));}
 function uiBar(p,num){const outer=uiE('div','console-progress'),inner=uiE('div');inner.style.width=Math.max(0,Math.min(100,num))+'%';outer.append(inner);p.append(outer);}
 function uiMapTo(id){selected=id;show('map');}
+function renderParkPolicy(p,sim){
+ const plan=parkOperatingPlan(sim);
+ uiStatus(p,'営業判断：'+plan.label,true);
+ uiNote(p,plan.hazards.map(([name,ok,hint])=>name+'（'+hint+'）').join(' ／ '));
+ uiAction(p,'全面休園（入園停止）',()=>opsSetParkPolicy(sim,'close'));
+ uiAction(p,'制限営業（入園40%）',()=>opsSetParkPolicy(sim,'partial'),!plan.hard.length&&plan.policy!=='partial');
+ uiAction(p,'営業継続（入園100%）',()=>opsSetParkPolicy(sim,'continue'),!plan.hard.length&&plan.policy!=='continue');
+ uiNote(p,'制限営業は満足度−1/日、営業継続は−3/日（暫定）。実際の区域閉鎖・避難・脱走・人的被害は未実装。判断待ちは新規入園を保留し、休園には変更しません。');
+}
 function uiSnapshot(){const op=state.operations,grid=gridReport(state,sites),fin=dailyEstimate(state,sites,grid);return{op,grid,fin,staff:Object.values(op.crew).reduce((v,x)=>v+x,0),animals:opsAnimalsCount(op),complete:sites.filter(s=>state.sites[s.id].stage===2).length,building:sites.filter(s=>!!state.sites[s.id].job).length,alerts:op.incidents.filter(x=>!x.resolved).length};}
 function uiChrome(){
  const x=uiSnapshot(),set=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
@@ -1955,12 +1985,13 @@ function uiScreen(host,page){
   p=uiPanel(root,'到着予定',true);for(const x of op.shipments)row(p,OPS_SHIP[x.item].label+' '+x.count+'単位','DAY '+x.arrival);if(!op.shipments.length)uiNote(p,'輸送中の荷物はありません。');break;
  }
  case'tourism':{
-  const admission=parkAdmissionChecks(state),missing=admission.filter(([,ok])=>!ok),projection=parkTourismStats(state);
+  const admission=parkAdmissionChecks(state),missing=admission.filter(([,ok])=>!ok),projection=parkTourismStats(state),operating=parkOperatingPlan(state);
   let p=uiPanel(root,'InGen パーク営業管制',true);
   p.parentElement.classList.add('tourism-summary');
-  uiMetric(p,[['営業状態',op.park.open?(missing.length?'営業停止中':'開園中'):'休園中'],['本日の来園者',op.park.guests+'名'],['満足度',op.park.rating+'%'],['本日の入園収入',money(fin.revenue)],['展示恐竜',projection.varieties+'種類 / '+projection.heads+'頭'],['見学受入容量',projection.guideCapacity+'名']]);
+  uiMetric(p,[['営業状態',operating.label],['本日の来園者',op.park.guests+'名'],['満足度',op.park.rating+'%'],['本日の入園収入',money(fin.revenue)],['展示恐竜',projection.varieties+'種類 / '+projection.heads+'頭'],['見学受入容量',projection.guideCapacity+'名']]);
   uiAction(p,op.park.open?'休園する':'パークを開園',()=>opsTogglePark(state),op.park.open||!missing.length);
-  if(op.park.open&&missing.length)uiNote(p,'営業停止中：'+missing.map(([name,ok,hint])=>name+'（'+hint+'）').join(' ／ ')+'。条件回復後、翌日から営業を再開します。');
+  if(op.park.open&&operating.risky)renderParkPolicy(p,state);
+  else if(op.park.open&&missing.length)uiNote(p,'営業不可：'+missing.map(([name,ok,hint])=>name+'（'+hint+'）').join(' ／ '));
   else if(op.park.open)uiNote(p,'来園者の入園と売上は「翌日へ」で更新されます。想定入園料 '+money(projection.admissionPrice)+'／人。');
   else if(!missing.length)uiStatus(p,'開園準備完了 — ゲート開放を承認できます。');
   else uiNote(p,'開園準備中：'+missing.map(([name,ok,hint])=>name+'（'+hint+'）').join(' ／ '));
@@ -1973,7 +2004,7 @@ function uiScreen(host,page){
   }
   p=uiPanel(root,'集客・売上見込み',true);
   uiMetric(p,[['展示種数',projection.varieties+'種類'],['観光設備',projection.attractionBuildings+'施設'],['見込来園者',projection.guests+'名 / 日'],['見込入園収入',money(projection.revenue)+' / 日']]);
-  uiNote(p,'来園者数は恐竜の種類・頭数、稼働中の観光施設、満足度、ガイド人数によって決まります。事故や電力停止時は収入が停止します。');
+  uiNote(p,'来園者数は恐竜の種類・頭数、稼働中の観光施設、満足度、ガイド人数によって決まります。事故時は営業方針に応じて入園数・収益・満足度が変化します。');
   p=uiPanel(root,'見学設備台帳',true);
   const details=uiE('details','research-registry');details.append(uiE('summary','','施設一覧を表示（7施設）'));
   for(const id of ['visitor_center','main_gate','tour_route','pteratops_lodge','safari_lodge','river_cruise','bone_shaker']){
@@ -2006,6 +2037,7 @@ function uiScreen(host,page){
   let p=uiPanel(root,'緊急アラート概要',true);
   uiMetric(p,[['未解決事故',alerts+'件',alerts?'alert':'good'],['稼働区画',paddocks.filter(a=>state.sites[a.id]?.operational).length+'/'+paddocks.length],['設備要修理',paddocks.filter(a=>state.sites[a.id]?.stage===2&&state.sites[a.id]?.condition<30).length+'区画'],['交換部品',op.stock.parts+'単位'],['整備技師',op.crew.engineer+'名']]);
   uiNote(p,'初期飼育はビジターセンターの電源と青フェンスで管理します。設備故障の復旧には整備シェッドの稼働が必要です。');
+  if(op.park.open&&parkOperatingPlan(state).risky)renderParkPolicy(p,state);
   p=uiPanel(root,'事故・応急対応');
   for(const x of op.incidents){const label={storm:'嵐',sabotage:'内部妨害',hungry:'飼料不足'}[x.type]||x.type;const e=uiItem(p,'DAY '+x.day+' '+label,x.resolved?'対応済み':'未対応');if(!x.resolved)uiAction(e,'応急対応',()=>opsResolveIncident(state,x.type),x.type==='hungry'?(op.crew.ranger>0&&op.stock.food>=3):(op.crew.engineer>0&&op.stock.parts>=2&&state.sites.maintenance.stage===2&&state.sites.maintenance.operational));}
   if(!op.incidents.length)uiNote(p,'発生済みの事故はありません。');
