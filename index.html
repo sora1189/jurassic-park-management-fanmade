@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>InGen パーク運営統合システム v0.7.22-map</title><style>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>InGen パーク運営統合システム v0.7.23-map</title><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#101b20;color:#e6eee3;font:14px system-ui}body{display:flex;flex-direction:column;padding:10px;gap:8px}header,nav,.stats{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header strong{color:#e9cd78;font-size:21px}header small{color:#9baea5}button{background:#29433d;color:#e3efe3;border:1px solid #567366;border-radius:4px;padding:7px 11px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button.active{background:#527b50} .stats span{background:#20332f;padding:6px 12px;border-radius:4px}.workspace{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:8px}.viewport{position:relative;overflow:hidden;min-height:0;background:#254f60;border:1px solid #547d79;touch-action:none}canvas{width:100%;height:100%;display:block;image-rendering:pixelated}aside,section{background:#1c302c;border:1px solid #4b6256;padding:12px;min-height:0;overflow:auto}h2{margin:0 0 9px;font-size:18px}p{margin:8px 0}small,.muted{color:#a4b8aa} .row{display:flex;justify-content:space-between;gap:8px;margin:8px 0}.wide{width:100%} #other{flex:1;min-height:0} [hidden]{display:none!important} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px}.item{text-align:left}footer{font-size:11px;color:#b9c6bb}@media(max-width:760px){.workspace{grid-template-columns:minmax(0,1fr) 200px}aside{padding:7px}}
 .maptools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px}.maptools button{padding:5px 8px}.maptools button.active{background:#446e5c;border-color:#a6d7af}.sw{display:inline-block;width:11px;height:4px;margin:0 3px 2px 8px;vertical-align:middle;border-radius:1px}#legend{margin-left:auto;color:#c3d2c5}#detail{line-height:1.6}.economy-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin:12px 0}.econ-metric{background:#26433b;border:1px solid #517568;padding:12px;border-radius:8px;display:flex;flex-direction:column;gap:8px}.econ-metric b{color:#eed38b;font-size:19px}.econ-entry{padding:8px;border-bottom:1px solid #4a655d}.econ-facility{display:block;width:100%;margin:6px 0}.energy-meter{height:17px;background:#263b39;border:1px solid #688b75;border-radius:8px;overflow:hidden;margin:10px 0}.energy-meter>div{height:100%;background:#8dbd88}.econ-warning{color:#ffc777}.detail-image-frame{height:148px;border:1px solid #557268;border-radius:8px;overflow:hidden;background:#132c32;margin:10px 0 4px}.detail-image-frame canvas{width:100%;height:140px;object-fit:contain;image-rendering:pixelated}.detail-caption{font-size:11px;color:#b9cabd;margin:3px 0 10px}.detail-description{font-size:13px;line-height:1.65;background:#28413b;padding:10px;border-left:3px solid #ceb37c;border-radius:3px}.detail-description+.detail-caption{color:#efcf88}.icon-mode-toggle{background:#375444;padding:5px 8px;border-radius:4px;border:1px solid #9cbf85}.icon-coordinate-editor{display:flex;flex-wrap:wrap;gap:5px;align-items:end;padding:9px;background:#243b37;border:1px solid #567365;border-radius:7px;margin:8px 0}.icon-coordinate-editor input{width:68px;background:#142c2b;color:#eef7dc;border:1px solid #799389;padding:5px;border-radius:3px}.icon-coordinate-editor label{font-size:11px;color:#d5e0d1}.icon-coordinate-editor button{font-size:11px;padding:5px 7px}.icon-placement-note{font-size:11px;color:#b8cab7;line-height:1.45}@media(max-height:700px){body{padding:5px;gap:4px}.maptools button{padding:3px 6px}header strong{font-size:17px}}.toggles{display:flex;gap:8px;margin-left:auto;font-size:11px}.toggles label{white-space:nowrap;cursor:pointer}.toggles input{accent-color:#9ed7b0;vertical-align:middle;margin:0 2px 0 0}.maptools{row-gap:4px}.viewport canvas{image-rendering:pixelated}.workspace{grid-template-columns:minmax(0,1fr) 290px}footer{line-height:1.25}@media(max-width:1120px){#legend{display:none}.toggles{margin-left:0}}
 /* v0.6-ui1 — InGen industrial operations deck, styled from user's reference screenshot.
@@ -410,7 +410,7 @@ body.map-screen #map.workspace{flex:1 1 0;min-height:0;height:100%}
 .tourism-check.missing strong{color:#ffcca0}
 @media(max-width:900px){.tourism-check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:510px){.tourism-check-grid{grid-template-columns:1fr}}
-</style><body class="map-screen"><div class="command-deck"><header><span class="ingen-wordmark"><b>ii</b>Gen</span><strong>JURASSIC PARK / InGen</strong><small>v0.7.22：資金危機・外部支援</small><div class="console-topmeta"><div class="console-meta"><small>日数</small><b id="consoleDay">D 001</b></div><div class="console-meta"><small>時刻</small><b>未実装</b></div><div class="console-meta" id="consoleParkStatus"><small>パーク状態</small><b id="consoleParkText">開発中</b></div></div></header><div class="stats"><span id="cash"></span><span id="dailyNet"></span><span id="powerInfo"></span><span id="day"></span><span id="progress"></span><button id="next">翌日へ ▶</button><button id="saveLocal">この試作を保存</button><button id="resetLocal">新規ゲーム</button><small id="saveStatus">ローカル保存専用</small><button id="fit">島全体</button></div></div><div class="ingen-layout"><nav id="tabs" aria-label="InGenメインメニュー"><span class="side-label">メインメニュー</span><button type="button" data-tab="overview">運営概要</button><button type="button" data-tab="map" class="active" aria-current="page">1 島・マップ</button><button type="button" data-tab="build">2 建設・施設管理</button><button type="button" data-tab="dinosaurs">3 恐竜管理</button><button type="button" data-tab="genetics">4 研究・遺伝子</button><button type="button" data-tab="staff">5 職員・車両</button><button type="button" data-tab="logistics">6 物流・在庫</button><button type="button" data-tab="tourism">7 観光・来園者</button><button type="button" data-tab="economy">8 経営・財務</button><button type="button" data-tab="infrastructure">9 インフラ管制</button><button type="button" data-tab="safety">10 安全・緊急対応</button><button type="button" data-tab="campaign">11 キャンペーン・目標</button><span class="side-label">システム</span><div class="legacy-tab-anchor" hidden><button data-tab="map" class="active">島・施設</button><button data-tab="ledger">施設台帳</button><button data-tab="economy">経営・収支</button><button data-tab="operations">運営・試遊</button><button data-tab="log">工事記録</button><button data-tab="research">研究</button><button data-tab="control">管制</button><button data-tab="audit">接続点検</button><button data-tab="paddockcheck">区画台帳</button><button data-tab="roadnet">道路ネットワーク</button></div></nav><main class="ingen-main"><div class="screen-banner"><strong id="screenTitle">1 島・マップ</strong><span id="screenSubtitle">道路・フェンス・区画・施設アイコンの配置</span></div><details id="mapControlDrawer" class="map-control-drawer"><summary>地図表示オプション <span class="drawer-hint">道路・フェンス・ズーム</span></summary><div class="maptools" id="maptools" aria-label="マップ操作">
+</style><body class="map-screen"><div class="command-deck"><header><span class="ingen-wordmark"><b>ii</b>Gen</span><strong>JURASSIC PARK / InGen</strong><small>v0.7.23：物流・自動発注</small><div class="console-topmeta"><div class="console-meta"><small>日数</small><b id="consoleDay">D 001</b></div><div class="console-meta"><small>時刻</small><b>未実装</b></div><div class="console-meta" id="consoleParkStatus"><small>パーク状態</small><b id="consoleParkText">開発中</b></div></div></header><div class="stats"><span id="cash"></span><span id="dailyNet"></span><span id="powerInfo"></span><span id="day"></span><span id="progress"></span><button id="next">翌日へ ▶</button><button id="saveLocal">この試作を保存</button><button id="resetLocal">新規ゲーム</button><small id="saveStatus">ローカル保存専用</small><button id="fit">島全体</button></div></div><div class="ingen-layout"><nav id="tabs" aria-label="InGenメインメニュー"><span class="side-label">メインメニュー</span><button type="button" data-tab="overview">運営概要</button><button type="button" data-tab="map" class="active" aria-current="page">1 島・マップ</button><button type="button" data-tab="build">2 建設・施設管理</button><button type="button" data-tab="dinosaurs">3 恐竜管理</button><button type="button" data-tab="genetics">4 研究・遺伝子</button><button type="button" data-tab="staff">5 職員・車両</button><button type="button" data-tab="logistics">6 物流・在庫</button><button type="button" data-tab="tourism">7 観光・来園者</button><button type="button" data-tab="economy">8 経営・財務</button><button type="button" data-tab="infrastructure">9 インフラ管制</button><button type="button" data-tab="safety">10 安全・緊急対応</button><button type="button" data-tab="campaign">11 キャンペーン・目標</button><span class="side-label">システム</span><div class="legacy-tab-anchor" hidden><button data-tab="map" class="active">島・施設</button><button data-tab="ledger">施設台帳</button><button data-tab="economy">経営・収支</button><button data-tab="operations">運営・試遊</button><button data-tab="log">工事記録</button><button data-tab="research">研究</button><button data-tab="control">管制</button><button data-tab="audit">接続点検</button><button data-tab="paddockcheck">区画台帳</button><button data-tab="roadnet">道路ネットワーク</button></div></nav><main class="ingen-main"><div class="screen-banner"><strong id="screenTitle">1 島・マップ</strong><span id="screenSubtitle">道路・フェンス・区画・施設アイコンの配置</span></div><details id="mapControlDrawer" class="map-control-drawer"><summary>地図表示オプション <span class="drawer-hint">道路・フェンス・ズーム</span></summary><div class="maptools" id="maptools" aria-label="マップ操作">
   <div class="layer-head">
     <div class="layer-choice"><b>表示対象</b>
       <button data-layer="all" class="active">すべて</button>
@@ -566,7 +566,7 @@ function renderPowerPanel(host){
 
 // v0.6-prototype: integrated PLAYTEST systems. They do not grant physical fence certification.
 function freshOperations(){
- return {stock:{food:12,parts:6,materials:20,fuel:16},shipments:[],
+ return {stock:{food:12,parts:6,materials:20,fuel:16},shipments:[],autoSupply:freshAutoSupply(),
   crew:{engineer:0,ranger:0,scientist:0,guide:0},
   research:{points:24,unlocks:[]},animals:{},previewEnclosures:false,
   park:{open:false,guests:0,rating:60,policy:'pending'},finance:{status:'idle',due:0,demand:'',retaliationDay:0,share:0},incidents:[],seen:[],latest:'未運営'};
@@ -603,6 +603,7 @@ function safeOperations(raw){
   if(Number.isFinite(raw.park.rating))fresh.park.rating=Math.max(0,Math.min(100,Math.floor(raw.park.rating)));
  }
  fresh.finance=safeFinance(raw.finance);
+ fresh.autoSupply=safeAutoSupply(raw.autoSupply);
  if(Array.isArray(raw.seen))fresh.seen=raw.seen.filter(x=>['storm','sabotage'].includes(x));
  if(Array.isArray(raw.incidents))fresh.incidents=raw.incidents.filter(x=>x&&['storm','sabotage','hungry','pressure'].includes(x.type)&&Number.isInteger(x.day)).map(x=>({type:x.type,day:x.day,resolved:x.resolved===true,...(x.type==='pressure'&&['visitor_center','east_dock'].includes(x.target)?{target:x.target}:{})}));
  if(typeof raw.latest==='string')fresh.latest=raw.latest.slice(0,160);
@@ -660,6 +661,34 @@ function dailyCrisis(sim){
   o.park.rating=Math.max(0,o.park.rating-10);
   sim.log.unshift('DAY '+sim.day+' 外部支援者による妨害イベント（架空）');
  }
+}
+const AUTO_SUPPLY_DEFAULTS={fuel:4,food:5,parts:3,materials:4};
+function freshAutoSupply(){return {reserve:10000,rules:Object.fromEntries(Object.entries(AUTO_SUPPLY_DEFAULTS).map(([id,min])=>[id,{enabled:false,min}]))};}
+function safeAutoSupply(raw){
+ const f=freshAutoSupply();
+ if(Number.isSafeInteger(raw?.reserve)&&raw.reserve>=0&&raw.reserve<=100000000)f.reserve=raw.reserve;
+ for(const id of Object.keys(f.rules)){
+  const x=raw?.rules?.[id];if(!x)continue;
+  f.rules[id].enabled=x.enabled===true;
+  if(Number.isSafeInteger(x.min)&&x.min>=1&&x.min<=10000)f.rules[id].min=x.min;
+ }return f;
+}
+function autoSupplyStatus(sim,id){
+ const o=sim.operations,r=o.autoSupply.rules[id],profile=OPS_SHIP[id];
+ if(!r.enabled)return '無効';
+ if(o.stock[id]>=r.min)return '在庫充足';
+ if(o.shipments.some(x=>x.item===id))return '輸送中';
+ if(!['east_dock','north_dock','airstrip'].some(k=>sim.sites[k]?.stage===2))return '物流拠点未完成';
+ if(sim.money-profile.cost<o.autoSupply.reserve)return '資金留保のため保留';
+ return '発注可能';
+}
+function runAutoSupply(sim){
+ const ordered=[];
+ for(const id of ['food','fuel','parts','materials']){
+  if(autoSupplyStatus(sim,id)==='発注可能'&&opsShip(sim,id)){
+   ordered.push(id);sim.log.unshift('DAY '+sim.day+' 自動発注：'+OPS_SHIP[id].label);
+  }
+ }return ordered;
 }
 function opsShip(sim,item){
  const o=sim.operations,profile=OPS_SHIP[item];
@@ -984,7 +1013,7 @@ function finishDailyPower(sim,place,grid){
   sim.log=sim.log.slice(0,200);
  }
 }
-function advance(state,sites){state.day++;for(const s of sites){const p=state.sites[s.id];if(p.job&&--p.job.remaining<=0){p.stage=p.job.target;p.job=null;if(p.stage===2&&isAutoInfrastructure(s))p.operational=true;state.log.unshift("Day "+state.day+" "+s.name+"：建設完了"+(isAutoInfrastructure(s)?"・供用開始":""));}}const grid=dailyOps(state,sites);settleDay(state,sites,grid);finishDailyPower(state,sites,grid);}
+function advance(state,sites){state.day++;for(const s of sites){const p=state.sites[s.id];if(p.job&&--p.job.remaining<=0){p.stage=p.job.target;p.job=null;if(p.stage===2&&isAutoInfrastructure(s))p.operational=true;state.log.unshift("Day "+state.day+" "+s.name+"：建設完了"+(isAutoInfrastructure(s)?"・供用開始":""));}}const grid=dailyOps(state,sites);settleDay(state,sites,grid);finishDailyPower(state,sites,grid);runAutoSupply(state);state.log=state.log.slice(0,200);}
 const $=id=>document.getElementById(id),fmt=n=>'$'+n.toLocaleString('ja-JP');
 const state=loadCampaign()||initial(sites),canvas=$('canvas'),ctx=canvas.getContext('2d');let selected='east_dock',tab='map',researchFilter='ready',zoom=1,panX=0,panY=0,drag=null,layer='all';
 
@@ -1908,6 +1937,363 @@ function renderCrisisPanel(p,sim){
  if(f.retaliationDay)uiNote(p,'外部からの圧力が高まっています。',true);
  if(f.share)uiRow(p,'契約収益分配','入園収入の25%');
  if(['declined','settled','deal'].includes(f.status))uiNote(p,'援助の再受領はできません。');
+}
+function renderAutoSupply(p,sim){
+ const config=sim.operations.autoSupply;
+ uiNote(p,'日次決算・消費後に在庫が設定値を下回ると通常の1便を発注。2日後到着。同じ物資が輸送中なら追加しません。優先順：飼料→燃料→部品→資材。');
+ const controls=[];
+ for(const id of ['food','fuel','parts','materials']){
+  const rule=config.rules[id],line=uiE('div','console-row');
+  const label=uiE('label'),toggle=document.createElement('input');toggle.type='checkbox';toggle.checked=rule.enabled;label.append(toggle,document.createTextNode(' '+OPS_SHIP[id].label));
+  const min=document.createElement('input');min.type='number';min.min='1';min.max='10000';min.step='1';min.value=String(rule.min);min.setAttribute('aria-label',OPS_SHIP[id].label+' 発注基準');min.style.width='85px';
+  const right=uiE('div');right.append(document.createTextNode('基準 '),min);
+  line.append(label,right);p.append(line);controls.push({id,toggle,min});
+  uiRow(p,'現在 '+sim.operations.stock[id]+' / 1便 '+OPS_SHIP[id].count,autoSupplyStatus(sim,id));
+ }
+ const reserve=document.createElement('input');reserve.type='number';reserve.min='0';reserve.max='100000000';reserve.step='1';reserve.value=String(config.reserve);reserve.style.width='120px';reserve.setAttribute('aria-label','最低留保資金');
+ const line=uiE('div','console-row');line.append(uiE('span','','最低留保資金 const op=state.operations,grid=gridReport(state,sites),fin=dailyEstimate(state,sites,grid);return{op,grid,fin,staff:Object.values(op.crew).reduce((v,x)=>v+x,0),animals:opsAnimalsCount(op),complete:sites.filter(s=>state.sites[s.id].stage===2).length,building:sites.filter(s=>!!state.sites[s.id].job).length,alerts:op.incidents.filter(x=>!x.resolved).length};}
+function uiChrome(){
+ const x=uiSnapshot(),set=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
+ set('consoleDay','D '+String(state.day).padStart(3,'0'));
+ set('consoleParkText',x.alerts?'要対応':x.op.finance.status==='demand'?'契約判断待ち':shortageReport(state).offer?'資金危機':x.op.park.open?'試験営業':'開発中');
+ $('consoleParkStatus').classList.toggle('alert',x.alerts>0);
+ set('bottomFunds','資金 '+fmt(state.money));set('bottomNet','収支 '+(x.fin.net>=0?'+':'')+fmt(x.fin.net));
+ set('bottomPower','電力 '+x.grid.used+'/'+x.grid.supply+'kW');
+ set('bottomSites','完成 '+x.complete+' / '+sites.length);
+ set('bottomAnimals','飼育 '+x.animals+'頭');
+ set('bottomStatus',x.alerts?'警報 '+x.alerts+'件':x.op.finance.status==='demand'?'外部契約：判断待ち':shortageReport(state).offer?'資金危機：経営画面を確認':'状態 '+(x.op.park.open?'試験営業':'開発中'));
+ if(uiPages[tab]){set('screenTitle',uiPages[tab][0]);set('screenSubtitle',uiPages[tab][1]);}
+ else{const legacy={ledger:'施設台帳',operations:'旧・統合試遊',log:'工事記録',research:'研究',control:'電力管制',audit:'接続点検',paddockcheck:'区画照合台帳',roadnet:'道路ネットワーク'};set('screenTitle',legacy[tab]||'管理画面');set('screenSubtitle','既存の詳細点検・互換機能');}
+}
+function uiScreen(host,page){
+ const root=uiE('div','console-sheet');host.append(root);
+ const {op,grid,fin,staff,animals,complete,building,alerts}=uiSnapshot();
+ const row=(p,n,v)=>uiRow(p,n,v),money=fmt;
+ const showSite=id=>()=>uiMapTo(id);
+ switch(page){
+ case'overview':{
+  let p=uiPanel(root,'パーク統合ステータス',true);
+  uiMetric(p,[['DAY',state.day],['保有資金',money(state.money)],['翌日収支',(fin.net>=0?'+':'')+money(fin.net),fin.net>=0?'good':'alert'],['配電中',grid.used+'kW'],['完成施設',complete+'/'+sites.length],['飼育個体',animals+'頭'],['来園者',op.park.guests+'名'],['未解決アラート',alerts+'件',alerts?'alert':'good']]);
+  p=uiPanel(root,'インフラ状況');uiStatus(p,'ビジターセンター燃料式発電 '+(grid.fuelReady?'運転中':'停止・燃料不足'),!grid.fuelReady);uiStatus(p,'中央通信 '+(operationsComms(state,sites)?'接続':'未接続'),!operationsComms(state,sites));uiLink(p,'インフラ管制へ','infrastructure');
+  p=uiPanel(root,'経営サマリー');if(shortageReport(state).offer||op.finance.status==='demand'||op.finance.retaliationDay)uiNote(p,'資金契約に関する重要な通知があります。経営・財務画面を確認してください。',true);row(p,'開発支援金',money(fin.aid));row(p,'入園収入',money(fin.revenue));row(p,'管理費',money(fin.admin));row(p,'職員数',staff+'名');row(p,'工事中',building+'件');uiLink(p,'経営・財務へ','economy');
+  p=uiPanel(root,'試遊シナリオ（元のセーブを退避）');
+  uiNote(p,'試遊デモは未検証区画の仮飼育を含むため、現実の区画安全認証ではありません。');
+  uiAction(p,'デモ用パークを準備',()=>makePlayableDemo());
+  uiAction(p,'デモ開始前のセーブを復元',()=>restorePlayableDemo(),!!localStorage.getItem(DEMO_BACKUP_KEY));
+  p=uiPanel(root,'最新の運営記録',true);for(const s of state.log.slice(0,5))row(p,s,'');break;
+ }
+ case'build':{
+ let p=uiPanel(root,'建設・施設管理',true);
+ uiNote(p,'東ドック→管理道路→ビジターセンター→青フェンス→飼育区画の順に開発。道路・フェンスは完成時に自動で供用開始。発電所・研究所など建物の運転は個別に管理します。');
+ const permitted=sites.filter(s=>{
+  const st=state.sites[s.id];
+  if(st.stage>0||st.job)return true;
+  if(s.kind==='飼育区画'||s.id==='fence_blue')return op.research.unlocks.includes('containment');
+  return INITIAL_BUILDABLE.has(s.id)||op.research.unlocks.includes('facility:'+s.id);
+ });
+ uiMetric(p,[['管理対象',permitted.length+'件'],['完成済み',complete+'件'],['建設中',building+'件'],['建設資材',op.stock.materials+'単位']]);
+ p=uiPanel(root,'建設・運用一覧',true);
+ for(const s of permitted){
+  const st=state.sites[s.id],a=eligibility(state,s);
+  const status=st.job?'建設中・残'+st.job.remaining+'日':st.stage===2?(isAutoInfrastructure(s)?'完成・供用中':st.operational?'稼働中':'完成・停止中'):st.stage===1?'旧整地済み・引継ぎ':'未建設';
+  const e=uiItem(p,s.name,status+' / '+money(s.cost),showSite(s.id));
+  if(a.ok)uiAction(e,'建設 '+money(a.cost)+' / '+a.days+'日',()=>start(state,s));
+  else if(st.stage<2&&!st.job)uiNote(e,a.reason);
+  if(st.stage===2&&landscapeFacilities.has(s.id)){
+   uiAction(e,st.operational?'運用停止':'運用開始',()=>{st.operational=!st.operational;return true;});
+   if(st.condition<100)uiAction(e,'修理（交換部品1）',()=>opsRepair(state,s.id),op.crew.engineer>0&&op.stock.parts>0&&state.sites.maintenance.stage===2&&state.sites.maintenance.operational);
+  }
+ }
+ p=uiPanel(root,'完成施設・保守');
+ const finished=sites.filter(s=>landscapeFacilities.has(s.id)&&state.sites[s.id].stage===2);
+ for(const s of finished){
+  const st=state.sites[s.id];
+  row(p,s.name,(st.operational?'稼働':'停止')+' / 耐久'+st.condition+'% / '+sitePowerStatus(state,s,grid));
+ }
+ if(!finished.length)uiNote(p,'完成施設はまだありません。');
+ p=uiPanel(root,'工事進捗');
+ for(const s of sites.filter(s=>state.sites[s.id].job))row(p,s.name,'完成まで残'+state.sites[s.id].job.remaining+'日');
+ if(!building)uiNote(p,'進行中の工事はありません。');
+ break;
+}
+ case'dinosaurs':{
+  let p=uiPanel(root,'恐竜・飼育区画');
+  uiMetric(p,[['飼育個体',animals+'頭'],['管理区画',paddocks.length],['稼働区画',paddocks.filter(a=>state.sites[a.id]?.operational).length+'区画'],['飼料',op.stock.food]]);
+  for(const area of paddocks){
+   const occupied=op.animals[area.id],display=occupied?(jpSpeciesNames[occupied.species]||occupied.species)+' '+occupied.count+'頭・健康'+occupied.health+'%':'未搬入';
+   const item=uiItem(p,area.name,display,()=>{selected=area.id;render();});
+   if(selected===area.id)item.style.borderColor='#7cceef';
+  }
+  p=uiPanel(root,'区画情報');
+  const a=paddocks.find(x=>x.id===selected)||paddocks[0],d=op.animals[a.id];
+  row(p,'選択区画',a.name);row(p,'収容候補',a.species.map(x=>jpSpeciesNames[x]||x).join('・')||'未確定');
+  row(p,'飼育頭数',d?d.count+'頭':'なし');row(p,'健康',d?d.health+'%':'—');
+  uiNote(p,'青フェンス・飼育区画の完成、ビジターセンター電源、DNA研究、飼育員と飼料が必要。整備シェッドは故障後の修理に使用します。');
+  if(!d && a.species?.length){
+   for(const key of a.species.slice(0,2)){
+     const checks=dinosaurIntroductionChecks(state,a.id,key),pending=checks.filter(([,ok])=>!ok);
+     const ready=!pending.length;
+     uiAction(p,(jpSpeciesNames[key]||key)+'を導入',()=>opsIntroduce(state,a.id,key),ready);
+     if(!ready){
+       uiNote(p,(jpSpeciesNames[key]||key)+' 搬入待機：'+pending.map(([name,ok,action])=>name+'（'+action+'）').join('／'));
+     }else uiStatus(p,(jpSpeciesNames[key]||key)+'：搬入許可');
+   }
+  }
+  p=uiPanel(root,'飼育設備・搬入準備');
+  const key=a.species[0];
+  if(key){
+   for(const [name,ok,hint] of dinosaurIntroductionChecks(state,a.id,key)){
+    uiStatus(p,name+'：'+(ok?'適合':'未達'+(hint?' — '+hint:'')),!ok);
+   }
+  }
+  uiLink(p,'区画を島で確認','map');uiLink(p,'安全管理','safety');break;
+ }
+ case'genetics':{
+  const allResearch=Object.entries(OPS_TECH).filter(([key])=>key!=='facility:fence_blue');
+  const completed=allResearch.filter(([key])=>op.research.unlocks.includes(key));
+  const pending=allResearch.filter(([key])=>!op.research.unlocks.includes(key));
+  const researchPowered=grid.powered.includes('visitor_center');
+  const dailyGain=researchPowered?op.crew.scientist*(grid.powered.includes('field_lab')?5:2):0;
+  let p=uiPanel(root,'InGen 研究開発本部',true);
+  p.parentElement.classList.add('research-summary');
+  uiMetric(p,[['研究ポイント',op.research.points+'pt'],['研究取得 / 日','+'+dailyGain+'pt'],['研究員',op.crew.scientist+'名'],['承認済み',completed.length+'/'+allResearch.length]]);
+  uiNote(p,'研究拠点：'+(researchPowered?'稼働中':'停止中')+' ／ ビジターセンターの研究室で基礎研究を実施。');
+  p=uiPanel(root,'研究開発計画 — 未承認 '+pending.length+'件',true);
+  const selector=uiE('select');selector.setAttribute('aria-label','研究一覧の表示分類');
+  for(const [value,label] of [['ready','研究可能'],['all','未承認の全件'],['species','恐竜DNA'],['facility','施設設計'],['technology','技術研究']]){
+   const opt=uiE('option','',label);opt.value=value;selector.append(opt);
+  }
+  selector.value=researchFilter;
+  selector.onchange=()=>{researchFilter=selector.value;render();};
+  p.append(selector);
+  const visible=pending.filter(([key])=>researchFilter==='all'||researchFilter==='ready'&&researchReady(state,key)||researchFilter==='species'&&key.startsWith('species:')||researchFilter==='facility'&&key.startsWith('facility:')||researchFilter==='technology'&&!key.includes(':'));
+  const gridList=uiE('div','research-grid');p.append(gridList);
+  for(const [key,project] of visible){
+   const can=researchReady(state,key),item=uiE('div','research-entry'+(can?'':' unavailable'));
+   const detail=uiE('div','research-entry-label'),title=uiE('strong','',project.label);
+   const deps=(project.requires||[]).filter(dep=>!op.research.unlocks.includes(dep));
+   const depNames=deps.map(dep=>OPS_TECH[dep]?.label||dep);
+   let condition=depNames.length?'前提：'+depNames.join('・'):!researchPowered?'研究拠点の給電待ち':op.crew.scientist<1?'研究員の配属待ち':op.research.points<project.points?'研究ポイント不足':state.money<project.cost?'研究予算不足':'研究可能';
+   detail.append(title,uiE('small','',project.points+'pt ／ '+money(project.cost)+'　｜　'+condition));
+   item.append(detail);
+   uiAction(item,'研究を実行',()=>opsResearch(state,key),can);
+   gridList.append(item);
+  }
+  if(!pending.length)uiStatus(p,'すべての研究計画が承認されています。');
+  else if(!visible.length)uiNote(p,'この分類に表示できる研究はありません。表示分類を変更すると、ほかの未承認研究を確認できます。');
+  p=uiPanel(root,'承認済み研究 — '+completed.length+'件',true);
+  const archive=uiE('details','research-registry');
+  archive.append(uiE('summary','','研究記録を表示（'+completed.length+'件）'));
+  const recordList=uiE('div','research-archived-grid');
+  for(const [key,project] of completed)recordList.append(uiE('span','',project.label+' ✓'));
+  if(!completed.length)recordList.append(uiE('span','','承認済みの研究はまだありません。'));
+  archive.append(recordList);p.append(archive);
+  break;
+ }
+ case'staff':{
+  let p=uiPanel(root,'職員採用・人員情報');
+  uiMetric(p,[['合計職員',staff+'名'],['日次人件費',money(fin.wages)]]);
+  for(const [key,t]of Object.entries(OPS_ROLE)){const e=uiItem(p,t.label,op.crew[key]+'名 / '+money(t.wage)+'/日');uiAction(e,'1名採用',()=>opsHire(state,key),state.money>=400&&op.crew[key]<30);}
+  p=uiPanel(root,'車両と作業指示');row(p,'修理対応が必要な設備',sites.filter(s=>state.sites[s.id].stage===2&&state.sites[s.id].condition<100).length+'件');row(p,'交換部品',op.stock.parts+'単位');
+  uiNote(p,'施設修理には整備シェッドの完成・運用、整備技師と交換部品が必要です。車両移動・担当区域の詳細設定は今後の拡張です。');uiLink(p,'施設管理','facilities');break;
+ }
+ case'logistics':{
+  let p=uiPanel(root,'物資在庫・輸送状況');
+  for(const [id,item]of Object.entries(OPS_SHIP))row(p,item.label,op.stock[id]+'単位');
+  row(p,'輸送待ち',op.shipments.length+'便');
+  const shortages=shortageReport(state);if(shortages.foodLow)uiNote(p,'飼料不足警戒',true);if(shortages.fuelLow)uiNote(p,'燃料不足警戒',true);if(shortages.partsLow)uiNote(p,'部品不足：事故復旧制限',true);if(shortages.materialsLow)uiNote(p,'資材不足：建設制限',true);if(state.money<4200)uiNote(p,'資金不足：発注制限',true);
+  p=uiPanel(root,'発注・補給');
+  const dock=['east_dock','north_dock','airstrip'].some(id=>state.sites[id].stage===2);
+  uiNote(p,'完成したドックから燃料・飼料・建設資材を発注できます。物資は2日後に到着します。燃料がなくなるとビジターセンター発電機は停止します。');
+  for(const [id,item]of Object.entries(OPS_SHIP)){row(p,item.label,item.count+'単位 / '+money(item.cost));uiAction(p,item.label+'を発注',()=>opsShip(state,id),dock&&state.money>=item.cost);}
+  p=uiPanel(root,'自動発注設定',true);renderAutoSupply(p,state);
+  p=uiPanel(root,'到着予定',true);for(const x of op.shipments)row(p,OPS_SHIP[x.item].label+' '+x.count+'単位','DAY '+x.arrival);if(!op.shipments.length)uiNote(p,'輸送中の荷物はありません。');break;
+ }
+ case'tourism':{
+  const admission=parkAdmissionChecks(state),missing=admission.filter(([,ok])=>!ok),projection=parkTourismStats(state),operating=parkOperatingPlan(state);
+  let p=uiPanel(root,'InGen パーク営業管制',true);
+  p.parentElement.classList.add('tourism-summary');
+  uiMetric(p,[['営業状態',operating.label],['直近の来園者',op.park.guests+'名'],['満足度',op.park.rating+'%'],['直近決算の入園収入',money(state.economy.last?.revenue??0)],['展示恐竜',projection.varieties+'種類 / '+projection.heads+'頭'],['見学受入容量',projection.guideCapacity+'名']]);
+  uiAction(p,op.park.open?'休園する':'パークを開園',()=>opsTogglePark(state),op.park.open||!missing.length);
+  if(op.park.open&&operating.risky)renderParkPolicy(p,state);
+  else if(op.park.open&&missing.length)uiNote(p,'営業不可：'+missing.map(([name,ok,hint])=>name+'（'+hint+'）').join(' ／ '));
+  else if(op.park.open)uiNote(p,'来園者の入園と売上は「翌日へ」で更新されます。想定入園料 '+money(projection.admissionPrice)+'／人。');
+  else if(!missing.length)uiStatus(p,'開園準備完了 — ゲート開放を承認できます。');
+  else uiNote(p,'開園準備中：'+missing.map(([name,ok,hint])=>name+'（'+hint+'）').join(' ／ '));
+  p=uiPanel(root,'営業開始前点検',true);
+  const admissionGrid=uiE('div','tourism-check-grid');p.append(admissionGrid);
+  for(const [name,ok,hint] of admission){
+   const item=uiE('div','tourism-check'+(ok?'':' missing'));
+   item.append(uiE('strong','',ok?'✓ '+name:'○ '+name),uiE('small','',ok?'準備完了':hint));
+   admissionGrid.append(item);
+  }
+  p=uiPanel(root,'集客・売上見込み',true);
+  uiMetric(p,[['展示種数',projection.varieties+'種類'],['観光設備',projection.attractionBuildings+'施設'],['見込来園者',projection.guests+'名 / 日'],['見込入園収入',money(projection.revenue)+' / 日']]);
+  uiNote(p,'来園者数は恐竜の種類・頭数、稼働中の観光施設、満足度、ガイド人数によって決まります。事故時は営業方針に応じて入園数・収益・満足度が変化します。');
+  p=uiPanel(root,'見学設備台帳',true);
+  const details=uiE('details','research-registry');details.append(uiE('summary','','施設一覧を表示（7施設）'));
+  for(const id of ['visitor_center','main_gate','tour_route','pteratops_lodge','safari_lodge','river_cruise','bone_shaker']){
+   const site=sites.find(s=>s.id===id);uiItem(details,site.name,state.sites[id].stage===2?'完成':'未完成',showSite(id));
+  }
+  p.append(details);break;
+ }
+ case'economy':{
+  let p=uiPanel(root,'経営・日次収支',true);
+  uiMetric(p,[['保有資金',money(state.money)],['入園収入',money(fin.revenue)],['InGen開発支援',money(fin.aid)],['維持費',money(fin.upkeep)],['運用費',money(fin.operation)],['人件費',money(fin.wages)],['管理費',money(fin.admin)],['翌日の見込み',(fin.net>=0?'+':'')+money(fin.net),fin.net>=0?'good':'alert']]);
+  p=uiPanel(root,'資金危機・外部支援',true);renderCrisisPanel(p,state);
+  if(fin.contractFee)row(p,'見込契約収益分配',money(fin.contractFee));
+  p=uiPanel(root,'収支推移（過去14決算）');
+  const hist=(state.economy?.entries||[]).slice(0,14).reverse();
+  if(hist.length){const graph=uiE('div','console-chart');p.append(graph);const max=Math.max(1,...hist.map(x=>Math.abs(x.net)));for(const x of hist){const bar=uiE('div');bar.style.height=(8+100*Math.abs(x.net)/max)+'px';bar.title='DAY '+x.day+' '+money(x.net);if(x.net<0)bar.style.background='#f0767d';graph.append(bar);}}
+  else uiNote(p,'「翌日へ」で日次決算を蓄積します。');
+  p=uiPanel(root,'日次決算履歴');for(const x of (state.economy?.entries||[]).slice(0,14))row(p,'DAY '+x.day,(x.net>=0?'+':'')+money(x.net));break;
+ }
+ case'infrastructure':{
+  let p=uiPanel(root,'電力の供給能力');
+  uiMetric(p,[['発電能力',grid.supply+'kW'],['要求負荷',grid.needed+'kW'],['割当中',grid.used+'kW'],['供給余力',grid.available+'kW']]);
+  uiBar(p,grid.supply?grid.used/grid.supply*100:0);
+  uiStatus(p,'ビジターセンター非常用発電 '+(grid.fuelReady?'運転中':'停止・燃料不足'),!grid.fuelReady);uiStatus(p,'地熱発電所（拡張） '+(grid.geothermalReady?'運転中':'未設置・停止'),!grid.geothermalReady);row(p,'発電燃料',op.stock.fuel+'単位 / 発電時に毎日1単位');
+  for(const id of grid.waiting)uiItem(p,sites.find(s=>s.id===id)?.name||id,'給電待機',showSite(id));
+  p=uiPanel(root,'通信・給水・施設接続');
+  uiStatus(p,'ビジターセンター通信：'+(operationsComms(state,sites)?'稼働':'停止'),!operationsComms(state,sites));
+  uiStatus(p,'給水：未実装',true);uiStatus(p,'物理送電・フェンス通電：未検証',true);
+  uiNote(p,'MW・給水量・回線品質など、添付画像にだけ記載された数値はゲーム内データにはしていません。',true);
+  uiNote(p,'地図制作時の接続点検データは開発資料として保持しています。');break;
+ }
+ case'safety':{
+  let p=uiPanel(root,'緊急アラート概要',true);
+  uiMetric(p,[['未解決事故',alerts+'件',alerts?'alert':'good'],['稼働区画',paddocks.filter(a=>state.sites[a.id]?.operational).length+'/'+paddocks.length],['設備要修理',paddocks.filter(a=>state.sites[a.id]?.stage===2&&state.sites[a.id]?.condition<30).length+'区画'],['交換部品',op.stock.parts+'単位'],['整備技師',op.crew.engineer+'名']]);
+  uiNote(p,'初期飼育はビジターセンターの電源と青フェンスで管理します。設備故障の復旧には整備シェッドの稼働が必要です。');
+  if(op.park.open&&parkOperatingPlan(state).risky)renderParkPolicy(p,state);
+  p=uiPanel(root,'事故・応急対応');
+  for(const x of op.incidents){const label={storm:'嵐',sabotage:'内部妨害',hungry:'飼料不足',pressure:'外部妨害'}[x.type]||x.type;const e=uiItem(p,'DAY '+x.day+' '+label,x.resolved?'対応済み':'未対応');if(!x.resolved)uiAction(e,'応急対応',()=>opsResolveIncident(state,x.type),x.type==='hungry'?(op.crew.ranger>0&&op.stock.food>=3):(op.crew.engineer>0&&op.stock.parts>=2&&state.sites.maintenance.stage===2&&state.sites.maintenance.operational));}
+  if(!op.incidents.length)uiNote(p,'発生済みの事故はありません。');
+  p=uiPanel(root,'安全チェック・確認ツール');
+  row(p,'仮飼育モード',op.previewEnclosures?'有効（デモ専用）':'無効');
+  uiAction(p,'デモ表示フラグON（飼育判定には影響しません）',()=>{op.previewEnclosures=true;},!op.previewEnclosures);
+  uiAction(p,'仮飼育データを撤去して解除',()=>{if(!confirm('仮飼育中の個体を削除し、試験営業を終了します。続けますか？'))return false;op.animals={};op.previewEnclosures=false;op.park.open=false;op.park.guests=0;},op.previewEnclosures);
+  uiNote(p,'マップ用フェンスと区画の幾何学的な接続確認はゲーム内の安全判定に使用しません。');break;
+ }
+ case'campaign':{
+  const goals=[['東ドックを建設',state.sites.east_dock.stage===2],['中央管理道路を完成',state.sites.road_central.stage===2],['ビジターセンターを完成',state.sites.visitor_center.stage===2],['ビジターセンターの燃料発電を稼働',grid.fuelReady],['飼育フェンスを開発・建設',op.research.unlocks.includes('containment')&&state.sites.fence_blue.stage===2],['試遊用恐竜を導入',animals>0],['試験開園する',op.park.open]];
+  let p=uiPanel(root,'初代パーク編・暫定達成目標',true);const count=goals.filter(x=>x[1]).length;
+  uiMetric(p,[['到達した目標',count+' / '+goals.length],['現在DAY',state.day],['記録された映画イベント',op.seen.length+'件']]);uiBar(p,count/goals.length*100);
+  for(const [name,done]of goals)uiStatus(p,name,!done);
+  uiNote(p,'これは既存の試遊状態から判定した暫定目標で、映画の全イベント・分岐・最終クリア条件ではありません。');
+  p=uiPanel(root,'映画イベント履歴');for(const x of op.incidents)row(p,'DAY '+x.day+' / '+x.type,x.resolved?'対応済み':'未対応');
+  p=uiPanel(root,'今後のチャプター');for(const n of ['Chapter 1 / 初代ジュラシック・パーク：試作中','Chapter 2 / Site B：専用マップ未実装','Chapter 3 / Jurassic World：専用マップ未実装','Chapter 4 / Reconstruction：専用マップ未実装'])uiStatus(p,n,true);
+  break;
+ }
+ }
+}
+
+function render(){const s=sites.find(z=>z.id===selected),p=state.sites[s.id],a=eligibility(state,s);$('cash').textContent='資金 '+fmt(state.money);const grid=gridReport(state,sites),plan=dailyEstimate(state,sites,grid);$('dailyNet').textContent='翌日 '+(plan.net>=0?'+':'')+fmt(plan.net);$('powerInfo').textContent='電力 '+grid.used+'/'+grid.supply+'kW';$('day').textContent='DAY '+state.day;$('progress').textContent='完成 '+Object.values(state.sites).filter(p=>p.stage===2).length+' / '+sites.length;
+const missing=(a.missing||[]).map(id=>sites.find(z=>z.id===id).name).join('、');
+const artName=jpSelectionMediaNames(s);
+const species=paddocks.find(x=>x.id===s.id);
+const visualNote=s.kind==='飼育区画'?(dinosaurMapVisible(state,s.id)?'飼育中の恐竜':'恐竜は未導入のため画像は表示しません'):'ユーザー提供アイコン＋ゲーム用の建物完成イメージ';
+const missingArt=s.kind==='飼育区画'&&species&&species.species.some(x=>!Object.prototype.hasOwnProperty.call(jpUploadedSpriteIndex,x))?'一部の種類は画像未登録です。':'';
+const position=iconPosition(s);
+const iconEditorHtml='';
+const detailClass=species?(species.risk==='carnivore'?'肉食恐竜':species.risk==='herbivore'?'草食恐竜':'分類未確定'):s.kind;
+const detailState=species?'飼育予定（未搬入）':(p.stage===2&&isAutoInfrastructure(s)?'完成・供用中':p.stage===1?'建設準備済み':names[p.stage]);
+const detailDanger=species&&species.risk==='carnivore'?' danger':'';
+$('detail').innerHTML='<div class="detail-masthead"><small>'+s.kind+' / '+s.id.toUpperCase()+'</small><h2>'+s.name+'</h2></div>'+
+'<div class="detail-classification'+detailDanger+'"><span class="class-key">分類</span><strong>'+detailClass+'</strong><span class="status-chip">'+detailState+'</span></div>'+
+'<div class="detail-image-frame"><canvas id="detailArtworkCanvas" width="256" height="140" aria-label="選択対象のアイコンと施設イメージ"></canvas></div>'+
+'<p class="detail-caption">'+visualNote+'</p><p class="detail-description">'+jpSelectionDescription(s)+'</p>'+iconEditorHtml+
+(missingArt?'<p class="detail-caption">'+missingArt+'</p>':'')+
+'<p>'+names[p.stage]+(p.job?'・工事中（残り '+p.job.remaining+' 日）':'')+'</p>'+ (landscapeFacilities.has(s.id)?'<p class="detail-caption">周辺の景観：'+({untouched:'未開拓の森林',clearing:'伐採・整地作業中',prepared:'整地完了・基礎工事待ち',construction:'建設工事中',finished:'完成後の整備された敷地'})[facilityLandscapePhase(p)]+'（表示は固定施設予定地を基準）</p>':'')+'<p class="muted">'+s.source+'</p><div class="row"><span>開発総額</span><b>'+fmt(s.cost)+'</b></div><div class="row"><span>計画消費電力</span><b>'+(powerProfiles[s.id]?.[0]??'対象外')+' kW</b></div>'+(powerProfiles[s.id]?'<p class="detail-caption">容量上の給電状態：'+sitePowerStatus(state,s,grid)+'</p>':'')+'<div class="row"><span>耐久性（予定値）</span><b>'+ (p.stage===2?p.condition+'%':'未設置')+'</b></div><p>前提施設：'+(s.requires.map(id=>sites.find(z=>z.id===id).name).join('、')||'なし')+'</p><button id="action" class="wide" '+(a.ok?'':'disabled')+'>'+(a.ok?'建設 '+fmt(a.cost)+' / '+a.days+'日':a.reason)+'</button><p class="muted">'+missing+'</p>';
+jpDrawSelectionArt();
+if(tab==='map'){
+ const op=state.operations;
+ const fCount=sites.filter(x=>landscapeFacilities.has(x.id)&&state.sites[x.id].stage===2).length;
+ const workers=Object.values(op.crew).reduce((total,v)=>total+v,0);
+ const facts=[['総区画数',paddocks.length],['飼育中の恐竜',opsAnimalsCount(op)+'頭'],['完成施設',fCount+' / '+landscapeFacilities.size],['職員数',workers+'名'],['来園者（本日）',op.park.guests+'名']];
+ const wrap=document.createElement('div');wrap.className='jp-overview-content';
+ const numbers=document.createElement('div');numbers.className='jp-overview-numbers';
+ for(const [name,value] of facts){const r=document.createElement('div');r.className='row';const key=document.createElement('span'),val=document.createElement('b');key.textContent=name;val.textContent=String(value);r.append(key,val);numbers.append(r);}
+ const scene=document.createElement('div');scene.className='jp-overview-scenery';scene.setAttribute('role','img');scene.setAttribute('aria-label','海と緑の山、ビジターセンターを表す装飾背景');
+ wrap.append(numbers,scene);
+ const title=document.createElement('h3');title.className='jp-overview-title';title.textContent='島の運営概要';
+ const desc=$('detail').querySelector('.detail-description');if(desc){desc.before(title,wrap);}
+}
+
+
+$('action').onclick=()=>{if(start(state,s))persist();render()};if(p.stage===2&&!isAutoInfrastructure(s)){const safe=s.kind!=='隔離檻'&&(s.kind!=='飼育区画'||p.condition>=30);const b=document.createElement('button');b.className='wide';b.disabled=!safe;b.textContent=!safe?'設備整備・区画設定が必要':p.operational?'試験運用を停止':'試験運用を開始';const note=document.createElement('p');note.className='muted';note.textContent=safe?(powerProfiles[s.id]?'電力：'+sitePowerStatus(state,s,grid)+'。送電配線・実ゲート機構は未検証。':'管理用試験フラグ：'+(p.operational?'ON':'OFF')+'。安全設備の実動作判定は未実装。'):'ゲーム用設備の状態を確認してください。マップのフェンスは判定に使用しません。';$('detail').append(note,b);b.onclick=()=>{if(!safe)return;p.operational=!p.operational;state.log.unshift('Day '+state.day+' '+s.name+'：'+(p.operational?'試験運用開始':'運用停止'));persist();render()};}uiChrome();const other=$('other');other.replaceChildren();if(uiPages[tab]&&tab!=='map'){uiScreen(other,tab);}else if(tab==='operations'){renderOps(other);}else if(tab==='economy'){renderFinancePanel(other);}else if(tab==='ledger'){const g=document.createElement('div');g.className='grid';for(const x of sites){const b=document.createElement('button');b.className='item';b.textContent=x.name+' ｜ '+names[state.sites[x.id].stage];b.onclick=()=>{selected=x.id;layer='all';document.querySelectorAll('[data-layer]').forEach(b=>b.classList.toggle('active',b.dataset.layer==='all'));show('map')};g.append(b);}other.append(g);}else if(tab==='log'){for(const line of state.log){const p=document.createElement('p');p.textContent=line;other.append(p);}}else if(tab==='audit'){
+const h=document.createElement('h2');h.textContent='接続点検 — v0.4.3道路の残る確認箇所（物理判定未実装）';other.append(h);
+const intro=document.createElement('p');intro.textContent='既存21ゲートは位置確認のみで開閉・通行権限は未確認。最寄りゲートから4px超の道路フェンス交差候補 '+mapAudit.stats.unmarkedCrossings+' 件。黄色の番号は要確認地点で、事故や故障を意味しません。補正道路をOFFにすると元の交差候補も表示されます。';other.append(intro);
+const togg=document.createElement('button');togg.textContent='地図に交差候補を表示';togg.onclick=()=>{visibleLayers.issues=true;document.querySelector('[data-show=issues]').checked=true;show('map')};other.append(togg);
+for(let i=0;i<mapAudit.crossings.length;i++){const c=mapAudit.crossings[i],b=document.createElement('button');b.className='item';b.style.margin='4px';b.textContent=(i+1)+' · ('+c.x+', '+c.y+') · '+c.fencePathId+' × '+c.transportPathId;b.onclick=()=>{
+visibleLayers.issues=true;document.querySelector('[data-show=issues]').checked=true;
+show('map');zoom=2.5;const w=canvas.clientWidth,h=canvas.clientHeight,scale=Math.min(w/960,h/975)*zoom;panX=w/2-(w-938*scale)/2-c.x*scale;panY=h/2-(h-952*scale)/2-c.y*scale;draw()};other.append(b);}
+const note=document.createElement('p');note.className='muted';note.textContent='フェンスの区画閉鎖・通行可能判定は未実装。新規ゲート候補3件は未承認。特にC45/C46はフェンスを横断するため保留。';other.append(note);
+}else if(tab==='roadnet'){
+  const h=document.createElement('h2');h.textContent='道路ネットワーク・接続点検';other.append(h);
+  const p=document.createElement('p');p.textContent='v0.4.3修正道路と、旧44件＋フェンス横断なし7件＝51件の暫定接続を表示。残り3件は保留。実際の車両通行や安全は保証しません。';other.append(p);
+  const status=document.createElement('p');status.className='muted';status.textContent='注意：道路IDの接続プレビューです。見学客の通行権限は別判定とし、車両移動・ゲート開閉は未検証です。';other.append(status);
+  const button=document.createElement('button');button.textContent='保留した道路接続を地図に表示';button.onclick=()=>{visibleLayers.roadreview=true;document.querySelector('[data-show=roadreview]').checked=true;show('map')};other.append(button);
+  const picker=document.createElement('div');picker.className='row';const from=document.createElement('select'),to=document.createElement('select');from.id='roadFrom';to.id='roadTo';
+  const ids=Object.keys(roadAdjacency).sort();for(const id of ids){const a=document.createElement('option');a.value=id;a.textContent=id;from.append(a);to.append(a.cloneNode(true));}from.value='tr-0001';to.value='tr-0065';picker.append(from,to);other.append(picker);
+  const mode=document.createElement('select');for(const [id,label] of [['staff','職員用（幾何接続）'],['tour','ゲスト用（ツアー限定）']]){const opt=document.createElement('option');opt.value=id;opt.textContent=label;mode.append(opt);}mode.value='staff';other.append(mode);const check=document.createElement('button');check.textContent='道路間の接続を調べる';const result=document.createElement('p');check.onclick=()=>{const path=findRoadRoute(from.value,to.value,mode.value);result.textContent=path?'接続候補あり（'+mode.value+'）：'+path.join(' → '):'未接続または立入不可：選択した用途で経路は確認できません。';};other.append(check,result);
+  for(const part of routeComponents){const row=document.createElement('p');row.textContent=part.length+'路線：'+part.join(' / ');other.append(row);}
+  const title=document.createElement('h3');title.textContent='保留した道路接続3件（C45・C46・C47）';other.append(title);
+  for(const gap of roadGapReviews){const b=document.createElement('button');b.className='item';b.style.margin='3px';b.textContent=gap.from+' '+gap.fromEnd+' → '+gap.to+'（'+gap.lengthPx+'px・'+gap.reason+'）';b.onclick=()=>{visibleLayers.roadreview=true;document.querySelector('[data-show=roadreview]').checked=true;show('map');zoom=2.3;const x=gap.points[0][0],y=gap.points[0][1],w=canvas.clientWidth,v=canvas.clientHeight,k=Math.min(w/960,v/975)*zoom;panX=w/2-(w-938*k)/2-x*k;panY=v/2-(v-952*k)/2-y*k;draw()};other.append(b);}
+}else if(tab==='paddockcheck'){const h=document.createElement('h2');h.textContent='13飼育区画の照合台帳';other.append(h);const note=document.createElement('p');note.textContent='ゲーム内の13飼育区画を表示。種未割当の3図形は元の地図資料にのみ保持。境界線は描画用であり飼育可否の条件ではありません。';other.append(note);for(const a of paddocks){const b=document.createElement('button');b.className='item';b.style.display='block';b.style.width='100%';b.style.margin='5px 0';b.textContent=a.id.replace('fence-both-','区画 ')+' | '+a.name+' | '+(a.confirmed?'閉鎖確認済':'境界未確認');b.onclick=()=>{selected=a.id;layer='all';document.querySelectorAll('[data-layer]').forEach(x=>x.classList.toggle('active',x.dataset.layer==='all'));show('map')};other.append(b);}const p=document.createElement('p');p.className='muted';p.textContent='隔離檻は今回の修正では配置せず、後続の施設制作工程で新規設計します。';other.append(p);
+}else if(tab==='control'){renderPowerPanel(other);}else if(tab==='research'){other.textContent='研究機能は次の開発段階で実装。フィールド研究所は島タブから建設可能。';}draw();}
+function show(t){if(t==='facilities')t='build';tab=t;const mapVisible=t==='map';document.body.classList.toggle('map-screen',mapVisible);$('map').hidden=!mapVisible;$('other').hidden=mapVisible;$('maptools').hidden=!mapVisible;$('mapControlDrawer').hidden=!mapVisible;$('mapDisplayNote').hidden=!mapVisible;document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===t;b.classList.toggle('active',active);if(typeof b.setAttribute==='function'&&typeof b.removeAttribute==='function'){if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}});render();}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));$('next').onclick=()=>{advance(state,sites);persist();render()};$('saveLocal').onclick=()=>persist();$('resetLocal').onclick=()=>{if(!confirm('この試作の独立セーブをリセットします。mainのクラウドデータには影響しません。よろしいですか？'))return;Object.assign(state,initial(sites));persist();render()};$('fit').onclick=()=>{zoom=1;panX=panY=0;clearInfrastructureArtCache();show('map')};
+canvas.addEventListener('click',e=>{
+ if(e.button!==0)return;
+ if(ignoreNextMapClick){ignoreNextMapClick=false;return;}
+ const {x,y}=iconWorldPoint(e),hit=iconHitTest(x,y);
+ if(hit)select(hit.id);
+ else if(visibleLayers.paddocks){const area=paddocks.filter(a=>pointInPolygon(a.points,x,y)).sort((a,b)=>a.areaPx2-b.areaPx2)[0];if(area)select(area.id);}
+});
+canvas.addEventListener('wheel',e=>{e.preventDefault();const previous=getVisualStrokeScale();zoom=Math.max(1,Math.min(10,zoom*Math.exp(-e.deltaY*.0015)));if(Math.abs(previous-getVisualStrokeScale())>.01)clearInfrastructureArtCache();draw()},{passive:false});canvas.addEventListener('contextmenu',e=>e.preventDefault());canvas.addEventListener('pointerdown',e=>{
+ if(e.button===0&&iconEditMode){
+  const world=iconWorldPoint(e),hit=iconHitTest(world.x,world.y,true);
+  if(hit){
+   const pos=iconPosition(hit);
+   iconPointerDrag={id:hit.id,dx:pos.x-world.x,dy:pos.y-world.y,pointerId:e.pointerId};
+   ignoreNextMapClick=true;selected=hit.id;canvas.setPointerCapture(e.pointerId);render();e.preventDefault();return;
+  }
+ }
+ if(e.button!==2&&e.button!==1)return;
+ drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove',e=>{
+ if(iconPointerDrag){
+  if(e.pointerId!==iconPointerDrag.pointerId)return;
+  const w=iconWorldPoint(e);
+  updateIconPosition(iconPointerDrag.id,w.x+iconPointerDrag.dx,w.y+iconPointerDrag.dy,false);
+  return;
+ }
+ if(!drag)return;
+ panX+=e.clientX-drag[0];panY+=e.clientY-drag[1];drag=[e.clientX,e.clientY];draw();
+});
+for(const evt of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(evt,e=>{
+ if(iconPointerDrag&&(e.pointerId===iconPointerDrag.pointerId||evt==='lostpointercapture')){
+  const id=iconPointerDrag.id;iconPointerDrag=null;saveIconPositions();render();
+ }
+ drag=null;
+});document.getElementById('roadOffsetToggle').onchange=e=>{useRoadOffsets=e.target.checked;mapAudit.crossings=useRoadOffsets?mapAudit.displayCrossings:mapAudit.allOriginalCrossings;mapAudit.stats.unmarkedCrossings=mapAudit.crossings.length;draw();};document.getElementById('terrainQualityToggle').onchange=e=>{useDetailedTerrain=e.target.checked;draw()};document.getElementById('infrastructureQualityToggle').onchange=e=>{useDetailedInfrastructure=e.target.checked;draw()};document.getElementById('facilityPreviewToggle').onchange=e=>{previewFacilityCompletion=e.target.checked;draw()};document.getElementById('constructionLandscapeToggle').onchange=e=>{showConstructionLandscape=e.target.checked;visibleLayers.construction=e.target.checked;draw()};
+document.querySelectorAll('[data-show]').forEach(el=>el.onchange=()=>{visibleLayers[el.dataset.show]=el.checked;draw();});document.querySelectorAll('[data-layer]').forEach(b=>b.onclick=()=>{layer=b.dataset.layer;document.querySelectorAll('[data-layer]').forEach(x=>x.classList.toggle('active',x===b));draw();});const paddockZoomSelect=$('paddockZoomSelect');for(const area of paddocks){const opt=document.createElement('option');opt.value=area.id;opt.textContent=area.name||area.id;paddockZoomSelect.append(opt);}
+paddockZoomSelect.value=paddocks[0].id;$('focusPaddock').onclick=()=>focusOnPaddock(paddockZoomSelect.value);$('focusUserEastArea').onclick=focusUserArea;
+$('visualWidthSlider').oninput=e=>{visualWidthScale=Number(e.target.value)/100;$('visualWidthValue').textContent=e.target.value+'%';clearInfrastructureArtCache();draw();};
+new ResizeObserver(draw).observe(canvas);render();
+if(typeof Image==='function'){
+ jpUploadedSpriteImage=new Image();
+ jpUploadedSpriteImage.onload=()=>{jpUploadedSpriteLoaded=true;draw();jpDrawSelectionArt();};
+ jpUploadedSpriteImage.onerror=()=>{jpUploadedSpriteLoaded=false;jpDrawSelectionArt();};
+ jpUploadedSpriteImage.src=jpUploadedSpriteDataUri;
+}
+</script></body></html>),reserve);p.append(line);
+ uiAction(p,'自動発注設定を保存',()=>{
+  if(!reserve.checkValidity()||reserve.value===''||controls.some(x=>!x.min.checkValidity()||x.min.value==='')){alert('基準と留保資金を範囲内の整数で入力してください。');return false;}
+  sim.operations.autoSupply=safeAutoSupply({reserve:Number(reserve.value),rules:Object.fromEntries(controls.map(x=>[x.id,{enabled:x.toggle.checked,min:Number(x.min.value)}]))});return true;
+ });
+ uiNote(p,'設定保存後、次の日次処理から有効。手動発注には留保額を適用しません。');
 }
 function uiSnapshot(){const op=state.operations,grid=gridReport(state,sites),fin=dailyEstimate(state,sites,grid);return{op,grid,fin,staff:Object.values(op.crew).reduce((v,x)=>v+x,0),animals:opsAnimalsCount(op),complete:sites.filter(s=>state.sites[s.id].stage===2).length,building:sites.filter(s=>!!state.sites[s.id].job).length,alerts:op.incidents.filter(x=>!x.resolved).length};}
 function uiChrome(){
