@@ -1,0 +1,36 @@
+name: JP browser and regression validation
+on:
+  push:
+    branches: [gh-pages]
+    paths:
+      - index.html
+      - 'tests/**'
+      - '.github/workflows/jp-browser-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Full document and function regressions
+        run: |
+          node tests/document-integrity.cjs
+          node tests/campaign-smoke.cjs
+          node tests/operating-policy.cjs
+          node tests/daily-power.cjs
+          node tests/crisis.cjs
+          node tests/auto-supply.cjs
+          node tests/long-run.cjs
+          node tests/supply-capacity.cjs
+      - name: Install Chromium test dependencies
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Browser smoke
+        run: node tests/browser-smoke.cjs
