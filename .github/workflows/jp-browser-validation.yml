@@ -26,6 +26,7 @@ jobs:
           node tests/daily-power.cjs
           node tests/crisis.cjs
           node tests/auto-supply.cjs
+          node tests/auto-supply-ui.cjs
           node tests/long-run.cjs
           node tests/supply-capacity.cjs
       - name: Install Chromium test dependencies
