@@ -1,0 +1,16 @@
+name: JP cloud integration
+on:
+  push:
+    branches: [development/cloud-v081-20261204]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cloud:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/cloud-integration.cjs
