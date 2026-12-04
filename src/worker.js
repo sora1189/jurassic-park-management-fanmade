@@ -60,6 +60,7 @@ return json({ok:true},200,{'Set-Cookie':cookie(t,age)});
 const user=await session(req,db);
 if(p.startsWith('/api/')){
 if(!user)return json({error:'ログインしてください'},401);
+if(p==='/api/me'&&method==='GET'){const r=await db.prepare('SELECT username FROM users WHERE id=?').bind(user.id).first();return r?json({id:user.id,username:r.username}):json({error:'ログインしてください'},401);}
 if(p==='/api/logout'&&method==='POST'){await db.prepare('DELETE FROM sessions WHERE token_hash=?').bind(user.hash).run();return json({ok:true},200,{'Set-Cookie':cookie('',0)});}
 if(p==='/api/fixed-save'&&method==='GET'){
  const r=await db.prepare("SELECT revision,payload,schema_version FROM saves WHERE user_id=? AND campaign='jurassic-park' AND slot=2").bind(user.id).first();
