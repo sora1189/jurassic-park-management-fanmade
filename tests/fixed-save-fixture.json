@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 2,
+  "mapVersion": "paddock-v4.1",
+  "money": 750000,
+  "day": 1,
+  "sites": {
+    "airstrip": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "field_lab": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "geothermal": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "pteratops_lodge": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "bone_shaker": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "visitor_center": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "main_gate": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "maintenance": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "north_dock": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "marine": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "safari_lodge": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "river_cruise": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "east_dock": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "helipad": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "road_south": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "road_central": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "tour_route": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "fence_blue": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "fence_gray": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "fence_gates": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "fence-both-01": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "fence-both-02": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "fence-both-03": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "fence-both-04": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "fence-both-05": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "fence-both-06": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "fence-both-08": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "fence-both-10": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "fence-both-11": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "fence-both-13": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "fence-both-14": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "fence-both-15": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    },
+    "fence-both-16-south-triceratops": {
+      "stage": 0,
+      "condition": 100,
+      "job": null,
+      "operational": false
+    }
+  },
+  "economy": {
+    "entries": [],
+    "last": null
+  },
+  "operations": {
+    "stock": {
+      "food": 12,
+      "parts": 6,
+      "materials": 20,
+      "fuel": 16
+    },
+    "shipments": [],
+    "autoSupply": {
+      "reserve": 10000,
+      "foodLots": 1,
+      "rules": {
+        "fuel": {
+          "enabled": false,
+          "min": 4
+        },
+        "food": {
+          "enabled": false,
+          "min": 5
+        },
+        "parts": {
+          "enabled": false,
+          "min": 3
+        },
+        "materials": {
+          "enabled": false,
+          "min": 4
+        }
+      }
+    },
+    "crew": {
+      "engineer": 0,
+      "ranger": 0,
+      "scientist": 0,
+      "guide": 0
+    },
+    "research": {
+      "points": 24,
+      "unlocks": []
+    },
+    "animals": {},
+    "previewEnclosures": false,
+    "park": {
+      "open": false,
+      "guests": 0,
+      "rating": 60,
+      "policy": "pending"
+    },
+    "finance": {
+      "status": "idle",
+      "due": 0,
+      "demand": "",
+      "retaliationDay": 0,
+      "share": 0
+    },
+    "incidents": [],
+    "seen": [],
+    "latest": "未運営"
+  },
+  "log": [
+    "InGen：未開拓の島。東ドックから開発を開始してください。"
+  ]
+}
