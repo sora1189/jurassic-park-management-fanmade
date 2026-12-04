@@ -12,6 +12,18 @@ async function session(req,db){const m=(req.headers.get('Cookie')||'').match(/(?
 async function body(req,max){if(!req.headers.get('Content-Type')?.startsWith('application/json'))throw new Error('format');const reader=req.body?.getReader();if(!reader)throw new Error('body');let n=0,parts=[];while(true){const {done,value}=await reader.read();if(done)break;n+=value.length;if(n>max){await reader.cancel();throw new Error('size');}parts.push(value);}const b=new Uint8Array(n);let i=0;for(const p of parts){b.set(p,i);i+=p.length;}return JSON.parse(new TextDecoder().decode(b));}
 async function limit(db,key,max){const now=Math.floor(Date.now()/600000);const row=await db.prepare('INSERT INTO auth_limits (key, bucket, attempts) VALUES (?, ?, 1) ON CONFLICT(key) DO UPDATE SET attempts=CASE WHEN bucket=excluded.bucket THEN attempts+1 ELSE 1 END,bucket=excluded.bucket RETURNING attempts').bind(key,now).first();return row.attempts<=max;}
 function validSave(p){return p&&Array.isArray(p.cells)&&p.cells.length===36&&p.cells.every(r=>Array.isArray(r)&&r.length===48&&r.every(c=>c&&['water','sand','tree','grass'].includes(c.terrain)&&(c.building===null||typeof c.building==='string'&&c.building.length<40)))&&Array.isArray(p.dinos)&&p.dinos.length<=1728&&p.dinos.every(d=>d&&Number.isInteger(d.x)&&d.x>=0&&d.x<48&&Number.isInteger(d.y)&&d.y>=0&&d.y<36&&['trex','trike','raptor','brachio','dilo','galli','para'].includes(d.type)&&Number.isFinite(d.health)&&Number.isFinite(d.phase))&&['money','day','ticket','fence','guests','rating'].every(k=>Number.isFinite(p[k]))&&typeof p.open==='boolean'&&typeof p.news==='string'&&Array.isArray(p.history);}
+// Fixed-map saves use a separate slot; legacy slot 1 remains untouched.
+const fixedSites=new Set(["airstrip","field_lab","geothermal","pteratops_lodge","bone_shaker","visitor_center","main_gate","maintenance","north_dock","marine","safari_lodge","river_cruise","east_dock","helipad","road_south","road_central","tour_route","fence_blue","fence_gray","fence_gates","fence-both-01","fence-both-02","fence-both-03","fence-both-04","fence-both-05","fence-both-06","fence-both-08","fence-both-10","fence-both-11","fence-both-13","fence-both-14","fence-both-15","fence-both-16-south-triceratops"]);
+function validFixedSave(p){
+ const obj=x=>x&&typeof x==='object'&&!Array.isArray(x),int=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
+ if(!obj(p)||p.schemaVersion!==2||p.mapVersion!=='paddock-v4.1'||!Number.isFinite(p.money)||!int(p.day,1,99999)||!obj(p.sites)||Object.keys(p.sites).length!==fixedSites.size)return false;
+ for(const id of fixedSites){const s=p.sites[id];if(!obj(s)||!int(s.stage,0,2)||!Number.isFinite(s.condition)||s.condition<0||s.condition>100||typeof s.operational!=='boolean'||!(s.job===null||obj(s.job)&&[1,2].includes(s.job.target)&&int(s.job.remaining,1,99999)))return false;}
+ const o=p.operations;
+ if(!obj(o)||!obj(o.stock)||!['food','fuel','parts','materials'].every(k=>int(o.stock[k],0,Number.MAX_SAFE_INTEGER))||!Array.isArray(o.shipments)||!o.shipments.every(s=>obj(s)&&['food','fuel','parts','materials'].includes(s.item)&&int(s.count,1,Number.MAX_SAFE_INTEGER)&&int(s.arrival,0,99999)))return false;
+ if(!obj(o.crew)||!obj(o.research)||!obj(o.animals)||!obj(o.park)||!obj(p.economy)||!Array.isArray(p.economy.entries)||!Array.isArray(p.log)||!p.log.every(x=>typeof x==='string'))return false;
+ if(o.autoSupply!==undefined){const a=o.autoSupply;if(!obj(a)||!int(a.reserve,0,100000000)||!int(a.foodLots,1,16)||!obj(a.rules)||!['food','fuel','parts','materials'].every(k=>obj(a.rules[k])&&typeof a.rules[k].enabled==='boolean'&&int(a.rules[k].min,1,10000)))return false;}
+ return true;
+}
 const loginPage=`<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>InGen | Access Control</title><style>body{background:#101d20;color:#dce8df;font:16px system-ui;display:grid;place-items:center;min-height:95vh;margin:0}main{width:min(370px,85vw);padding:28px;border:1px solid #587063;background:#1b302c}h1{color:#e6c27e;font-size:26px}small{letter-spacing:3px;color:#9fc5aa}label{display:block;margin-top:16px}input,button{box-sizing:border-box;width:100%;padding:12px;margin-top:6px;border:1px solid #718678;background:#13201d;color:white;font:inherit}button{background:#346348;cursor:pointer}#msg{min-height:2em;color:#f2c080}details{margin-top:20px}a{color:#b9d5be}</style><main><small>INGEN / AUTHORIZED PERSONNEL</small><h1>JURASSIC PARK</h1><p>Isla Nublar Management System</p><form id="login"><label>ユーザー名<input name="username" required autocomplete="username" maxlength="32"></label><label>パスワード<input name="password" type="password" required autocomplete="current-password" maxlength="128"></label><button>ログイン</button></form><details><summary>管理者用：アカウント発行</summary><form id="setup"><label>発行するユーザー名<input name="username" required maxlength="32" autocomplete="off"></label><label>新しいパスワード（12文字以上）<input name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label><label>管理用セットアップキー<input name="key" type="password" required autocomplete="off"></label><button>アカウント発行</button></form></details><p id="msg" role="status"></p></main><script>for(const id of ['login','setup']){document.getElementById(id).addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('msg'),b=e.target.querySelector('button');b.disabled=true;m.textContent='処理中';try{const r=await fetch('/api/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});const x=await r.json();if(r.ok&&id==='login')location.replace('/');else m.textContent=r.ok?'発行完了。ログインしてください。':x.error||'処理失敗';if(r.ok)e.target.reset();}catch{m.textContent='通信エラー';}finally{b.disabled=false;}});}</script></html>`;
 export default {async fetch(req,env){try{
 const url=new URL(req.url),p=url.pathname,method=req.method,db=env.DB;
@@ -42,6 +54,21 @@ const user=await session(req,db);
 if(p.startsWith('/api/')){
 if(!user)return json({error:'ログインしてください'},401);
 if(p==='/api/logout'&&method==='POST'){await db.prepare('DELETE FROM sessions WHERE token_hash=?').bind(user.hash).run();return json({ok:true},200,{'Set-Cookie':cookie('',0)});}
+if(p==='/api/fixed-save'&&method==='GET'){
+ const r=await db.prepare("SELECT revision,payload,schema_version FROM saves WHERE user_id=? AND campaign='jurassic-park' AND slot=2").bind(user.id).first();
+ if(r&&r.schema_version!==2)return json({error:'非対応セーブ'},409);
+ const payload=r?JSON.parse(r.payload):null;
+ if(r&&!validFixedSave(payload))return json({error:'保存データ検証失敗'},409);
+ return json({revision:r?.revision||0,payload});
+}
+if(p==='/api/fixed-save'&&method==='PUT'){
+ let x;try{x=await body(req,500000);}catch{return json({error:'保存形式・容量エラー'},400);}
+ if(!Number.isSafeInteger(x?.revision)||x.revision<0||x.revision>=Number.MAX_SAFE_INTEGER||!validFixedSave(x.payload))return json({error:'保存データが不正'},400);
+ const payload=JSON.stringify(x.payload);
+ const r=x.revision===0?await db.prepare("INSERT INTO saves(user_id,campaign,slot,schema_version,revision,payload) VALUES(?,'jurassic-park',2,2,1,?) ON CONFLICT DO NOTHING").bind(user.id,payload).run():await db.prepare("UPDATE saves SET payload=?,revision=revision+1,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND campaign='jurassic-park' AND slot=2 AND revision=? AND schema_version=2").bind(payload,user.id,x.revision).run();
+ if(r.meta.changes!==1)return json({error:'保存競合。クラウドの状態を確認してください'},409);
+ return json({revision:x.revision+1});
+}
 if(p==='/api/save'&&method==='GET'){const r=await db.prepare("SELECT revision,payload,schema_version FROM saves WHERE user_id=? AND campaign='jurassic-park' AND slot=1").bind(user.id).first();if(r&&r.schema_version!==1)return json({error:'非対応セーブ'},409);return json({revision:r?.revision||0,payload:r?JSON.parse(r.payload):null});}
 if(p==='/api/save'&&method==='PUT'){
 let x;try{x=await body(req,500000);}catch{return json({error:'保存形式・容量エラー'},400);}
