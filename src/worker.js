@@ -21,6 +21,13 @@ function validFixedSave(p){
  const o=p.operations;
  if(!obj(o)||!obj(o.stock)||!['food','fuel','parts','materials'].every(k=>int(o.stock[k],0,Number.MAX_SAFE_INTEGER))||!Array.isArray(o.shipments)||!o.shipments.every(s=>obj(s)&&['food','fuel','parts','materials'].includes(s.item)&&int(s.count,1,Number.MAX_SAFE_INTEGER)&&int(s.arrival,0,99999)))return false;
  if(!obj(o.crew)||!obj(o.research)||!obj(o.animals)||!obj(o.park)||!obj(p.economy)||!Array.isArray(p.economy.entries)||!Array.isArray(p.log)||!p.log.every(x=>typeof x==='string'))return false;
+ if(!['engineer','ranger','scientist','guide'].every(k=>int(o.crew[k],0,30)))return false;
+ if(!int(o.research.points,0,99999)||!Array.isArray(o.research.unlocks)||!o.research.unlocks.every(x=>typeof x==='string'&&x.length<=100))return false;
+ const speciesByArea={'fence-both-01':['parasaurolophus','brachiosaurus'],'fence-both-02':['tyrannosaurus'],'fence-both-03':['brachiosaurus'],'fence-both-04':['velociraptor'],'fence-both-05':['triceratops'],'fence-both-06':['baryonyx'],'fence-both-08':['gallimimus'],'fence-both-10':['metriacanthosaurus'],'fence-both-11':['proceratosaurus'],'fence-both-13':['herrerasaurus'],'fence-both-14':['segisaurus'],'fence-both-15':['dilophosaurus'],'fence-both-16-south-triceratops':['triceratops']};
+ for(const [id,a] of Object.entries(o.animals))if(!Object.hasOwn(speciesByArea,id)||!obj(a)||!speciesByArea[id].includes(a.species)||!int(a.count,1,12)||!Number.isFinite(a.health)||a.health<0||a.health>100)return false;
+ if(typeof o.park.open!=='boolean'||!int(o.park.guests,0,1000)||!int(o.park.rating,0,100)||!['pending','partial','continue'].includes(o.park.policy))return false;
+ const validEntry=e=>obj(e)&&int(e.day,1,99999)&&['net','balance','aid','upkeep','operation','admin'].every(k=>Number.isFinite(e[k]));
+ if(!p.economy.entries.every(validEntry)||!(p.economy.last===null||validEntry(p.economy.last)))return false;
  if(o.autoSupply!==undefined){const a=o.autoSupply;if(!obj(a)||!int(a.reserve,0,100000000)||!int(a.foodLots,1,16)||!obj(a.rules)||!['food','fuel','parts','materials'].every(k=>obj(a.rules[k])&&typeof a.rules[k].enabled==='boolean'&&int(a.rules[k].min,1,10000)))return false;}
  return true;
 }
