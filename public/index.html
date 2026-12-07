@@ -876,7 +876,7 @@ function dailyOps(sim,place=sites){
 }
 
 const DEMO_BACKUP_KEY_BASE='ingen.jp.fixed-park.playtest-backup.v060';
-const demoKey=()=>DEMO_BACKUP_KEY_BASE+'.'+(cloudAccount?.id||'offline');
+const demoKey=()=>cloudAccount?DEMO_BACKUP_KEY_BASE+'.'+cloudAccount.id:DEMO_BACKUP_KEY_BASE;
 function makePlayableDemo(){
  if(!confirm('現在の試遊状況を別キーにバックアップして、映画風のデモ用パークを準備します。実行しますか？'))return false;
  try{if(!localStorage.getItem(demoKey()))localStorage.setItem(demoKey(),JSON.stringify(state));}
@@ -2001,12 +2001,13 @@ function cloudPanel(p){
  if(!cloudAccount){uiNote(p,'ログインは任意です。クラウド保存を利用するときだけログインしてください。');const login=uiE('button','','ログイン画面を開く');login.onclick=()=>{if(persist())location.assign('/login');else alert('ローカル保存に失敗したため画面を移動しません。');};p.append(login);return;}
  uiRow(p,'クラウド版',cloudRevision===null?'未確認':String(cloudRevision));
  const msg=uiE('div','console-note','クラウド保存は手動。ローカル保存と別管理です。');msg.setAttribute('role','status');
- const action=(name,fn)=>{const b=uiE('button','',name);b.disabled=!cloudAccount||cloudBusy;b.onclick=async()=>{if(cloudBusy)return;cloudBusy=true;b.disabled=true;try{await fn();msg.textContent='完了';}catch(e){msg.textContent=e.message||'通信エラー';}finally{cloudBusy=false;b.disabled=false;}};p.append(b);};
+ const action=(name,fn)=>{const b=uiE('button','',name);b.disabled=!cloudAccount||cloudBusy;b.onclick=async()=>{if(cloudBusy)return;cloudBusy=true;b.disabled=true;try{await fn();}catch(e){alert(e.message||'通信エラー');}finally{cloudBusy=false;b.disabled=false;}};p.append(b);};
  action('クラウド状態を確認',async()=>{const x=await cloudRequest('/api/fixed-save');msg.textContent=x.payload?'クラウド DAY '+x.payload.day+' / 版 '+x.revision:'クラウドに保存なし';alert(msg.textContent);});
  action('クラウドからロード',async()=>{const x=await cloudRequest('/api/fixed-save');if(!x.payload){cloudRevision=0;cloudLoaded=true;throw Error('クラウドに保存がありません');}const next=normalizeCampaign(x.payload);if(!next)throw Error('保存形式エラー');if(!confirm('クラウド DAY '+next.day+' を読み込みます。現在の状態は退避しますか？'))return;localStorage.setItem(localKey()+'.before-cloud-load',JSON.stringify(state));Object.assign(state,next);cloudRevision=x.revision;cloudLoaded=true;persist();render();});
- action('クラウドへ保存',async()=>{if(!cloudLoaded){const x=await cloudRequest('/api/fixed-save');if(x.payload)throw Error('既存クラウドセーブを先にロードしてください');cloudRevision=0;cloudLoaded=true;}const snapshot=JSON.parse(JSON.stringify(state));const x=await cloudRequest('/api/fixed-save','PUT',{revision:cloudRevision,payload:snapshot});cloudRevision=x.revision;render();});
+ action('クラウドへ保存',async()=>{if(!cloudLoaded){const x=await cloudRequest('/api/fixed-save');if(x.payload)throw Error('既存クラウドセーブを先にロードしてください');cloudRevision=0;cloudLoaded=true;}const snapshot=JSON.parse(JSON.stringify(state));const x=await cloudRequest('/api/fixed-save','PUT',{revision:cloudRevision,payload:snapshot});cloudRevision=x.revision;alert('クラウド保存完了：版 '+cloudRevision);render();});
  action('旧ローカルセーブを取り込む',async()=>{const old=normalizeCampaign(JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'));if(!old)throw Error('このサイトの旧ローカルセーブがありません');if(!confirm('旧セーブ DAY '+old.day+' を現在のアカウントに取り込みます。クラウドにはまだ保存しません。'))return;localStorage.setItem(localKey()+'.before-import',JSON.stringify(state));Object.assign(state,old);cloudLoaded=false;cloudRevision=null;persist();render();});
  action('ログアウト',async()=>{await cloudRequest('/api/logout','POST',{});location.reload();});
+ action('セーブファイルを取り込む',async()=>{const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.onchange=async()=>{try{const f=input.files[0];if(!f)return;if(f.size>500000)throw Error('ファイル容量超過');const raw=JSON.parse(await f.text());const next=normalizeCampaign(raw);if(!next||Object.keys(raw.sites).length!==sites.length||!sites.every(s=>Object.hasOwn(raw.sites,s.id)))throw Error('非対応セーブ');if(!confirm('DAY '+next.day+' のデータを現在のアカウントに取り込みますか？'))return;localStorage.setItem(localKey()+'.before-import',JSON.stringify(state));Object.assign(state,next);cloudLoaded=false;cloudRevision=null;persist();render();alert('取り込み完了。クラウドには未保存です。');}catch(e){alert(e.message||'取り込み失敗');}};input.click();});
  p.append(msg);
 }
 function uiScreen(host,page){
