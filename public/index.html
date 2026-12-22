@@ -1998,6 +1998,7 @@ async function cloudRequest(path,method='GET',payload){
 }
 function cloudPanel(p){
  uiRow(p,'アカウント',cloudAccount?.username||'ゲスト（ローカル保存）');
+ uiAction(p,'セーブファイルを書き出す',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='JP-save-day-'+state.day+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);return false;});
  if(!cloudAccount){uiNote(p,'ログインは任意です。クラウド保存を利用するときだけログインしてください。');const login=uiE('button','','ログイン画面を開く');login.onclick=()=>{if(persist())location.assign('/login');else alert('ローカル保存に失敗したため画面を移動しません。');};p.append(login);return;}
  uiRow(p,'クラウド版',cloudRevision===null?'未確認':String(cloudRevision));
  const msg=uiE('div','console-note','クラウド保存は手動。ローカル保存と別管理です。');msg.setAttribute('role','status');

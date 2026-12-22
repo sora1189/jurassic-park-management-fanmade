@@ -6,6 +6,8 @@ on:
       - index.html
       - 'tests/**'
       - '.github/workflows/jp-browser-validation.yml'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
