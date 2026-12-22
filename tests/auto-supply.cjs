@@ -1,0 +1,24 @@
+// node tests/auto-supply.cjs
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const h=fs.readFileSync('index.html','utf8');
+const p=h.match(/<script id="paddock-v41-data" type="application\/json">([\s\S]*?)<\/script>/)[1];
+const names=h.match(/const jpSpeciesNames=\{[^\n]+\};/)[0],mem=new Map();
+const a=new Function('document','localStorage',h.slice(h.indexOf("'use strict';"),h.indexOf("const $=id=>document.getElementById"))+'\n'+names+'\nreturn {sites,initial,advance,opsShip,runAutoSupply,autoSupplyStatus,safeAutoSupply,loadCampaign,STORAGE_KEY};')({getElementById:()=>({textContent:p})},{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)});
+let n=0;const ck=(name,v)=>{assert(v,name);n++;console.log('PASS '+name)};
+const setup=()=>{const s=a.initial(a.sites);s.sites.east_dock.stage=2;s.money=100000;return s;};
+const enable=(s,id,min)=>{s.operations.autoSupply.rules[id]={enabled:true,min};};
+const restore=s=>{mem.set(a.STORAGE_KEY,JSON.stringify(s));return a.loadCampaign()};
+let s=setup();s.operations.stock.fuel=0;ck('default disabled',a.runAutoSupply(s).length===0);
+enable(s,'fuel',4);s.operations.stock.fuel=4;ck('equal threshold no purchase',a.runAutoSupply(s).length===0);
+s.operations.stock.fuel=3;ck('below threshold orders',a.runAutoSupply(s)[0]==='fuel');ck('standard lot and price',s.operations.shipments[0].count===20&&s.money===98400&&s.operations.shipments[0].arrival===s.day+2);ck('duplicate blocked',a.runAutoSupply(s).length===0&&s.operations.shipments.length===1);
+s=restore(s);ck('settings survive reload',s.operations.autoSupply.rules.fuel.enabled&&s.operations.autoSupply.rules.fuel.min===4);ck('pending order survives reload',a.runAutoSupply(s).length===0);
+a.advance(s,a.sites);ck('not arrived early',s.operations.stock.fuel===3);a.advance(s,a.sites);ck('arrives after two days',s.operations.stock.fuel===23&&s.operations.shipments.length===0);
+let m=setup();enable(m,'food',5);m.operations.stock.food=0;ck('manual order',a.opsShip(m,'food'));ck('manual prevents auto duplicate',a.runAutoSupply(m).length===0);
+let z=setup();z.sites.east_dock.stage=0;enable(z,'fuel',4);z.operations.stock.fuel=0;ck('no logistics hub',a.runAutoSupply(z).length===0&&a.autoSupplyStatus(z,'fuel')==='物流拠点未完成');
+let b=setup();b.money=12400;b.operations.stock.food=0;b.operations.stock.fuel=0;enable(b,'food',5);enable(b,'fuel',4);ck('food priority and reserve',a.runAutoSupply(b).join(',')==='food'&&b.money===10000);ck('reserve blocks subsequent order',a.autoSupplyStatus(b,'fuel')==='資金留保のため保留');b.money+=1600;ck('automatic retry after recovery',a.runAutoSupply(b)[0]==='fuel'&&b.money===10000);
+let q=setup();q.operations.autoSupply.reserve=0;q.money=1599;enable(q,'fuel',4);q.operations.stock.fuel=0;ck('insufficient cash no debt',a.runAutoSupply(q).length===0&&q.money===1599);
+let d=setup();d.sites.visitor_center.stage=2;d.sites.visitor_center.operational=true;d.operations.stock.fuel=4;enable(d,'fuel',4);a.advance(d,a.sites);ck('daily consumption triggers order',d.operations.stock.fuel===3&&d.operations.shipments[0].item==='fuel');ck('ledger precedes purchase',d.money===d.economy.last.balance-1600);
+let e=setup();for(const id of ['food','fuel','parts','materials']){enable(e,id,5);e.operations.stock[id]=0;}ck('all four categories',a.runAutoSupply(e).join(',')==='food,fuel,parts,materials');
+let old=setup();delete old.operations.autoSupply;ck('legacy save opt-in',Object.values(restore(old).operations.autoSupply.rules).every(x=>!x.enabled));
+let bad=a.safeAutoSupply({reserve:-5,rules:{fuel:{enabled:true,min:0},food:{enabled:'yes',min:1.5}}});ck('invalid values sanitized',bad.reserve===10000&&bad.rules.fuel.min===4&&!bad.rules.food.enabled&&bad.rules.food.min===5);
+console.log(n+' checks passed');
